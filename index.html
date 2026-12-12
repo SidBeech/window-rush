@@ -228,6 +228,23 @@ label.setting input{width:52%;accent-color:var(--acid);appearance:auto;-webkit-a
 .leaveLink,.rankResult{gap:8px;color:var(--acid);font-weight:800;min-height:44px;width:100%;margin-top:8px}
 .leaveLink{color:#fca3a8;font-size:14px}
 @media(max-width:375px){.placing{gap:6px}.placing img{width:32px;height:32px}.placing .runnerName{font-size:14px}.placing b{font-size:16px}.worldPick strong{font-size:15px}}
+#routeBar{display:flex;align-items:stretch;gap:7px;width:100%;justify-content:center}
+#place{min-width:0;flex:1}
+#place button:nth-child(2){flex:1;min-width:0;font-size:14px;line-height:1.02}
+#place button:first-child,#place button:last-child{min-width:33px}
+#riftBtn{background:linear-gradient(145deg,#85fff5,#28c7ff);border-radius:24px;box-shadow:inset 0 2px #d7ffff,0 3px #2479be,0 5px #17152e;color:#151632;padding:0 15px;font:italic 1000 16px var(--heavy);letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap}
+.riftRoute{display:flex;gap:5px;margin:15px 0 6px}
+.riftRoute div{flex:1;min-width:0;line-height:1.1;font-size:14px;padding:10px 6px 11px 10px;border-top:3px solid var(--stripe);background:linear-gradient(#ffffff14,transparent)}
+.riftRoute b{display:block;font:italic 1000 25px var(--heavy);color:var(--stripe);margin-bottom:6px}
+#riftCut{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#36357a,#16142b 70%);align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#74fff6}
+#riftCut strong{font:italic 1000 clamp(28px,8vw,86px)/1 var(--heavy);letter-spacing:-.065em;text-transform:uppercase;color:white}
+body[data-mode=cross] #riftCut{display:flex;animation:riftIn .24s both}
+@keyframes riftIn{from{opacity:0}to{opacity:1}}
+@media(max-width:370px),(max-width:980px) and (min-aspect-ratio:11/10){
+ #riftBtn{font-size:13px;padding:0 10px}#place button:nth-child(2){font-size:12px}#place button:nth-child(2) .icon{display:none}
+ #place button:first-child,#place button:last-child{min-width:29px}
+}
+@media(max-width:980px) and (min-aspect-ratio:11/10){#launch{width:max(31vw,225px)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta property="og:image" content="https://sidbeech.github.io/window-rush/icon-512.png"></head>
 <body>
@@ -256,11 +273,12 @@ label.setting input{width:52%;accent-color:var(--acid);appearance:auto;-webkit-a
  </div>
  <div id="homeTools"></div>
  <div id="launch">
-   <div id="place"></div>
+   <div id="routeBar"><div id="place"></div><button data-action="rift" id="riftBtn">Rift Rush</button></div>
    <button class="primary" data-action="start" id="start">Start run</button>
  </div>
  <div id="dock"></div>
 </div>
+<div id="riftCut"></div>
 <div id="wardrobe" hidden></div>
 <div id="hud" hidden>
  <button id="pause" data-action="pause" class="circle" aria-label="Pause"></button>
@@ -81964,6 +81982,15 @@ function createRunner(parent,id='marcel',outfit=0,hat=0,shoe=0,trail=0,dye=null)
    }
    body.rotation.z=.136*sin(.49*phase)+.27*lean;placeSoles(0)
   }
+  if(run&&s.grind===2&&s.grounded){
+   body.rotation.y=.88;body.rotation.x=.23;
+   for(let j=0;j<2;j++){
+    const a=j*2-1;
+    arms[j].rotation.set(0,0,1.28*a);
+    legs[j].rotation.set(.32*a,0,.26*a);feet[j].rotation.x=-.32*a
+   }
+   placeSoles(0)
+  }
   if(tuck>0){
    // Heels lead the slide. The torso goes flat behind the hips and the chin
    // tucks forward, keeping the oversized head under the overhead signs.
@@ -83328,6 +83355,10 @@ function createRoom(parent,world,id,trophies=0,earned=0){
  // The brass shelf fills up as detours add stars and rivets to the collection.
  const shelf=target('shelf',1.443,2.061,.708);
  shelf.rotation.y=-.11;
+ if(career.model&&career.wins&(1<<(career.model-1))){
+  const toy=part(shelf,0,-.088,.06);toy.rotation.y=-.96;toy.scale.setScalar(.214);
+  coupe(toy,tourPaint[career.model-1][0])
+ }
  for(let side of [-1,1]){
   // Suspended cabinet. Anchor both supports to the top window trim.
   let a=1.443+side*.433;
@@ -83338,13 +83369,13 @@ function createRoom(parent,world,id,trophies=0,earned=0){
  B(shelf,0,-.273,0,1.068,.119,.522,wood,.046);
  B(shelf,0,-.286,.217,1.078,.07,.087,gold,.021);
  for(let i of [-1,1])B(shelf,i*.362,-.388,0,.075,.273,.08,body).rotation.x=.81;
- C(shelf,0,-.169,0,.146,.153,.092,ink);
+ if(!career.model){C(shelf,0,-.169,0,.146,.153,.092,ink);
  C(shelf,0,-.112,0,.098,.103,.035,trim);
  C(shelf,0,-.034,0,.04,.05,.141,gold);
  C(shelf,0,.118,0,.133,.049,.174,gold);
  for(const i of [-1,1])R(shelf,.124*i,.118,-.008,.079,.018,gold);
  star(shelf,0,.137,.12,.071,vibrant);
- R(shelf,0,.003,0,.131,.012,gold).rotation.x=PI/2; 
+ R(shelf,0,.003,0,.131,.012,gold).rotation.x=PI/2;} 
  for(let i=0;i<2;i++){
   const x=(i?1:-1)*.359;
   C(shelf,x,-.195,0,.099,.103,.043,body);
@@ -85202,6 +85233,7 @@ function createProps(parent,world){
     continue;
    }
    if(o.solid){
+    if(o.drop){if(z< -36)continue;y+=8*smooth((-z-17)/o.drop)}
     // Keep surfaces beneath the camera until offscreen. Clear tall obstacles
     // earlier if they pass between the camera and a runner in the same lane.
     if(z>o.len*.5+.11 && abs(s.x-x)<1.798 && s.y<y+o.h-.36 && k!=='low')continue;
@@ -85482,7 +85514,7 @@ function createFX(){
  const shadow=mesh(root,new T.PlaneGeometry(1.62,1.1),new T.MeshBasicMaterial({map:blob,transparent:true,opacity:.7,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));shadow.rotation.x=-pi/2;shadow.renderOrder=3;
  const bubble=mesh(fx,new T.SphereGeometry(1,32,20),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{tint:{value:new T.Color(0x65fdff)}},vertexShader:`
  varying float fr;void main(){vec4 v=modelViewMatrix*vec4(position,1.);fr=1.-clamp(dot(normalize(-v.xyz),normalize(normalMatrix*normal)),0.,1.);gl_Position=projectionMatrix*v;}`,fragmentShader:`
- uniform vec3 tint;varying float fr;void main(){gl_FragColor=vec4(tint,.035+.87*fr*fr);
+ uniform vec3 tint;varying float fr;void main(){gl_FragColor=vec4(tint,.012+.79*fr*fr*fr);
  #include <colorspace_fragment>
  }`}));
  // Pull the previous distance into the course as a pair of chequered pennants.
@@ -85598,7 +85630,7 @@ const challenges=[
 ];
 const dailyTargets=[['Catch 35 stars','stars',35],['Chain 18 moves','maxStreak',18],['Reach 300 metres','d',300],['Clear 5 obstacles','clears',5],['Score 2,500','score',2500]];
 const prefDefaults={music:.46,sfx:.74,mute:false,motion:matchMedia('(prefers-reduced-motion: reduce)').matches,haptics:true,contrast:false,left:false,low:false,hints:true};
-const keyName='windowrush.career.v1',fmt=n=>Math.floor(n).toLocaleString('en-AU');
+const digits=new Intl.NumberFormat('en-AU'),keyName='windowrush.career.v1',fmt=n=>digits.format(Math.floor(n));
 function dateSeed(){const date=new Date();return date.getFullYear()*10000+100*(date.getMonth()+1)+date.getDate()}
 let savedOK=true;
 function loadCareer(){
@@ -85607,7 +85639,7 @@ function loadCareer(){
  const row=x=>({best:num(x?.best),distance:num(x?.distance),runs:num(x?.runs),stars:num(x?.stars),shifts:num(x?.shifts),chain:num(x?.chain),quest:x?.quest===true});
  const prefs={...prefDefaults};
  for(let k in prefs){let val=a.prefs?.[k];if(typeof val===typeof prefs[k])prefs[k]=typeof val==='number'?clamp(val):val}
- return {world:num(a.world,5),char:num(a.char,9),stats:row(a.stats),records:worlds.map((_,i)=>row(a.records?.[i])),people:cast.map((_,i)=>row(a.people?.[i])),
+ return {rifts:worlds.map((_,i)=>num(a.rifts?.[i])),model:num(a.model,6),wins:num(a.wins,63),world:num(a.world,5),char:num(a.char,9),stats:row(a.stats),records:worlds.map((_,i)=>row(a.records?.[i])),people:cast.map((_,i)=>row(a.people?.[i])),
   stamps:Array.from({length:18},(_,i)=>({medal:num(a.stamps?.[i]?.medal,3),score:num(a.stamps?.[i]?.score)})),
   dyes:cast.map((_,i)=>/^#[a-f0-9]{6}$/i.test(a.dyes?.[i])?a.dyes[i]:null),
   gear:cast.map((_,i)=>items.map((_,k)=>num(a.gear?.[i]?.[k],items[k].length-1))),prefs,clears:num(a.clears),boosts:num(a.boosts),near:num(a.near),daily:{...row(a.daily),date:num(a.daily?.date)},dailies:num(a.dailies)}
@@ -85639,7 +85671,7 @@ function runLedger(){
 }
 function challenge(){return dailyGoal?dailyTargets[career.daily.date%dailyTargets.length]:challenges[career.char]}
 function bank(s){
- if(!s.d||s.practice)return;
+ if(s.rift||!s.d||s.practice)return;
  const before=badges.map(b=>b[2]()>=b[3]),oldStars=career.stats.stars;
  for(const r of [career.stats,career.records[career.world],career.people[career.char],...dailyGoal?[career.daily]:[]]){
   r.best=max(r.best,s.score);r.distance=max(r.distance,Math.floor(s.d));r.runs+=1-paid.runs;r.stars+=s.stars-paid.stars;r.shifts+=s.shifts-paid.shifts;r.chain=max(r.chain,s.maxStreak)
@@ -85714,7 +85746,8 @@ function switchButton(k,label){return '<button class="setting" data-action="swit
 function showPanel(id){
  panel=id;const el=$('#sheet'),w=career.world,c=career.char,a=career.stats;
  $('#veil').hidden=false;let html='';
- if(id==='board')html=boardPanel();
+ if(id==='rift')html=riftMenu();
+ else if(id==='board')html=boardPanel();
  else if(id==='profile')html=profilePanel();
  else if(id==='leave')html=leavePanel();
  else if(id==='globe'){
@@ -85726,7 +85759,8 @@ function showPanel(id){
   '<h3>Worlds</h3>'+career.records.map((r,i)=>entry(r,worlds[i])).join('')+'<h3>Runners</h3>'+career.people.map((r,i)=>entry(r,names[i],'<img alt="" src="'+faces[cast[i]]+'">')).join('')+
   (savedOK?'':'<p>Storage unavailable. Your records will last for this session.</p>')
  }else if(id==='shelf'){
-  html=header('Trophies')+cap(badges.filter(b=>b[2]()>=b[3]).length+' of '+badges.length+' earned')+badges.map(([name,goal,current,n])=>{
+  html=header('Trophies')+'<h3>Bedroom display</h3>'+btn('model-0','Gold cup '+(!career.model?icon('check'):''),'setting')+
+  (career.wins?worlds.map((name,i)=>career.wins&(1<<i)?btn('model-'+(i+1),'Afterglow · '+name+(career.model===i+1?icon('check'):''),'setting'):'').join(''):'<p>Finish Rift Rush to display an Afterglow car in your room.</p>')+'<h3>Achievements</h3>'+cap(badges.filter(b=>b[2]()>=b[3]).length+' of '+badges.length+' earned')+badges.map(([name,goal,current,n])=>{
    const got=current()>=n;return row(name,got?icon('check'):fmt(current())+' / '+n,goal,'<span style="flex:0" class="'+(got?'gold':'')+'">'+icon('shelf')+'</span>')
   }).join('')+'<h3>Window Shift souvenirs</h3>'+worlds.map((n,i)=>row(n,fmt(career.records[i].shifts))).join('')
  }else if(id==='settings'){
@@ -85742,6 +85776,7 @@ function showPanel(id){
  }else if(id==='clock'){
   refreshDaily();const daily=career.daily,dg=dailyTargets[daily.date%dailyTargets.length];
   html=header('Run modes')+'<div class="menu">'+[
+   ['rift','bolt','Rift Rush','Three worlds · One chase'],
    ['tour','globe','World Tour',career.stamps.filter(r=>r.medal).length+' / 18 districts complete'],
    ['endless','go','Endless','A new route every run.'],
    ['ghost','retry','Race my ghost',ghostLabel()],
@@ -85749,7 +85784,8 @@ function showPanel(id){
    ['practice','help','Practice','70% speed · Rewind mistakes · No rewards'],
    ['quest','bolt',names[c]+'’s challenge',challenges[c][0]+(career.people[c].quest?' · Complete':'')]].map(([a,k,n,d])=>btn(a,icon(k)+'<span>'+n+'<small>'+d+'</small></span>'+icon('right'))).join('')+'</div><p>Daily routes repeat for the day on this device. Pick another runner in the wardrobe for a different challenge.</p>'
  }else if(id==='pause'){
-  html=header('Paused')+'<div class="pause">'+cap(worlds[w]+' · '+fmt(s.d)+' m')+btn('resume','Resume '+icon('go'),'primary')+btn('retry',icon('retry')+'Restart','secondary')+btn('settings',icon('settings')+'Settings','secondary')+btn('home',icon('home')+'Bedroom','secondary')+'</div>'
+  html=header('Paused')+'<div class="pause">'+cap(worlds[s.world]+' · '+fmt(s.d)+' m')+btn('resume','Resume '+icon('go'),'primary')+btn('retry',icon('retry')+'Restart','secondary')+btn('settings',icon('settings')+'Settings','secondary')+btn('home',icon('home')+'Bedroom','secondary')+'</div>'
+ }else if(id==='result'&&s.rift){html=riftResult()
  }else if(id==='result'&&s.practice){html=lessonResult()
  }else if(id==='result'&&s.finished){html=tourResult()
  }else if(id==='result'){
@@ -85777,21 +85813,21 @@ function closePanel(){
  if(panel==='help'){showPanel('settings');return}if(mode==='pause'){if(panel==='pause')resume();else showPanel('pause')}else if(mode==='result')home();else dismiss()}
 let hintKey='',lastPower='',lastBag='',lastTrack='';
 function displayHud(){
- const b=s.boosts,zone=Math.floor(s.d/180)%3,w=career.world;
- $('#score').textContent=fmt(s.score);
- const track=fmt(s.d)+' m  ·  ×'+s.combo;
+ const b=s.boosts,zone=Math.floor(s.d/180)%3,w=s.world;
+ const shown=fmt(s.rift?riftScore():s.score);if($('#score').textContent!==shown)$('#score').textContent=shown;
+ const track=s.rift?fmt(relay.leg*210+s.d)+' / 630 m  ·  ×'+max(1,relay.chain):fmt(s.d)+' m  ·  ×'+s.combo;
  const pb=personalBest&&!s.practice&&s.stage<0&&!announced?'Best '+fmt(personalBest):'';
  if($('#pb').textContent!==pb)$('#pb').textContent=pb;
  if(track!==lastTrack){$('#track').textContent=lastTrack=track}
- const bag=s.stars+'-'+s.panes;
- if(bag!==lastBag){lastBag=bag;$('#pouch').innerHTML='<div class="pill">'+icon('star')+fmt(s.stars)+'</div><div class="panes">'+[0,1,2].map(i=>'<i class="'+(i<s.panes?'got':'')+'"></i>').join('')+'</div>'}
+ const bag=s.rift?'rift'+relay.leg+'-'+s.stars:s.stars+'-'+s.panes;
+ if(bag!==lastBag){lastBag=bag;$('#pouch').innerHTML='<div class="pill">'+icon('star')+fmt(s.stars)+'</div><div class="panes">'+[0,1,2].map(i=>'<i class="'+(i<(s.rift?relay.leg+1:s.panes)?'got':'')+'"></i>').join('')+'</div>'}
  const duration={jet:6.5,shoes:8,magnet:8,double:9,shield:30,rush:5.6,special:7.5,grace:2.5,shift:100/s.speed};
  const powers=Object.keys(b).filter(k=>b[k]>0).map(k=>'<div class="boost '+(b[k]<1.5?'warn':'')+'">'+(k==='special'?special[w]:powerNames[k])+' '+Math.ceil(b[k])+'<i style="transform:scaleX('+clamp(Math.ceil(20*b[k]/duration[k])/20)+')"></i></div>').join('');
  if(lastPower!==powers){$('#powers').innerHTML=lastPower=powers}
- const d=s.d,g=challenge(),text=s.practice?'Practice · 70% speed':ghostMode?ghostHud():s.stage>=0?Math.ceil(s.finish-s.d)+' m · '+s.stars+' / '+s.goal+' stars'+(s.stars>=s.goal?(s.usedRevive||s.breaks||s.stumbles?' · Silver':' · Gold'):''):dailyGoal||questRun?(s[g[1]]>=g[2]?'✓ '+g[0]:g[0]+' · '+fmt(s[g[1]])+' / '+g[2]):'';
+ const d=s.d,g=challenge(),text=s.rift?(relay.leg+1)+' / 3  ·  '+worlds[w]+'  ·  '+(relay.power?hunters[w]:talents[career.char][0]+' '+s.stars+'/10'):s.practice?'Practice · 70% speed':ghostMode?ghostHud():s.stage>=0?Math.ceil(s.finish-s.d)+' m · '+s.stars+' / '+s.goal+' stars'+(s.stars>=s.goal?(s.usedRevive||s.breaks||s.stumbles?' · Silver':' · Gold'):''):dailyGoal||questRun?(s[g[1]]>=g[2]?'✓ '+g[0]:g[0]+' · '+fmt(s[g[1]])+' / '+g[2]):'';
  if($('#target').textContent!==text)$('#target').textContent=text;
  const active=s.objects.find(o=>o.type==='portal'&&!o.taken&&o.d>d&&o.d-d<34);
- let hint='';
+ let hint=s.rift&&d>156&&d<186&&!relay.ride&&!relay.auto?icon('up')+'Jump onto rail or wall':'';
  if((s.practice||prefs.hints)&&s.stage<0){
   const swipe=matchMedia('(pointer:coarse)').matches?'Swipe ':'';
   const first=d>20&&d<31.9,second=d>45&&d<57;
@@ -86176,6 +86212,242 @@ function handleRankAction(op){
  return true
 }
 
+// Rift Rush lives outside the ranked replay protocol. Worlds change only under the cut.
+const routes=[[0,4,3],[1,2,5],[2,3,0],[3,5,1],[4,0,2],[5,1,4]];
+const hunters=['Interceptor','Sun Scarab','Neon Fox','Orbital Guard','Manta Ray','Sugar Wasp'];
+const talents=[
+ ['Invisible wall','Block the next hit',{shield:20}],
+ ['High tide','Spring shoes and a star magnet',{shoes:4,magnet:4}],
+ ['Power lift','Smash through hazards',{rush:4}],
+ ['Match point','Double points for nine seconds',{double:9}],
+ ['Getaway','A shield and a burst of speed',{shield:20,rush:1.6}],
+ ['Overdrive','Smash obstacles for double points',{rush:2.8,double:3}],
+ ['Undertow','Pull stars from nearby lanes',{magnet:9}],
+ ['Local magic','Activate this world’s special power',{special:7}],
+ ['Showstopper','Pull in double-value stars',{magnet:4,double:4}],
+ ['Rodeo','Super jumps and a shield',{shoes:5,shield:20}]
+];
+let relay=null,rig=null;
+function riftMenu(){
+ const [name,desc]=talents[career.char],w=career.world;
+ return header('Rift Rush')+cap('Solo · 630 m · Best '+fmt(career.rifts[w]))+
+ '<div class="riftRoute">'+routes[w].map((i,j)=>'<div style="--stripe:#'+tourPaint[i][0].toString(16).padStart(6,'0')+'"><b>0'+(j+1)+'</b>'+worlds[i]+'</div>').join('')+'</div>'+
+ '<p>Follow the stars. Vault low obstacles, roll under signs and dodge falling blocks. Jump onto the centre rail or run along either wall before each gate.</p>'+
+ '<h3>'+names[career.char]+' · '+name+'</h3><p>'+desc+' at 10 stars in each world. Chain tricks for up to 5× bonus points.</p>'+
+ btn('goRift','Enter rift '+icon('go'),'primary')+btn('wardrobe','Change runner','secondary')
+}
+function startRift(){
+ relay={leg:0,score:0,stars:0,bonus:0,chain:0,max:0,route:routes[career.world],record:career.rifts[career.world]};
+ launch(false,'rift',731,career.world*3);
+ prepareLeg()
+}
+function prepareLeg(){
+ s.finish=210;s.rift=true;s.boosts.shield=30;
+ // The pursuer marks each landing zone in advance. Block placement is identical to the certified course.
+ for(const o of s.objects)if(o.type==='block')o.drop=[12,15,10,17,14,11][s.world];
+ if(!rig)rig=createRiftRig(rootWorld,s.world);
+ rig.root.visible=mode!=='intro';
+ relay.power=false;relay.ride=0;relay.perfect=false;relay.auto=false;relay.spark=0;relay.bx=0;relay.bz=-19;relay.last=-1;
+ followX=followY=landing=0
+}
+function riftScore(){return relay.score+s.score+relay.bonus}
+function trick(name,value){
+ const r=relay;
+ r.chain=min(5,r.chain+1);r.max=max(r.max,r.chain);r.bonus+=value*r.chain;
+ toast(name+'  ×'+r.chain+'   +'+value*r.chain,.85);sound.event('pane');
+ fx.burst(s.x,s.y+1,0,[0xffc53b,0xffffff,0x52ffed],9,.82)
+}
+function riftEvent(k,o){
+ const r=relay;
+ if(k==='clear'){
+  trick(o.type==='low'?'Vault':'Slide',100);
+  r.perfect=o.type==='low'&&s.vy<0&&s.y<1.64
+ }
+ if(k==='land'&&r.perfect){r.perfect=false;trick('Perfect landing',140)}
+ if(k==='near'){trick('Threaded',110);return true}
+ if(k==='break'||k==='stumble'){r.chain=0;r.perfect=false}
+ if(k==='star'&&!r.power&&s.stars>=10){
+  const [title,,boost]=talents[career.char];r.power=true;
+  for(const key in boost)s.boosts[key]=max(s.boosts[key],boost[key]);
+  toast(title+'!',1.1);sound.event('boost');fx.burst(s.x,1,0,[0xdfff43,0xffffff],22)
+ }
+ if(k==='finish'||k==='crash'){
+  if(k==='finish'&&r.leg<2){
+   r.leg++;r.score+=s.score;r.stars+=s.stars;
+   $('#riftCut').innerHTML=cap('Rift Rush  /  0'+(r.leg+1))+'<strong>'+worlds[r.route[r.leg]]+'</strong>';
+   change('cross');sound.event('window');return true
+  }
+  const w=career.world;
+  if(k==='finish'){
+   if(!career.wins)career.model=w+1;career.wins|=1<<w;r.bonus+=1000;change('celebrate');sound.event('win');
+   fx.burst(s.x,1.65,0,[0xfede53,0xdfff43,0xffffff],60,1.6)
+  }else{
+   change('crash');vibrate(56);fx.burst(s.x,1,0,[0xff8161,0xffffff],28)
+  }
+  career.rifts[w]=max(riftScore(),r.record);save();return true
+ }
+ return false
+}
+function crossRift(prev){
+ if(prev<.29&&elapsed>=.29){
+  const w=relay.route[relay.leg];
+  worldSetup(w);s=createRun(w,731+relay.leg,simEvent,w*3+relay.leg);s.id=cast[career.char];
+  prepareLeg();fx.reset();queuedInput.length=0;acc=0
+ }
+ if(elapsed>=.86){
+  change('run');sound.event('go');displayHud();fx.burst(0,1,0,[0xfff67e,0x58ffe1,0xffffff],26);
+  if(document.hidden||relay.paused){relay.paused=false;pause()}
+ }
+}
+function riftTick(){
+ const r=relay;
+ if(s.d>164&&s.d<193&&!r.ride&&!s.grounded&&s.y>.65&&abs(s.x-s.lane*2.7)<.18){
+  r.ride=s.lane||2;s.grind=r.ride;r.start=s.d;if(!r.auto){trick(s.lane?'Wall run':'Rail grind',220);vibrate(12)}
+ }
+ if(!r.ride&&s.d>=168&&s.d<193&&s.lane===0&&s.grounded&&!s.slide&&!r.auto){
+  r.auto=true;s.input('up')
+ }
+ if(r.ride&&!r.auto&&s.d<201&&s.d>198&&!r.landed){
+  r.landed=true;trick('Clean exit',120)
+ }
+ if(s.d>=198)s.grind=0;if(s.d<160)r.landed=false;
+ for(const o of s.objects)if(o.drop&&!o.taken&&o.d-s.d<32&&o.d-s.d>29&&o.d!==r.last){
+  r.last=o.d;sound.event('count');break
+ }
+}
+function riftResult(){
+ const r=relay;
+ return '<div class="results"><div class="acid">'+cap(s.finished?'Rift cleared · +1,000':hunters[s.world]+' · '+worlds[s.world])+'</div><div class="metric">'+fmt(riftScore())+'</div><strong>'+
+ (riftScore()>r.record?'New route best':('Best '+fmt(r.record)))+'</strong><div class="lineup">'+
+ [[fmt(r.leg*210+s.d)+' m','Distance'],[r.stars+s.stars,'Stars'],['×'+r.max,'Tricks']].map(([n,t])=>'<div><strong class="bold">'+n+'</strong>'+cap(t)+'</div>').join('')+'</div><p>'+
+ (s.finished?'Afterglow model unlocked in Trophies.':'Hit the '+s.cause+'. Follow the stars for a safe line.')+'</p>'+
+ btn('retry',icon('retry')+'Run again','primary')+btn('home','Bedroom','secondary')+'</div>'
+}
+// A die-cast Afterglow coupe doubles as the Perth interceptor and bedroom prize.
+function coupe(p,paint){
+ const ink=0x161633,glass=0x185080;
+ box(p,0,0,0,2.25,.48,3.67,paint,.2);
+ box(p,0,-.17,0,2.28,.17,3.69,ink,.08);
+ box(p,0,.25,-.18,1.79,.72,1.98,glass,.34);
+ box(p,0,.57,-.24,1.55,.11,1.32,paint,.05);
+ box(p,0,0,1.83,1.12,.19,.08,ink,.04);
+ box(p,0,.46,-1.55,2.3,.1,.32,ink,.05);
+ for(const a of [-1,1]){
+  box(p,a*.76,.31,-1.55,.1,.36,.17,ink);
+  box(p,a*.76,.09,1.83,.58,.11,.12,0xffffcf,.05);
+  box(p,a*.18,.245,1.31,.16,.019,.86,0xffffff);
+  for(const z of [-1.13,1.13]){
+   cyl(p,a*1.05,-.18,z,.39,.39,.32,ink).rotation.z=pi/2;
+   cyl(p,a*1.22,-.18,z,.24,.24,.033,0xffce56,8).rotation.z=pi/2
+  }
+ }
+}
+function createRiftRig(parent,w){
+ const root=group(parent),boss=group(root),gate=group(root),track=group(root),debris=[],warnings=[];
+ const [paint,trim]=tourPaint[w],ink=0x191739,lit=basic(0xfffada),neon=basic(0x61ffed),red=basic(0xff4839);
+ if(!w)coupe(boss,0xfe5034);
+ else{
+  ball(boss,0,0,0,1.18,.8,.86,paint);
+  ball(boss,0,.04,.43,1,.57,.54,ink);
+  for(const a of [-1,1]){
+   box(boss,a*.39,.06,.936,.51,.13,.08,red,.04).rotation.z=a*.3;
+   if(w===2||w===5)cyl(boss,a*.68,.9,0,.035,.39,.98,trim,4).rotation.z=-a*.32;
+   if(w===1||w===3)ring(boss,a*1.35,.1,0,.62,.145,trim);
+   if(w===4||w===5)ball(boss,a*1.23,.19,0,1.34,.16,.62,trim).rotation.z=a*.32;
+   box(boss,a*1.08,-.43,0,.52,.41,1.48,ink,.17);
+   box(boss,a*1.08,-.44,.74,.38,.16,.06,neon)
+  }
+  if(w===3)ring(boss,0,0,0,1.66,.055,neon).rotation.x=1.07;
+  if(w===1)cyl(boss,0,.92,0,.02,.39,.87,0xffdd36,6);
+  if(w===4)for(let j=-1;j<2;j++)box(boss,j*.28,-.83,0,.13,1.23,.14,trim,.06).rotation.z=j*.21
+ }
+ batch(boss);
+ for(const a of [-1,1])glow(boss,a*.89,0,w?1:1.87,1.52,.78,0xff7949,.94);
+ for(let j=0;j<4;j++){
+  const q=group(root);
+  for(const a of [-1,1]){
+   box(q,0,.085,a*1.24,2.48,.055,.16,red);
+   box(q,a*1.17,.085,0,.14,.055,2.5,red);
+   box(q,0,.085,0,.23,.052,2.38,lit).rotation.y=a*.785
+  }
+  batch(q);warnings.push(q)
+ }
+ for(const a of [-1,1]){
+  box(gate,a*4.38,3,0,.63,6.7,.75,ink,.21);
+  box(gate,a*4.26,3,.4,.24,6.37,.08,neon);
+  box(gate,0,3+a*3.23,0,9.36,.45,.67,paint,.17);
+  box(gate,0,3+a*3.18,.35,8.98,.13,.09,lit);
+  for(let i=0;i<3;i++){
+   box(gate,a*4.39,1.66+i*1.17,.51,.75,.34,.24,lit).rotation.z=a*.56
+  }
+  box(track,a*3.91,1.31,0,.33,2.62,31,ink);
+  for(let i=0;i<3;i++)box(track,a*3.71,.42+i*.94,0,.08,.19,31,i===1?lit:neon);
+  for(let j=0;j<9;j++)box(track,a*3.7,1.36,j*3.5-14,.09,2.48,.23,paint).rotation.x=.51;
+  for(let i=0;i<4;i++){
+   const q=group(root);
+   box(q,0,0,0,1.25,5,1.48,ink,.12);
+   box(q,0,2.31,0,1.52,.51,1.8,paint,.12);
+   for(let j=0;j<3;j++)box(q,0,1.63-j*.66,.75,.81,.21,.07,neon);
+   batch(q);debris.push({q,a,z:64+i*33})
+  }
+ }
+ for(let j=0;j<3;j++)for(const a of [-1,1])
+  box(track,a*.32,.065,17+j*1.38,.86,.06,.27,j===1?neon:lit).rotation.y=-a*.54;
+ box(track,0,.77,0,.27,.28,31,ink);
+ box(track,0,.93,0,.23,.06,31,neon);
+ for(let j=-3;j<=3;j++)box(track,0,.39,j*4,.18,.78,.16,trim);
+ batch(track);batch(gate);
+ for(let i=0;i<3;i++){
+  const arch=group(gate),z=-.6-i*1.44;
+  for(const a of [-1,1]){
+   box(arch,a*(4.9+i*.26),3,z,.15,7.2+i*.45,.2,neon);
+   box(arch,0,3+a*(3.59+i*.22),z,9.95+i*.52,.17,.2,neon)
+  }
+  batch(arch)
+ }
+ track.position.z=-182;
+ const pane=mesh(gate,new T.PlaneGeometry(8.3,6.2),new T.ShaderMaterial({
+  uniforms:{clock:{value:0},tint:{value:new T.Color(trim)}},
+  vertexShader:'varying vec2 v; void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec2 v;uniform float clock;uniform vec3 tint;void main(){vec2 p=abs(v);float r=max(p.x,p.y);float a=sin(28.*sqrt(r)-clock*6.);vec3 c=mix(vec3(.026,.012,.116),tint,.18+.46*r+.11*a);c+=vec3(.36,.96,1.)*(pow(abs(a),25.)*.52+pow(r,9.)+.6*exp(-6.*r));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'
+ }),0,3,0);
+ for(const a of [-1,1])glow(gate,a*4.15,3,.5,2.7,8,0x5cffe3,.79);
+ return {root,update(t,actor,dt){
+  const d=s.d,r=relay,calm=prefs.motion;
+  gate.visible=d>126&&!s.finished;gate.position.z=d-210;track.scale.y=r.ride===2||!r.ride&&d<172?1:1-smooth((d-172)/4);pane.material.uniforms.clock.value=calm?0:t;
+  track.visible=d>104&&d<204;track.position.z=d-182;
+  let n=0,aim=null;
+  for(const o of s.objects)if(o.drop&&!o.taken){
+   const gap=o.d-d;
+   if(gap>17&&gap<36&&n<4){
+    const q=warnings[n++];q.visible=true;q.position.set(o.lane*2.7,0,-gap);
+    if(!aim||o.d<aim.d)aim=o
+   }
+  }
+  while(n<4)warnings[n++].visible=false;
+  boss.visible=d<161&&!s.dead;
+  r.bx=follow(r.bx,aim?aim.lane*2.7:sin(d*.08)*3.5,6,dt);
+  r.bz=follow(r.bz,aim?d-aim.d:-19,5,dt);
+  boss.position.set(r.bx,5.43+.37*sin(t*3.6)+smooth((d-150)/11)*8,r.bz);
+  boss.rotation.set(.16,.24*cos(d*.08),calm?0:.18*sin(t*2.9));
+  for(const {q,a,z} of debris){
+   const f=smooth((d-z+10)/15);
+   q.visible=d-z<4&&d-z>-46;
+   q.position.set(a*(4.96+f*2),2.5-f*4,d-z);
+   q.rotation.z=-a*f*.98;q.rotation.x=f*.57
+  }
+  if(r.ride&&d<203){
+   const f=smooth((d-r.start)/4)*smooth((203-d)/6);
+   actor.position.y=max(s.y,f*(r.ride===2?.96:1.36));
+   if(r.ride!==2)actor.position.x+=r.ride*.31*f;
+   if(!calm&&f>.6&&d>r.spark){
+    r.spark=d+.82;fx.burst(actor.position.x,actor.position.y,.14,[0xffcd44,0xffffff,0x6affff],3,.45)
+   }
+   if(!calm)actor.rotation.z=(r.ride===2?.13*sin(t*7):r.ride*.53)*f
+  }
+ }}
+}
+
 // One camera, one scene. The room sits directly above the first section of track.
 const sound=createSound(),fx=createFX(),aim=new V(),cursor={x:0,y:0};
 let mode='home',rootWorld,rootRoom,sky,road,props,pursuit,room,player,s;
@@ -86199,10 +86471,9 @@ function change(next){
  for(const [id,show] of [['home',mode==='home'],['wardrobe',mode==='wardrobe'],['hud',mode==='run'],['count',mode==='count']])$('#'+id).hidden=!show;
  toast('',0)
 }
-function worldSetup(){
- const w=career.world;
+function worldSetup(w=career.world){
  if(worldKey!==w){
-  worldKey=w;disposeTree(rootWorld);rootWorld=group();
+  rig=null;worldKey=w;disposeTree(rootWorld);rootWorld=group();
   sky=createSky(rootWorld,w);road=createWorld(rootWorld,w);
   props=createProps(rootWorld,w);pursuit=createPursuit(rootWorld,w);
   pausedDraw=false
@@ -86210,7 +86481,7 @@ function worldSetup(){
 }
 function setupLook(){
  const c=career.char,w=career.world,id=cast[c],looks=career.gear[c].slice(0,4);
- const rk=[w,id,career.records[w].shifts,career.stats.runs,badges.filter(b=>b[2]()>=b[3]).length].join();
+ const rk=[w,id,career.records[w].shifts,career.model,badges.filter(b=>b[2]()>=b[3]).length].join();
  if(roomKey!==rk){
   disposeTree(rootRoom);rootRoom=group();room=createRoom(rootRoom,w,id,career.records[w].shifts,badges.filter(b=>b[2]()>=b[3]).length);roomKey=rk
  }
@@ -86220,8 +86491,8 @@ function setupLook(){
  s.id=id;rootRoom.visible=true
 }
 function home(){
- forgetRace();
- const celebrate=mode==='result'&&!s.practice&&(rewards.length>0||s.score>personalBest);cheer=celebrate?1.45:0;if(celebrate)sound.event('win');
+ forgetRace();if(rig)rig.root.visible=false;relay=null;
+ const celebrate=mode==='result'&&!s.rift&&!s.practice&&(rewards.length>0||s.score>personalBest);cheer=celebrate?1.45:0;if(celebrate)sound.event('win');
  if(mode==='pause'&&s?.d)bank(s);
  dismiss();change('home');refreshDaily();worldSetup();
  s=createRun(career.world,0);setupLook();followX=followY=landing=0;fx.reset();tools();dailyGoal=questRun=false;lookAngle=0;peek=0;syncPrefs()
@@ -86248,10 +86519,10 @@ function launch(skip=false,goal='endless',seed,stage=-1){
  change(skip?'run':'intro');sound.event('go');
  if(skip){rootRoom.visible=false;displayHud()}
 }
-function replay(){if(s.practice){launch(true,'practice',s.seed);return}if(ghostMode){launch(true,'ghost');return}if(s.stage>=0){launch(true,'tour',s.seed,s.stage);return}launch(true,dailyGoal?'daily':questRun?'quest':'endless')}
+function replay(){if(s.rift){worldSetup();startRift();return}if(s.practice){launch(true,'practice',s.seed);return}if(ghostMode){launch(true,'ghost');return}if(s.stage>=0){launch(true,'tour',s.seed,s.stage);return}launch(true,dailyGoal?'daily':questRun?'quest':'endless')}
 function vibrate(ms){if(prefs.haptics&&typeof navigator!=='undefined')navigator.vibrate?.(ms)}
 function simEvent(k,o){
- sound.event(k,o);const x=s.x,y=s.y;
+ sound.event(k,o);if(s.rift&&riftEvent(k,o))return;const x=s.x,y=s.y;
  switch(k){
   case 'finish':
    if(s.practice){change('celebrate');sound.event('win');fx.burst(x,1.6,0,[0xffd954,0xffffff],50,1.1)}
@@ -86261,7 +86532,7 @@ function simEvent(k,o){
   case 'shift':toast('Window Shift!',1.35);fx.burst(x,y+1,0,[0x00ffda,0xff52bb,0xe0ff43],45,1.6);break;
   case 'return':toast('Souvenir earned');break;
   case 'near':toast('Close call!',.76);break;
-  case 'boost':toast(o.type==='special'?special[career.world]:powerNames[o.type]);fx.burst(x,y+1,0,[0xe0ff43,0xffffff],14);break;
+  case 'boost':toast(o.type==='special'?special[s.world]:powerNames[o.type]);fx.burst(x,y+1,0,[0xe0ff43,0xffffff],14);break;
   case 'land':landing=.25;fx.burst(x,y+.1,.13,[0xffffff,0xffe999],8,.49);break;
   case 'stumble':toast('Watch the side!',.72);vibrate(24);break;
   case 'bounce':toast(['','Saddle bounce!','','','Bubble lift!','Soda hop!'][career.world],.94);fx.burst(x,y+.03,0,[0x77edff,0xffe587],12);break;
@@ -86270,9 +86541,10 @@ function simEvent(k,o){
  }
 }
 function pause(){
+ if(mode==='cross'){relay.paused=true;return}
  if(!['intro','run','count'].includes(mode))return;
  if(mode!=='count'){wasPause=mode;pauseTime=elapsed}
- swipe=null;change('pause');showPanel('pause');sound.update(career.world,'pause',s,0)
+ swipe=null;change('pause');showPanel('pause');sound.update(s.world,'pause',s,0)
 }
 function resume(){
  dismiss();change('count');last=0;$('#count').textContent='3';sound.event('count')
@@ -86282,6 +86554,9 @@ function action(a){
  const [op,arg]=a.split('-'),n=Number(arg);
  if(handleRankAction(op))return;
  switch(op){
+  case 'rift':showPanel('rift');break;
+  case 'goRift':startRift();break;
+  case 'model':if(!n||career.wins&(1<<(n-1))){career.model=n;save();home();toast(n?'Afterglow on display':'Cup on display')}break;
   case 'rewind':rewindLesson();break;
   case 'practice':launch(true,'practice');break;
   case 'ghost':
@@ -86318,7 +86593,14 @@ function action(a){
 }
 function steer(k){
  if(panel)return;
- if(mode==='run')recordMove(k);
+ if(mode==='run'){
+  if(s.rift&&relay.ride&&s.d<201){
+   if(k==='down'||k==='left'||k==='right'){
+    relay.ride=0;s.grind=0;relay.auto=true;relay.landed=true
+   }else return
+  }
+  recordMove(k)
+ }
  else if(mode==='intro'){if(queuedInput.length<2)queuedInput.push(k)}
  else if(mode==='wardrobe'&&(k==='left'||k==='right'))action(k==='left'?'next':'prev')
 }
@@ -86404,7 +86686,7 @@ function advance(dt){
  }
  time+=dt;cheer=max(0,cheer-dt);landing=max(0,landing-dt);peek=follow(peek,0,5,dt);
  if(toastTime>0&&(toastTime-=dt)<=0)toast('',0);
- if(mode==='intro'){
+ if(mode==='cross'){crossRift(prev)}else if(mode==='intro'){
   if(prev<1.05&&elapsed>=1.05)sound.event('window');
   if(elapsed>=1.9-1e-7){
    const drift=max(0,elapsed-1.9);change('run');rootRoom.visible=false;landing=.25;
@@ -86413,24 +86695,24 @@ function advance(dt){
   }
  }else if(mode==='run'){
   acc+=s.practice?dt*.7:dt;
-  while(acc+1e-9>=1/120&&!s.dead&&!s.finished){acc-=1/120;raceTick();s.step(1/120)}
+  while(acc+1e-9>=1/120&&!s.dead&&!s.finished){acc-=1/120;raceTick();s.step(1/120);if(s.rift&&!s.dead&&!s.finished)riftTick()}
   if(!s.dead&&!s.finished){
-   if(!s.practice&&!announced&&personalBest>0&&s.score>personalBest){announced=true;toast('New world best!');sound.event('record')}
-   if(zoneNo!==Math.floor(s.d/180)){zoneNo=Math.floor(s.d/180);if(!s.boosts.shift)toast(zones[career.world][zoneNo%3])}
+   if(!s.rift&&!s.practice&&!announced&&personalBest>0&&s.score>personalBest){announced=true;toast('New world best!');sound.event('record')}
+   if(!s.rift&&zoneNo!==Math.floor(s.d/180)){zoneNo=Math.floor(s.d/180);if(!s.boosts.shift)toast(zones[career.world][zoneNo%3])}
    displayHud()
   }
  }else if(mode==='celebrate'&&elapsed>1.65){change('result');showPanel('result')
  }else if(mode==='crash'&&elapsed>1.1){
-  change('result');showPanel('result');if(rewards.length)sound.event('unlock');else if(!s.practice&&s.score>previous)sound.event('win')
+  change('result');showPanel('result');if(rewards.length)sound.event('unlock');else if(!s.rift&&!s.practice&&s.score>previous)sound.event('win')
  }
- sound.update(career.world,mode,s,dt)
+ sound.update(s.world,mode,s,dt)
 }
 function pose(dt){
  const local=mode==='pause'||mode==='count'?wasPause:mode,secs=mode==='pause'||mode==='count'?pauseTime:elapsed;
  const t=time,p=local==='intro'?clamp(secs/1.9):local==='crash'?clamp(secs):local==='result'?1:0;
  const actor=player.root,show=local==='home'||local==='wardrobe',intro=local==='intro',dressing=local==='wardrobe',moving=!show&&!intro;
  const isStill=prefs.motion,homeFov=wide?48:58,runFov=wide?54:68,launchT=smooth((p-.05)/.95),crash=local==='result'||local==='crash';
- let fov=homeFov;
+ actor.rotation.z=0;let fov=homeFov;
  if(!dressing&&cam.view?.enabled)cam.clearViewOffset();
  rootRoom.visible=show||intro&&p<.89;
  if(show){
@@ -86465,9 +86747,9 @@ function pose(dt){
   aim.set(followX*.93,1.25+followY,-3.65+zoom*3);
   fov=runFov+(isStill?0:clamp((s.speed-12)*.34,0,4))-zoom*4;
  }
- goalGate.visible=Number.isFinite(s.finish)&&moving&&!s.finished&&s.finish-s.d<100;
+ goalGate.visible=!s.rift&&Number.isFinite(s.finish)&&moving&&!s.finished&&s.finish-s.d<100;
  if(goalGate.visible)goalGate.position.z=s.d-s.finish;
- if(s.finished){
+ if(s.finished&&local!=='cross'){
   const turn=local==='result'?1:smooth(secs/.65);
   actor.rotation.y=pi*turn;
   cam.position.set(s.x,3.85-1.96*turn,6.05-2.15*turn);
@@ -86475,7 +86757,12 @@ function pose(dt){
   fov=runFov-7*turn
  }
  if(abs(cam.fov-fov)>.005){cam.fov=fov;cam.updateProjectionMatrix()}
- cam.lookAt(aim);cam.updateMatrixWorld();
+ cam.lookAt(aim);
+ if(s.rift&&moving&&local!=='cross'){
+  rig.root.visible=true;rig.update(t,actor,dt);
+  if(!isStill&&!crash)cam.rotateZ(clamp((followX-s.x*(wide?.62:.84))*.035,-.039,.039))
+ }
+ cam.updateMatrixWorld();
  const modelMode=s.finished||local==='home'&&cheer>0?'win':local==='result'?'crash':local;
  ghostPose(dt,local);player.update(s,t,dt,modelMode,p);if(rootRoom.visible)room.update(t,intro?p:0);
  road.update(s,t,dt);props.update(s,t,dt,prefs.contrast);pursuit.update(s,t,dt,local,p);
@@ -86490,7 +86777,12 @@ function frame(now){
  const stopped=['pause','count','result'].includes(mode);
  if(!document.hidden&&(!stopped||!pausedDraw)){render(stopped?0:dt);pausedDraw=stopped}
  if(mode==='run'&&raw<.2){frameTotal+=raw;frames++;
-  if(frames>=90){let avg=frameTotal/frames;if(avg>.024&&density>.7)resolution(density*.85);else if(avg<.0175&&density<ceiling)resolution(density*1.06);frames=frameTotal=0}
+  if(frames>=36&&frameTotal/frames>.022&&density>.7){
+   resolution(density*.84);frames=frameTotal=0
+  }else if(frames>=180){
+   if(frameTotal/frames<.0174&&density<ceiling)resolution(density*1.09);
+   frames=frameTotal=0
+  }
  }
  requestAnimationFrame(frame)
 }
