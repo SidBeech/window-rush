@@ -197,6 +197,37 @@ label.setting input{width:52%;accent-color:var(--acid);appearance:auto;-webkit-a
 @media(prefers-reduced-motion:reduce){
  button,#vignette,#hint{transition:none}
 }
+#dock [data-action=ranks] .icon{color:var(--acid)}
+#sheet .rankBoard h2{font-size:clamp(25px,7vw,35px)}
+#sheet .rankBoard header{margin-bottom:10px}
+.identity,.worldPick,.placing{display:flex;align-items:center;gap:10px}
+.identity,.worldPick{justify-content:space-between}
+.editProfile{gap:9px;font-size:17px;font-weight:800;color:var(--acid);min-height:44px}
+.editProfile .icon:last-child{width:16px}
+.worldPick{background:#0b092662;border-radius:32px;padding:4px;margin:12px 0}
+.worldPick strong{font-size:17px;font-weight:900;text-align:center;letter-spacing:-.035em}
+.rankNote{font-weight:700;color:var(--dim);font-size:13px;margin:14px 0 6px}
+.placing{padding:10px 4px;border-bottom:1px solid #ffffff20;font-variant-numeric:tabular-nums;min-height:64px}
+.placing .position{flex:0 0 22px;text-align:center;font:italic 1000 19px var(--heavy);letter-spacing:-.05em;color:var(--dim)}
+.placing img{width:42px;height:42px;border-radius:50%;object-fit:contain;flex:none;background:#ffffff12}
+.placing .runnerName{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;font-weight:850;letter-spacing:-.018em}
+.placing small{display:block;font-size:11px;margin-top:2px;color:var(--dim);letter-spacing:0;font-weight:600}
+.placing b{font:italic 1000 19px var(--heavy);letter-spacing:-.035em}
+.placing.isMe{background:#deff4714;border-radius:12px;border-color:transparent}
+.placing.isMe .runnerName,.placing.isMe b{color:var(--acid)}
+.placing em{font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.noRanks{text-align:center;margin:22px 0 14px}
+.noRanks .icon{color:#ffda43;width:52px;height:52px}
+#sheet .noRanks h3{font:italic 1000 25px var(--heavy);letter-spacing:-.035em;margin:4px 0;color:white}
+#sheet .fine{font-size:12px;text-align:center;margin:16px 0 2px}
+#sheet .rankStatus,#sheet #nameError{color:var(--acid);font-weight:750}
+#sheet #nameError:empty{display:none}
+.playerLabel{display:block;margin-bottom:6px;font-weight:750}
+#sheet #playerName{display:block;width:100%;border-radius:14px;background:#0c0925b3;font-size:19px;letter-spacing:.02em;font-weight:800;padding:15px;border:1px solid #ffffff42;outline-color:var(--acid);user-select:text;-webkit-user-select:text;cursor:text;touch-action:manipulation}
+#playerName::placeholder{color:#aba6c3}
+.leaveLink,.rankResult{gap:8px;color:var(--acid);font-weight:800;min-height:44px;width:100%;margin-top:8px}
+.leaveLink{color:#fca3a8;font-size:14px}
+@media(max-width:375px){.placing{gap:6px}.placing img{width:32px;height:32px}.placing .runnerName{font-size:14px}.placing b{font-size:16px}.worldPick strong{font-size:15px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta property="og:image" content="https://sidbeech.github.io/window-rush/icon-512.png"></head>
 <body>
@@ -85624,6 +85655,8 @@ function bank(s){
 }
 
 const glyphs={
+ ranks:'M2 21V10H8V21M8 21V4H16V21M16 21V13H22V21ZM11 9L12 8V13M2 21H22',
+ person:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
  star:'M12 2l3 6.3 7 1-5.1 5 .9 7-5.8-3.2-6 3.2 1.1-7-5.1-5 7-1Z',
  music:'M9 18V6l12-3v13M9 18a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 16a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M9 10l12-3',
  mute:'M3 3l18 18M20 13V3L9 6m0 4v8a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',
@@ -85657,7 +85690,7 @@ function tools(){
 const circleSmall=(a,k,label)=>btn(a,icon(k),'',label);
 function prepareUI(){
  $('#pause').innerHTML=icon('pause');$('#start').innerHTML='Start run '+icon('go');
- $('#dock').innerHTML=[['wardrobe','Wardrobe'],['book','Records'],['shelf','Trophies'],['clock','Modes']].map(([k,t])=>btn(k,icon(k)+t)).join('');tools()
+ $('#dock').innerHTML=[['wardrobe','Wardrobe'],['ranks','Ranks'],['shelf','Trophies'],['clock','Modes']].map(([k,t])=>btn(k,icon(k)+t)).join('');tools()
 }
 let tab=0,lookAngle=0,peek=0,panel='',toastTime=0,toastId=0;
 function toast(msg,time=1.5){$('#toast').textContent=msg;toastTime=time;toastId++}
@@ -85681,12 +85714,15 @@ function switchButton(k,label){return '<button class="setting" data-action="swit
 function showPanel(id){
  panel=id;const el=$('#sheet'),w=career.world,c=career.char,a=career.stats;
  $('#veil').hidden=false;let html='';
- if(id==='globe'){
+ if(id==='board')html=boardPanel();
+ else if(id==='profile')html=profilePanel();
+ else if(id==='leave')html=leavePanel();
+ else if(id==='globe'){
   const symbols=['train','mountain','city','space','sea','cake'];
   html=header('Worlds')+'<div class="menu">'+worlds.map((n,i)=>btn('world-'+i,'<i class="swatch" style="background:linear-gradient(145deg,#'+colours[i][0].toString(16).padStart(6,'0')+',#'+colours[i][1].toString(16).padStart(6,'0')+')">'+icon(symbols[i])+'</i><span>'+n+'<small>'+zones[i][0]+' · '+fmt(career.records[i].best)+' pts</small></span>'+icon(i===w?'check':'right'),i===w?'selected':'')).join('')+'</div>'
  }else if(id==='book'){
   function entry(r,name,portrait=''){return row(name,fmt(r.best),fmt(r.runs)+' runs · '+fmt(r.distance)+' m best · '+fmt(r.stars)+' stars',portrait)}
-  html=header('Records')+cap('Lifetime')+row('Best score',fmt(a.best))+row('Longest run',fmt(a.distance)+' m')+row('Runs',fmt(a.runs))+row('Stars',fmt(a.stars))+row('Longest chain',fmt(a.chain))+row('Window Shifts',fmt(a.shifts))+row('Daily goals',fmt(career.dailies))+
+  html=header('Records')+btn('ranks',icon('ranks')+'Leaderboard '+icon('right'),'setting')+cap('Lifetime')+row('Best score',fmt(a.best))+row('Longest run',fmt(a.distance)+' m')+row('Runs',fmt(a.runs))+row('Stars',fmt(a.stars))+row('Longest chain',fmt(a.chain))+row('Window Shifts',fmt(a.shifts))+row('Daily goals',fmt(career.dailies))+
   '<h3>Worlds</h3>'+career.records.map((r,i)=>entry(r,worlds[i])).join('')+'<h3>Runners</h3>'+career.people.map((r,i)=>entry(r,names[i],'<img alt="" src="'+faces[cast[i]]+'">')).join('')+
   (savedOK?'':'<p>Storage unavailable. Your records will last for this session.</p>')
  }else if(id==='shelf'){
@@ -85694,7 +85730,7 @@ function showPanel(id){
    const got=current()>=n;return row(name,got?icon('check'):fmt(current())+' / '+n,goal,'<span style="flex:0" class="'+(got?'gold':'')+'">'+icon('shelf')+'</span>')
   }).join('')+'<h3>Window Shift souvenirs</h3>'+worlds.map((n,i)=>row(n,fmt(career.records[i].shifts))).join('')
  }else if(id==='settings'){
-  html=header('Settings')+btn('help',icon('help')+'<span>How to play</span>'+icon('right'),'setting')+switchButton('mute','Mute all')+
+  html=header('Settings')+(mode==='home'?btn('profile',icon('person')+'<span>'+(playerTag.name||'Add username')+'</span>'+icon('right'),'setting'):'')+btn('help',icon('help')+'<span>How to play</span>'+icon('right'),'setting')+switchButton('mute','Mute all')+
    [['music','Music'],['sfx','Effects']].map(([k,t])=>'<label class="setting"><span>'+t+'</span><input type="range" min="0" max="100" step="1" value="'+Math.round(prefs[k]*100)+'" data-sound="'+k+'"></label>').join('')+
    [['hints','Show opening tips'],['motion','Reduce camera movement'],['haptics','Vibration'],['contrast','High contrast hazards'],['left','Left-handed HUD'],['low','Lower graphics']].map(v=>switchButton(...v)).join('')+btn('close','Done','primary')
  }else if(id==='help'){
@@ -85723,6 +85759,7 @@ function showPanel(id){
   (dailyGoal||questRun?'<p>'+g[0]+' · '+(s[g[1]]>=g[2]?'Complete':fmt(s[g[1]])+' / '+g[2])+'</p>':'')+
   (rewards.length?'<div class="earnedList">'+rewards.join(' · ')+'</div>':'')+
   (s.stage>=0?'<p>'+district(s.stage)+' · '+Math.ceil(s.finish-s.d)+' m to go</p>':'')+
+  ((s.rankRun||s.rankLimit)?'<button class="rankResult" id="rankResult" data-action="ranks">'+rankCaption()+'</button>':'')+
   (s.earnedRevive&&!s.usedRevive?btn('revive',icon('bolt')+'Second chance','primary'):'')+
   btn('retry',icon('retry')+(ghostMode?'Race again':'Run again'),s.earnedRevive&&!s.usedRevive?'secondary':'primary')+btn('home',icon('home')+'Bedroom','secondary')+
   (!ghostMode&&!questRun&&!dailyGoal&&s.stage<0&&s.d<85&&career.records[w].distance<104?
@@ -85734,7 +85771,10 @@ function showPanel(id){
  el.focus?.({preventScroll:true})
 }
 function dismiss(){$('#home').inert=false;panel='';$('#veil').hidden=true;$('#sheet').innerHTML='';toast('',0)}
-function closePanel(){if(panel==='help'){showPanel('settings');return}if(mode==='pause'){if(panel==='pause')resume();else showPanel('pause')}else if(mode==='result')home();else dismiss()}
+function closePanel(){
+ if(panel==='profile'||panel==='leave'){boardError='';showPanel('board');return}
+ if(panel==='board'&&mode==='result'){showPanel('result');return}
+ if(panel==='help'){showPanel('settings');return}if(mode==='pause'){if(panel==='pause')resume();else showPanel('pause')}else if(mode==='result')home();else dismiss()}
 let hintKey='',lastPower='',lastBag='',lastTrack='';
 function displayHud(){
  const b=s.boosts,zone=Math.floor(s.d/180)%3,w=career.world;
@@ -85939,6 +85979,203 @@ function lessonResult(){
  btn('retry','Restart practice','secondary')+btn('home','Bedroom','secondary')+'</div>'
 }
 
+// Guest play never sends scores. A browser-local key controls a single public nickname.
+const boardURL='https://script.google.com/macros/s/AKfycbzRalHZ5PTi6kWCycoqmWgAwB2qU51LAEYhsXn3TLmHqM9FlOmlOJtIbzG-_X6SALG5lw/exec';
+const playerKey='windowrush.player.v1',outboxKey='windowrush.pending.v1';
+const validName=n=>typeof n==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_]{2,13}$/.test(n);
+function localRead(key){
+ try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}
+}
+function localWrite(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}
+}
+function identity(){
+ const p=localRead(playerKey);
+ return p&&typeof p.token==='string'&&/^[a-f0-9]{32}$/.test(p.token)?{token:p.token,name:validName(p.name)?p.name:''}:{token:'',name:''}
+}
+function pendingRuns(who){
+ const q=localRead(outboxKey);
+ return who.name&&q?.token===who.token&&Array.isArray(q.runs)?q.runs.filter(r=>r&&Number.isInteger(r.world)&&r.world>=0&&r.world<6&&Number.isSafeInteger(r.score)&&Array.isArray(r.moves)).slice(0,6):[]
+}
+const playerTag=identity();
+let readCounter=0;
+let boardRows=[],boardReady=false,boardScope=-1,boardBusy='',boardError='',boardDraft='',boardLimit=20;
+let boardPending=pendingRuns(playerTag);
+const boardErrors={
+ name:'Use 3–14 letters, numbers or underscores. Start with a letter or number.',
+ taken:'That name is taken. Try a different one.',
+ busy:'The leaderboard is busy. Try again shortly.',
+ missing:'Your username is no longer registered. Join again to post scores.',
+ full:'This leaderboard is full. You can still play as a guest.',
+ replay:'This run could not be verified. Your personal record is safe.',
+ storage:'Enable browser storage to keep control of your username.',
+ invalid:'Could not verify this request. Refresh and try again.',
+ network:'Leaderboard unavailable. You can still play offline.'
+};
+function orderedRows(scope){
+ const sorted=boardRows.filter(r=>scope===-1||r.world===scope)
+  .sort((a,b)=>b.score-a.score||b.metres-a.metres||a.name.toLowerCase().localeCompare(b.name.toLowerCase(),'en'));
+ const namesSeen=new Set();
+ return sorted.filter(r=>!namesSeen.has(r.name)&&namesSeen.add(r.name))
+}
+function mine(rows){return rows.findIndex(r=>r.name===playerTag.name)}
+function refreshRanks(){
+ if(panel==='board')showPanel('board');
+ else if(panel==='result'&&$('#rankResult'))$('#rankResult').innerHTML=rankCaption();
+}
+function savePending(){
+ localWrite(outboxKey,{token:playerTag.token,runs:boardPending})
+}
+function sameOrBetter(a,b){
+ return a.score>b.score||a.score===b.score&&a.metres>=(b.metres||0)
+}
+function recordRank(){
+ if(!tape||s.practice||s.usedRevive||s.stage>=0||dailyGoal||questRun||s.score<1)return;
+ if(tape.tick>216000||tape.moves.length>16000){s.rankLimit=true;return}
+ s.rankRun={world:s.world,metres:Math.floor(s.d),id:tape.id,seed:tape.seed,tick:tape.tick,moves:tape.moves.slice(),score:s.score};
+ if(!playerTag.name||boardBusy==='leave')return;
+ const prior=boardRows.find(r=>r.name===playerTag.name&&r.world===s.world);
+ if(prior&&sameOrBetter(prior,s.rankRun)||boardPending.some(r=>r.world===s.world&&sameOrBetter(r,s.rankRun)))return;
+ boardPending=boardPending.filter(r=>r.world!==s.world);
+ boardPending.push(s.rankRun);savePending();sendNext()
+}
+function sendNext(){
+ if(playerTag.name&&!boardBusy&&boardPending.length)boardRequest('post','',boardPending[0])
+}
+function clearIdentity(){
+ playerTag.name='';playerTag.token='';boardPending=[];savePending();localWrite(playerKey,playerTag);
+}
+async function boardRequest(op,name='',run=null){
+ if(boardBusy)return;
+ const edit=op==='join'||op==='rename'||op==='leave';
+ if(op==='join'&&!playerTag.token){
+  try{
+   playerTag.token=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  }catch(e){boardError='storage';showPanel('profile');return}
+ }
+ if(op==='join'&&!localWrite(playerKey,playerTag)){boardError='storage';showPanel('profile');return}
+ const request=++readCounter,view=panel;
+ boardBusy=op;boardError='';
+ if(edit)showPanel(view);
+ else refreshRanks();
+ let again=false;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
+ try{
+  const payload={op};
+  if(playerTag.token)payload.token=playerTag.token;
+  if(name)payload.name=name;
+  if(run)payload.run=run;
+  const response=await fetch(boardURL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',
+    headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),signal:controller.signal});
+  if(!response.ok)throw Error('network');
+  const result=await response.json();
+  if(request!==readCounter)return;
+  if(!result.ok){
+    boardError=Object.hasOwn(boardErrors,result.error)?result.error:'network';
+    if(boardError==='missing')clearIdentity();
+    if(boardError==='replay'&&op==='post'){boardPending=boardPending.filter(x=>x!==run);savePending()}
+  }else{
+    if(!Array.isArray(result.rows)||!(result.me===''||validName(result.me)))throw Error('bad reply');
+    boardRows=result.rows.filter(r=>r&&validName(r.name)&&cast.includes(r.id)&&Number.isInteger(r.world)&&r.world>=0&&r.world<6&&
+     Number.isSafeInteger(r.metres)&&r.metres>=0&&Number.isSafeInteger(r.score)&&r.score>0);
+    boardReady=true;
+    if(op==='leave'||(!result.me&&playerTag.name))clearIdentity();
+    else if(playerTag.token&&result.me){
+     playerTag.name=result.me;localWrite(playerKey,playerTag);
+     boardPending=boardPending.filter(x=>!boardRows.some(y=>y.name===playerTag.name&&x.world===y.world&&sameOrBetter(y,x)));
+     savePending()
+    }
+    if(op==='post'&&boardPending.includes(run)){boardPending=boardPending.filter(x=>x!==run);savePending()}
+    if(edit){boardDraft='';boardScope=-1;tools()}
+    again=true
+  }
+ }catch(e){if(request===readCounter)boardError='network'}
+ finally{
+  clearTimeout(timeout);if(request!==readCounter)return;boardBusy='';
+  if(edit&&panel===view)showPanel(boardError?view:'board');
+  else refreshRanks();
+  if(again)sendNext()
+ }
+}
+function rankingRow(r,i){
+ const me=r.name===playerTag.name;
+ return '<div class="placing'+(me?' isMe':'')+'"><span class="position">'+(i+1)+'</span>'+
+ '<img alt="" src="'+faces[r.id]+'"><span class="runnerName">'+r.name+(me?' <em>You</em>':'')+
+ '<small>'+worlds[r.world]+' · '+fmt(r.metres)+' m</small></span><b>'+fmt(r.score)+'</b></div>'
+}
+function boardPanel(){
+ const list=orderedRows(boardScope),rank=mine(list),me=playerTag.name;
+ const place=boardScope===-1?'All worlds':worlds[boardScope];
+ const gap=rank>0?list[rank-1].score-list[rank].score+1:0;
+ let caption=rank===0?'You lead this board':rank>0?fmt(gap)+' points to pass '+list[rank-1].name:'Best Endless score before a second chance';
+ let status=boardError?boardErrors[boardError]:boardBusy==='post'?'Checking your run…':boardBusy?'Refreshing…':'';
+ if(boardPending.length&&!boardBusy)status+=' '+boardPending.length+' pending. Refresh to retry.';
+ return '<div class="rankBoard">'+header('Leaderboard')+
+ '<div class="identity">'+btn('profile',icon('person')+'<span>'+(me||'Add username')+'</span>'+icon('right'),'editProfile')+
+ btn('refresh',icon('retry'),'circle','Refresh scores')+'</div>'+
+ '<div class="worldPick">'+circle('rankPrev','left','Previous ranking')+'<strong>'+place+'</strong>'+circle('rankNext','right','Next ranking')+'</div>'+
+ (status?'<p role="status" class="rankStatus">'+status+'</p>':'')+
+ (list.length?'<div class="rankNote">'+caption+'</div>'+list.slice(0,boardLimit).map(rankingRow).join('')+
+  (rank>=boardLimit?'<div class="rankNote">Your position</div>'+rankingRow(list[rank],rank):'')+
+  (boardLimit<list.length?btn('moreRanks','Show more','secondary'):''):
+  boardReady?'<div class="noRanks">'+icon('shelf')+'<h3>Set the pace</h3><p>No scores here yet. '+(me?'Finish an Endless run to take first place.':'Add a username and finish an Endless run to take first place.')+'</p></div>':'')+
+ (mode==='home'&&me?btn('rankPlay','Run '+(boardScope<0?worlds[career.world]:place)+' '+icon('go'),'primary'):'')+
+ '<p class="fine">One best score per player. Endless and ghost races count up to the first crash.</p>'+
+ (mode==='result'?btn('backResult','Back to results','secondary'):btn('book',icon('book')+'Personal records','secondary'))+'</div>'
+}
+function profilePanel(){
+ const editing=!!playerTag.name,pending=!!boardBusy;
+ const extra=!editing&&mode==='result'&&s.rankRun?' Your '+fmt(s.rankRun.score)+' point run will be included.':'';
+ const safeValue=validName(boardDraft)?boardDraft:'';
+ return header(editing?'Your profile':'Join the ranks')+
+ '<label class="playerLabel" for="playerName">Public username</label>'+
+ '<input id="playerName" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="14" placeholder="Your nickname" value="'+safeValue+'" '+(pending?'disabled':'')+'>'+
+ '<p id="nameError" role="alert"></p><p>3–14 letters, numbers or underscores. Start with a letter or number.</p>'+
+ '<p>Your name, runner and best scores are public. Ranked runs send moves for verification. Only this browser can edit your profile.'+extra+'</p>'+
+ (boardError?'<p class="rankStatus" role="alert">'+boardErrors[boardError]+'</p>':'')+
+ (pending?'<p role="status">Saving…</p>':btn('saveName',editing?'Save name':'Join leaderboard','primary')+
+ btn('cancelName','Back','secondary')+(editing?btn('leaveConfirm','Leave leaderboard','leaveLink'):''))
+}
+function leavePanel(){
+ return header('Leave ranks?')+'<p>Remove your public username and scores? Your local records, outfits and medals will stay here.</p>'+
+ (boardError?'<p role="alert">'+boardErrors[boardError]+'</p>':'')+
+ (boardBusy?'<p role="status">Removing…</p>':btn('cancelName','Keep my profile','primary')+btn('leaveRanks','Remove public profile','secondary'))
+}
+function rankCaption(){
+ const rows=orderedRows(-1),index=mine(rows);
+ return icon('ranks')+(s.rankLimit?'Leaderboard · Local run only':!playerTag.name?'Leaderboard · Add username':
+ boardBusy==='post'?'Checking your run…':boardPending.length?'Leaderboard · Pending':index>=0?'Leaderboard · #'+(index+1):'Leaderboard')
+}
+function openRanks(){
+ boardScope=-1;boardLimit=20;boardError='';
+ showPanel('board');
+ if(!boardBusy){if(boardPending.length)sendNext();else boardRequest('read')}
+}
+function handleRankAction(op){
+ switch(op){
+  case 'ranks':openRanks();break;
+  case 'refresh':if(boardPending.length)sendNext();else boardRequest('read');break;
+  case 'moreRanks':boardLimit+=20;showPanel('board');break;
+  case 'rankPrev':case 'rankNext':boardScope=(boardScope+1+(op==='rankNext'?1:6))%7-1;boardLimit=20;showPanel('board');break;
+  case 'rankPlay':if(boardScope>=0){career.world=boardScope;home();save()}launch(false,'endless');break;
+  case 'profile':if(boardBusy==='read'){readCounter++;boardBusy=''}if(boardBusy){toast('Finishing your update…');break}
+    boardDraft=playerTag.name;boardError='';showPanel('profile');break;
+  case 'cancelName':boardError='';showPanel('board');break;
+  case 'backResult':showPanel('result');break;
+  case 'leaveConfirm':boardError='';showPanel('leave');break;
+  case 'leaveRanks':boardRequest('leave');break;
+  case 'saveName':{
+    const name=$('#playerName').value.trim();
+    if(!validName(name)){
+      const label=$('#nameError');label.textContent=boardErrors.name;$('#playerName').focus?.();break
+    }
+    boardDraft=name;boardRequest(playerTag.name?'rename':'join',name,!playerTag.name&&mode==='result'?s.rankRun:null);break
+  }
+  default:return false;
+ }
+ return true
+}
+
 // One camera, one scene. The room sits directly above the first section of track.
 const sound=createSound(),fx=createFX(),aim=new V(),cursor={x:0,y:0};
 let mode='home',rootWorld,rootRoom,sky,road,props,pursuit,room,player,s;
@@ -86029,7 +86266,7 @@ function simEvent(k,o){
   case 'stumble':toast('Watch the side!',.72);vibrate(24);break;
   case 'bounce':toast(['','Saddle bounce!','','','Bubble lift!','Soda hop!'][career.world],.94);fx.burst(x,y+.03,0,[0x77edff,0xffe587],12);break;
   case 'break':fx.burst(x,y+.7,-.55,[0xf94226,0xe0ff43,0xf4f6ee],26,1.44);vibrate(18);break;
-  case 'crash':s.missed=o.type;bank(s);storeRace();change('crash');fx.burst(x,y+.96,0,[0xff4f27,0xffb520,0xffffff],32,1.24);vibrate(65);break
+  case 'crash':s.missed=o.type;bank(s);storeRace();recordRank();change('crash');fx.burst(x,y+.96,0,[0xff4f27,0xffb520,0xffffff],32,1.24);vibrate(65);break
  }
 }
 function pause(){
@@ -86043,6 +86280,7 @@ function resume(){
 function action(a){
  sound.unlock();if(a!=='mute')sound.event('click');
  const [op,arg]=a.split('-'),n=Number(arg);
+ if(handleRankAction(op))return;
  switch(op){
   case 'rewind':rewindLesson();break;
   case 'practice':launch(true,'practice');break;
@@ -86094,6 +86332,13 @@ function tapRoom(x,y){
  if(hit)action(hit)
 }
 function wire(){
+ document.addEventListener('keydown',e=>{
+  if(e.target?.id!=='playerName'||panel!=='profile'||e.isComposing)return;
+  if(e.key==='Enter'){e.preventDefault();action('saveName')}
+  if(e.key==='Escape'){e.preventDefault();action('cancelName')}
+ });
+ window.addEventListener('online',sendNext);
+ if(boardPending.length)sendNext();
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('button[data-action]');
   if(b){if(panel&&!$('#sheet').contains(b))return;action(b.dataset.action);b.blur()}else if(e.target===$('#veil'))closePanel()
