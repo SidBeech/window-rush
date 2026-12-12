@@ -64,7 +64,8 @@ h1,h2,h3,p{margin:0}
 .panes .got{background:#20ffe9;box-shadow:0 1px 9px #15e8ed}
 #scorebox,#toast,#target,#hint{left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
 #scorebox{top:var(--top);filter:drop-shadow(0 2px 0 #170e33)}
-#score{font-size:clamp(34px,5vh,54px)}
+#score{font-size:clamp(34px,5vh,54px);paint-order:stroke fill;-webkit-text-stroke:.085em #17142e;letter-spacing:-.025em;text-shadow:0 .045em #17142e}
+#track,#pb{paint-order:stroke fill;-webkit-text-stroke:2.4px #17142e;text-shadow:0 1px 2px #17142e}
 #track{font-size:13px;font-weight:800;margin-top:4px;letter-spacing:.01em}
 #powers{left:var(--edge);top:calc(var(--top) + 76px);display:flex;align-items:start;flex-direction:column;gap:6px}
 .boost{background:#18132ee0;border-radius:9px;font-size:12px;padding:6px 9px;min-width:87px;overflow:hidden}
@@ -239,11 +240,11 @@ label.setting input{width:52%;accent-color:var(--acid);appearance:auto;-webkit-a
 #sheet:has(.raceBrief) header{margin:0 0 9px}
 .raceBrief .cap{font-size:11px;line-height:1.25;letter-spacing:.09em;color:#d2d2ef}
 .riftRoute{display:grid;gap:6px;padding:0;margin:12px 0 16px;list-style:none}
-.riftRoute li{display:flex;align-items:center;position:relative;isolation:isolate;gap:10px;padding:0 33% 0 12px;min-height:clamp(67px,9.5vh,90px);background:linear-gradient(108deg,var(--base) 12%,#1d1b36 60%,var(--base) 60%);border-left:3px solid var(--stripe);border-radius:4px 11px 11px 4px}
+.riftRoute li{display:flex;align-items:center;position:relative;isolation:isolate;gap:10px;padding:0 40% 0 12px;min-height:clamp(67px,9.5vh,90px);background:linear-gradient(108deg,var(--base) 12%,#1d1b36 60%,var(--base) 60%);border-left:3px solid var(--stripe);border-radius:4px 11px 11px 4px}
 .riftRoute li:before{content:"";position:absolute;inset:0 0 0 54%;border-radius:0 11px 11px 0;z-index:-1;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%);background:linear-gradient(110deg,transparent 55%,#ffffff25 55% 61%,transparent 61% 64%,#ffffff25 64% 67%,transparent 67%),linear-gradient(30deg,var(--tone),var(--stripe))}
 .riftRoute b{color:var(--stripe);font-size:clamp(22px,6vw,30px)}
-.riftRoute strong{font:italic 1000 clamp(15px,4.6vw,20px)/1.05 var(--heavy);letter-spacing:-.04em}
-.riftRoute small{display:block;margin-top:4px;font-size:12px;color:var(--stripe)}
+.riftRoute strong{display:block;font:italic 1000 clamp(15px,4.6vw,20px)/1.04 var(--heavy);letter-spacing:-.04em;text-wrap:balance}
+.riftRoute small{display:block;margin-top:4px;line-height:1.06;font-size:12px;color:var(--stripe)}
 .riftRoute img{position:absolute;width:39%;height:102%;right:0;object-fit:contain;filter:drop-shadow(0 4px 2px #13052d61)}
 .runnerKit{display:flex;align-items:center;gap:12px;line-height:1.16}
 .runnerKit img{width:60px;height:60px;object-fit:contain}
@@ -271,7 +272,7 @@ label.setting input{width:52%;accent-color:var(--acid);appearance:auto;-webkit-a
  #sheet:has(.raceBrief) header{margin-bottom:4px}#sheet:has(.raceBrief) h2{font-size:28px}
  #sheet .riftKit .primary{min-height:42px;font-size:19px;padding:7px;margin-top:10px}
  #sheet .riftKit .secondary{margin-top:6px}
- .riftRoute li{min-height:clamp(58px,18vh,78px)}
+ .riftRoute li{min-height:clamp(58px,18vh,78px);padding-right:39%}
 }
 #riftFlash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,#ffffffb0,#b9fffe);opacity:0}
 #riftCut{display:none;position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#36357a,#16142b 70%);align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#74fff6}
@@ -84369,6 +84370,35 @@ function* worldSteps(parent,world) {
    C(s*10.17,9.19,z+3.35,.48,.93,greenRoof,0,0,P/4,0,4);
  }
  const greenRoof=0x308f93;
+ // Soft painted contact shadows share the platform's static vertex batch.
+ // The outer ring matches the lit paving, and the inner ring leans purple.
+ function platformShadow(x,z,w,d){
+   const start=pos.length/3,steps=16;
+   pos.push(x,.118,z);col.push(70,37,39);
+   for(let j=0;j<steps;j++){
+     const angle=2*P*j/steps,dx=cos(angle)*w,dz=sin(angle)*d;
+     pos.push(x+.70*dx,.117,z+.69*dz,x+dx,.115,z+dz);
+     col.push(102,50,45,200,91,54);
+     const k=start+1+2*j,l=start+1+2*((j+1)%steps);
+     inx.push(start,l,k,k,l,k+1,k+1,l,l+1);
+   }
+ }
+ function luggage(x,z,c,h){
+   const leather=0x6d3d49;
+   platformShadow(x,z,.82,.76);
+   const y=.2+h*.5;
+   for(const a of S){
+     C(x+a*.35,.20,z,.096,.5,ink,1,P/2);
+     B(x+a*.125,y+h*.5+.068,z,.043,.17,.06,leather);
+     B(x+a*.296,y,z,.099,h+.02,.599,leather);
+     B(x+a*.296,y+.047,z+.312,.105,.125,.042,gold);
+   }
+   B(x,y,z,.907,h,.57,c);
+   B(x,y+h*.5+.145,z,.32,.062,.09,leather);
+   B(x,y+.083,z+.296,.28,.18,.025,milk,0,0,-.23);
+   B(x,y+.083,z+.315,.173,.058,.019,0x177e8c,0,0,-.23);
+   B(x,y-h*.24,z+.299,.14,.14,.029,gold,0,0,P*.25)
+ }
  function perth(zone,n){
    const green=0x236573, navy=0x27345f, cream=0xffdda6;
    if(zone===0){
@@ -84378,24 +84408,41 @@ function* worldSteps(parent,world) {
        B(s*4.72,.119,-15,.22,.02,30,gold);
        for(let j=0;j<4;j++){
          let z=-3.75-j*7.5;
+         // Platform seams, timber edge and the broken safety stripe.
+         B(s*7.38,.114,z-3.73,6.1,.007,.036,0xbe806b);
+         B(s*4.43,.111,z,.23,.036,7.48,cream);
+         B(s*4.91,.117,z,.068,.018,6.99,milk);
+         platformShadow(s*5.28,z+.23,.62,1.08);
          archway(s,z);
          if(n!==1||j!==1)platform(s,z,7.5);
          if(j===1||j===3){
            for(let k of S)B(s*6.5+.79*k,4.22,z,.05,.98,.06,navy);
-           if((j===1&&n===0)||(n===2&&s<0)){
+           if((j===1&&n===0&&s<0)||(n===2&&j===3&&s>0)){
              clockFace(s*6.5,3.28,z,.85);
            }else{
-             sign(s*6.41,3.64,z,2.98,.76,j===3?'TO CITY  ›':s>0?'02    QUAY':'01    PERTH',milk,green,-s*.32);
+             sign(s*6.41,3.64,z,2.98,.76,j===3?(s>0?'TO CITY  ›':'‹  TO QUAY'):s>0?'02    QUAY':'01    PERTH',milk,green,-s*.32);
            }
          }
          let y=.59;
-         if((j+n)%2){
+         if((j+n+(s<0?0:1))%2){
+           platformShadow(s*7.49,z,1.31,2.64);
            B(s*7.35,y,z,1,.14,3.74,0xc66a42);
            for(let k of S)B(s*7.4,.34,z+k*1.32,1,.5,.17,green);
            for(let k=0;k<3;k++)B(s*7.87,y+.2+k*.21,z,.08,.16,3.74,0xed8754);
+           if(j===0||j===1&&n!==1){
+             luggage(s*6.18,z+.76,n===2?0x597fc4:0xee5040,.88);
+             luggage(s*6.05,z-.12,0xffbe33,.57)
+           }
          }else{
+           platformShadow(s*7.09,z,1.19,2.29);
            B(s*7,.50,z,1.26,.84,2.88,green);B(s*7,.94,z,1.36,.17,2.98,cream);
-           for(let k=0;k<4;k++)O(s*7,1.08,z-1.1+k*.72,.65,.58+rand()*.32,.68,k%2?0x53ab76:0x5dc389);
+           for(let k=0;k<4;k++)O(s*7,1.08,z-1.1+k*.72,.65,.58+rand()*.32,.68,k%2?0x289277:0x49b584);
+           B(s*6.357,.31,z,.041,.083,2.88,cream);
+           for(let k=0;k<5;k++){
+             const dx=s*6.53,dz=z-1.16+.57*k,h=1.38+.16*sin(k*4+n);
+             O(dx,h,dz,.137,.148,.16,k%2?0xff6559:0xffda60);
+             O(dx-s*.071,h+.06,dz+.069,.064,.063,.06,cream)
+           }
          }
        }
        // Trusses sit above the flyable airspace.
@@ -87099,8 +87146,8 @@ function riftMenu(){
   cap('Solo · 720 m · Best '+fmt(career.rifts[w]))+'<ol class="riftRoute">'+list+'</ol></section>'+
   '<section class="riftKit"><div class="runnerKit"><img alt="" src="'+faces[cast[c]]+'"><div>'+
   cap(names[c]+' · '+name)+'<strong>'+desc+'</strong></div></div>'+
-  '<p>Collect '+chargeGoals.join(' / ')+' stars to trigger your power on each leg. The pace climbs at every gate.</p>'+
-  '<p>Follow the stars and dodge the marked lanes. Jump onto the rail or a wall to chain tricks up to 5×.</p>'+
+  '<p>Your power takes '+chargeGoals[0]+', '+chargeGoals[1]+' and '+chargeGoals[2]+' stars on successive legs. Each gate raises the pace.</p>'+
+  '<p>Follow the stars. Dodge red crosses. Jump onto a wall or rail to build your combo.</p>'+
   btn('goRift','Enter rift '+icon('go'),'primary')+btn('wardrobe','Change runner','secondary')+'</section></div>'
 }
 function startRift(){
