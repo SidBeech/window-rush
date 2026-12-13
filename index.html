@@ -474,6 +474,86 @@ body[data-mode=run] #scorebox:has(#flow:not([hidden]))~#powers{top:calc(var(--to
  #powers .boost{min-width:70px;max-width:31vw;font-size:clamp(10px,2.9vw,12px);padding:5px 7px}
  #flow{min-width:72px;font-size:clamp(8px,2.5vw,10px)}
 }
+
+/* Rival trials share the existing sheet and top-right counter. */
+.diamonds{display:inline-flex;align-items:center;gap:8px;padding:4px 3px;color:#ffda4e}
+.diamonds i{width:11px;height:11px;transform:rotate(45deg);border:2px solid #a7a1bd;border-radius:2px;background:#211937}
+.diamonds .filled{border-color:#fff3bc;background:currentColor;box-shadow:0 0 10px #ffb72c66}
+#pouch .diamonds{gap:7px;padding:5px 8px;border-radius:12px;background:#17132ecc}
+#pouch .diamonds i{width:10px;height:10px;border-width:1.5px}
+.trialCount{display:flex;align-items:center;justify-content:space-between;color:var(--acid);margin:12px 0 6px}
+.trialPick{width:100%;min-height:64px;border-top:1px solid #ffffff1f;gap:12px;text-align:left}
+.trialPick>img{width:58px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 3px #0e0d2570)}
+.trialPick>span:first-of-type{flex:1;line-height:1.14}
+.trialPick strong{font-size:17px;letter-spacing:-.025em}
+.trialPick small{display:block;margin-top:4px;font-size:12px;color:var(--dim)}
+.trialPick .icon{height:18px;width:18px;color:var(--acid)}
+.trialResult{text-align:center}
+.trialMedal{display:flex;align-items:center;text-align:left;justify-content:center;gap:16px}
+.trialMedal img{height:98px;width:34%;object-fit:contain;filter:drop-shadow(0 6px 6px #100d26)}
+#sheet .trialMedal h2{font-size:clamp(20px,6.5vw,30px);margin:0 0 9px;line-height:1}
+.trialMedal .diamonds{gap:14px}
+.trialMedal .diamonds i{width:16px;height:16px}
+.trialResult .metric{margin:12px 0 4px}
+#sheet .trialResult p{margin:5px 0 0}
+@media(max-width:380px){
+ #sheet .trialMenu h2{font-size:26px}
+ .trialPick{gap:8px;min-height:52px}
+ .trialPick>img{width:43px;height:42px}
+ .trialPick strong{font-size:15px}
+ .trialPick .diamonds{gap:6px}
+ .trialPick .diamonds i{width:9px;height:9px}
+ .trialPick .icon{width:14px}
+}
+@media(min-width:680px),(min-width:555px) and (max-height:500px){
+ #sheet:has(.trialMenu){width:min(100%,765px)}
+ .trialGrid{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+}
+@media(max-height:510px) and (min-width:555px){
+ #sheet:has(.trialMenu){padding:10px 18px 14px}
+ #sheet .trialMenu header{margin:0}
+ #sheet .trialMenu h2{font-size:24px}
+ #sheet .trialMenu p{font-size:12px;line-height:1.25;margin:3px 0}
+ .trialCount{margin:5px 0;font-size:12px}
+ .trialPick{min-height:48px;gap:7px}
+ .trialPick>img{height:40px;width:42px}
+ .trialPick strong{font-size:14px}
+ .trialPick small{font-size:11px;margin-top:2px}
+ .trialPick .diamonds{gap:6px}
+ .trialPick .diamonds i{width:9px;height:9px}
+ .trialGrid{column-gap:17px}
+}
+/* Keep the next race and the newly earned figure in thumb reach on a
+   landscape phone, even with the short 320 px keyboard-free viewport. */
+#sheet:has(.trialResult){position:relative}
+#sheet .trialResult .endTop{justify-content:space-between}
+#sheet .trialResult .endTop .circle{position:static}
+@media(max-height:610px) and (max-aspect-ratio:11/10){
+ #sheet:has(.trialResult){padding:10px 16px 14px}
+ .trialMedal img{height:66px}
+ .trialResult .metric{font-size:48px;margin-top:6px}
+ #sheet .trialResult .primary,#sheet .trialResult .secondary{margin-top:10px;min-height:44px;font-size:16px;padding:8px 10px}
+ .trialResult .resultNav{margin:6px 0 0}
+}
+@media(max-height:540px) and (min-aspect-ratio:11/10){
+ #sheet:has(.trialResult){width:min(100%,720px);padding:8px 16px 14px}
+ .trialResult{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:center}
+ #sheet .trialResult .endTop{grid-column:1/-1;margin:0}
+ .trialMedal{grid-column:1;grid-row:2;gap:9px}
+ .trialMedal img{height:70px}
+ #sheet .trialMedal h2{font-size:clamp(17px,3.6vw,25px);margin-bottom:6px}
+ .trialMedal .diamonds{gap:10px}
+ .trialMedal .diamonds i{width:12px;height:12px}
+ .trialResult .metric{grid-column:1;grid-row:3;font-size:44px;margin:4px 0}
+ #sheet .trialResult strong.acid{grid-column:1;grid-row:4;font-size:14px;align-self:start}
+ #sheet .trialResult p{grid-column:1;grid-row:5;font-size:12px;margin:0}
+ #sheet .trialResult .primary,#sheet .trialResult .secondary{grid-column:2;margin:0;min-height:46px;font-size:clamp(14px,2.4vw,17px);padding:6px 9px}
+ #sheet .trialResult .primary{grid-row:2}
+ #sheet .trialResult .secondary{grid-row:3}
+ #sheet .trialResult .primary:only-of-type{grid-row:2/4}
+ .trialResult .resultNav{grid-column:2;grid-row:4/6;margin:0}
+ .trialResult .resultNav button{font-size:13px;gap:4px}
+}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta property="og:image" content="https://sidbeech.github.io/window-rush/icon-512.png"></head>
 <body>
@@ -82867,7 +82947,8 @@ function buildPortalCourse({s,leg,world,seed,star,row,add,arc,certify,baseSpeed}
   }
   const pick=a=>a[Math.floor(random()*a.length)],side=()=>random()<.5?-1:1;
   const lesson=leg===0&&seed===731&&world===0;
-  const early=leg<2,fast=leg>=6,dense=fast&&random()<.7;
+  const lap=Math.floor(leg/6),early=leg<2,fast=lap>0;
+  const dense=fast&&(lap>1||random()<.76),expert=lap>=3&&random()<(lap>=5?.88:.52);
   const lanes=[-1,0,1];
   // L vault, H slide, X change lane. A repeated X sweeps across the track.
   // Each location has a preferred rhythm but can vary its reply on return.
@@ -82883,21 +82964,50 @@ function buildPortalCourse({s,leg,world,seed,star,row,add,arc,certify,baseSpeed}
   // groups rather than adding jitter that would disrupt the player's rhythm.
   const cadence=lesson?[32,53,74,95,116,137,153]
     :leg===0?pick([[32,54,74,94,116,137,153],[35,55,75,98,118,136,153],[33,52,73,95,114,134,153]])
+    :expert?pick([[32,49,67,84,101,118,136,153],[33,51,68,84,102,119,136,153],[32,50,66,83,101,119,136,153]])
     :dense?pick([[40,59,78,97,116,135,153],[39,57,78,96,117,136,153]])
     :leg===1?pick([[36,60,84,105,129,153],[38,59,82,106,130,153]])
     :pick([[41,63,88,110,132,153],[42,65,87,111,131,153],[40,62,84,108,132,153]]);
   let pattern=lesson?'LHXHLXH':pick(phrases[world]);
   if(!leg&&pattern[0]==='X')pattern='LHX'+pattern.slice(3);
-  if(!lesson&&cadence.length===7)pattern+=pick(pattern[5]==='L'?'HX':'LHX');
+  // Return visits splice new endings into the local rhythm. The first
+  // side step alternates direction on each visit, even across shuffled laps.
+  if(fast)pattern=pattern.slice(0,3)+pick(['XLH','XHL','HLX','HXL','LHX','LXH','HXX','XLX','XHX']);
+  while(pattern.length<cadence.length)pattern+=pick(pattern.endsWith('L')?'HX':pattern.endsWith('XX')?'LH':'LHX');
   // A cold start should ease people in before the first side step.
   if(!leg&&pattern[1]==='X')pattern=pattern[0]+(pattern[0]==='L'?'H':'L')+'X'+pattern.slice(3);
   const power=lesson?'special':pick(['special','double','magnet','shoes']);
   const bonus=power==='double'?'magnet':'double';
   const guide=s.guide=[];
-  let lane=0,cursor=2,nextSide=side(),lastAction='',safe=0,untouched=7;
+  const routeSeed=(seed-Math.imul(leg,0x6c8e9cf5))>>>0;
+  const initialSide=((routeSeed>>>world)^lap^world)&1?1:-1;
+  let lane=0,cursor=2,nextSide=lesson?side():initialSide,lastAction='',safe=0,untouched=7;
   // Some legs replace a pair of beats with a choice between the marked
   // surface stunt and a rooftop line. Leave enough runway to rejoin either.
-  const fork=!lesson&&leg>0&&random()<.36?(pattern[1]==='L'?3:2):-1;
+  const fork=!lesson&&leg>0&&random()<(expert?.24:.36)?(pattern[1]==='L'?3:2):-1;
+  // These two-beat combinations are actual route instructions. The first
+  // obstacle has bespoke geometry and its reply is linked on later visits.
+  // Avoid rewriting the teaching beats or interrupting a flyover.
+  const [duet,title]=[
+    ['LH','crossing arm'],['XX','scarab roller'],['HL','lantern dragon'],
+    ['HH','gravity field'],['LX','reef crab'],['XL','honey hive']
+  ][world];
+  const starts=[];
+  for(let i=leg===0?2:0;i<cadence.length-1;i++)
+    if(fork<0||i+1<fork||i>fork+1)starts.push(i);
+  const solo=lesson?0:pick(starts);
+  if(!lesson){
+    const replace=(i,c)=>{pattern=pattern.slice(0,i)+c+pattern.slice(i+c.length)};
+    replace(solo,duet);
+    if(solo>0&&duet[0]==='L'&&pattern[solo-1]==='L')replace(solo-1,'H');
+    // Even if both initial turns were replaced by a roof or special move,
+    // the district must take players away from the middle lane.
+    if(![...pattern].some((c,i)=>c==='X'&&(fork<0||i<fork||i>fork+1))){
+      const i=cadence.findIndex((_,i)=>i>=(leg===0?2:0)&&i!==solo&&i!==solo+1&&(fork<0||i<fork||i>fork+1));
+      if(i!==-1)replace(i,'X')
+    }
+  }
+  const style=lap<1?.22:lap===1?.49:lap===2?.73:lap===3?.82:.9;
   function trail(to,end){
     const count=Math.max(0,Math.floor((end-cursor)/3)-1);
     for(let k=1;k<=count;k++){
@@ -82946,11 +83056,12 @@ function buildPortalCourse({s,leg,world,seed,star,row,add,arc,certify,baseSpeed}
   for(let i=0;i<cadence.length;i++){
     const d=cadence[i];
     // Skip a fork that would put its only ground lane two swipes away.
-    if(i===fork&&(!lane||lane!==safe)){flyover(d);i++;continue}
+    if(i===fork&&lastAction!=='L'&&pattern[i+2]!=='L'&&(!lane||lane!==safe)){flyover(d);i++;continue}
     let kind=pattern[i];
     if(kind==='L'&&lastAction==='L')kind='H';
     const cells=['.','.','.'];
-    const turnOnStunt=!early&&i>0&&kind!=='X'&&lastAction!=='X'&&random()<(fast?.52:.23);
+    const linked=fast&&i===solo+1;
+    const turnOnStunt=!early&&i>0&&kind!=='X'&&(linked||random()<style*(lastAction==='X'?.65:1));
     const to=kind==='X'||turnOnStunt?turn():lane;
     const hazard=kind==='X'?lane:to;
     cells[hazard+1]=kind;
@@ -82966,15 +83077,25 @@ function buildPortalCourse({s,leg,world,seed,star,row,add,arc,certify,baseSpeed}
     if(i+1!==fork&&i>=(early?2:1)&&!lesson&&exits.length&&(closing!==undefined||random()<(leg===0?.28:leg===1?.46:fast?.93:.72))){
       cells[spare+1]=kind==='X'?pick('LH'):random()<.48?'X':kind==='L'?'H':'L'
     }
+    const first=s.objects.length;
     row(cells.join(''),d);
+    if(i===solo){
+      const item=s.objects.slice(first).find(o=>o.lane===hazard);
+      item.signature=true;item.label=title;
+      s.signature={d,lane:hazard,next:cadence[i+1],title}
+    }
     untouched&=s.proof[s.proof.length-1].mask;
     mark(d,to,kind)
   }
   // Replace individual stars, so power silhouettes never overlap a star.
   // The closing gift usually carries into the landing in the next world.
-  const stars=s.objects.filter(o=>o.type==='star'&&o.y===.94&&!guide.some(g=>g.d===o.d));
+  // Large pickups directly in front of a hurdle can hide its arrow for
+  // the entire decision window. Keep the last 12 m of the sightline clear.
+  const lows=s.objects.filter(o=>o.type==='low');
+  const stars=s.objects.filter(o=>o.type==='star'&&o.y===.94&&!guide.some(g=>g.d===o.d)
+    &&!lows.some(l=>l.lane===o.lane&&l.d>o.d&&l.d-o.d<12));
   function replaceStar(near,type){
-    const closest=stars.reduce((a,b)=>Math.abs(b.d-near)<Math.abs(a.d-near)?b:a);
+    const closest=stars.filter(o=>o.type==='star').reduce((a,b)=>Math.abs(b.d-near)<Math.abs(a.d-near)?b:a);
     closest.type=closest.label=type;closest.y=1.05
   }
   replaceStar(67,power);
@@ -83078,6 +83199,11 @@ function createRun(world=0, seed=1, onEvent=()=>{}, stage=-1, journeyLeg=-1) {
     certify(first,d,d);
   }
   function baseSpeed(d) {
+    // Join the two introductory ramps to the exact incoming speed.
+    if(journeyLeg===0||journeyLeg===1){
+      const progress=clamp(d,0,210);
+      return 12+2.85*journeyLeg+2.85*(1-Math.exp(-progress/680))/(1-Math.exp(-210/680));
+    }
     if(journeyLeg>=2)return 17.7+2.2*(1-Math.exp(-Math.max(0,journeyLeg*210+90*Math.floor(journeyLeg/3)+d-420)/700));
     return 12+(stage<0?0:stage%3*2.85)+11.5*(1-Math.exp(-Math.max(0,d)/680))}
   function arc(l,d) {
@@ -83488,7 +83614,9 @@ function createRun(world=0, seed=1, onEvent=()=>{}, stage=-1, journeyLeg=-1) {
     s.speed=Math.min(TOP,baseSpeed(s.d)*(boosts.rush?1.14:1));
     s.d=Math.min(s.finish,s.d+s.speed*dt);
     timers(dt);
-    if(s.time-lastChain>2.8) s.streak=0;
+    // The final 50 m of a Journey are clear for the ride and flight.
+    // Preserve an active streak there. Ordinary misses still expire on course.
+    if(s.time-lastChain>2.8&&!(s.journey&&s.finish-s.d<=50)) s.streak=0;
     reward(2.5*(s.d-oldD));
     controls(dt);
     // Recycle behind the camera, advance platform transforms before contact.
@@ -84028,6 +84156,16 @@ function createSound(){
     if(!low||star%2===0)hit('wood',now,66+star*.48,.039,.074,pan);
     break;
    }
+   case 'ring':
+    hit('steel',now,pitch([4,8,11][data.count-1]),.092,.24,pan);
+    if(data.full)bell([11,14,16],.064,.052,'glass',.055);
+    break;
+   case 'diamond':{
+    const note=pitch([4,7,11,16][data.count-1]);
+    hit('glass',now,note,.092,.28,pan);
+    if(data.count===4)bell([7,11,16,19],.065,.064,'steel');
+    break
+   }
    case 'pane':
     if(run?.rift){bell([4,7+min(3,flow)],.076,.063,'mallet');hit('rattle',now,61,.047,.14)}
     else{bell([4,7,9+(run?.panes||1)],.075,.094);hit('swish',now,67,.117,.24,pan)}
@@ -84451,18 +84589,56 @@ function createRoom(parent,world,id,trophies=0,earned=0){
   }
  }
  // The brass shelf fills up as detours add stars and rivets to the collection.
- const shelf=target('shelf',1.443,2.061,.708);
+ const figurine=career.model>=7&&career.model<=12;
+ // Bring the wider collectibles inside the portrait camera's right edge
+ // and forward of the hanging lanterns, leaving the jump path clear.
+ const shelfX=figurine?1.065:1.443,shelfZ=figurine?1.131:.708;
+ const shelf=target('shelf',shelfX,2.061,shelfZ);
  shelf.rotation.y=-.11;
- if(career.model&&career.wins&(1<<(career.model-1))){
+ if(figurine){
+  // The same enamel cast as the chase, with independent transforms. The
+  // brass spindle stays still while the figure turns to face the viewer.
+  const w=career.model-7,brass=0xffb539;
+  const gem=flat([0xff5235,0x41ffe1,0xff448c,0x5fe6ff,0x37ffea,0xff91bb][w]);
+  C(shelf,0,-.189,.01,.246,.26,.05,ink,24);
+  C(shelf,0,-.146,.01,.233,.248,.036,brass,24);
+  C(shelf,0,-.107,.01,.221,.233,.042,ink,24);
+  R(shelf,0,-.086,.01,.214,.009,white).rotation.x=PI/2;
+  C(shelf,0,-.016,0,.029,.051,.154,brass);
+  B(shelf,0,-.147,.254,.085,.085,.021,ink).rotation.z=PI/4;
+  B(shelf,0,-.147,.268,.055,.055,.014,gem).rotation.z=PI/4;
+  // A velvet backdrop separates the tiny silhouettes from busy room decor.
+  B(shelf,0,-.252,-.378,.38,.094,.39,wood,.024);
+  C(shelf,.024,.206,-.562,.451,.451,.054,brass,36).rotation.x=PI/2;
+  C(shelf,.024,.206,-.532,.426,.43,.022,0x352b57,36).rotation.x=PI/2;
+  for(let i=0;i<11;i++){
+   const a=i*PI/10;
+   B(shelf,.024+.388*cos(a),.206+.388*sin(a),-.516,.02,.02,.012,i===5?gem:white).rotation.z=PI/4
+  }
+  const pivot=part(shelf,0,0,0),toy=(hunterMoulds[w]??=hunterModel(w)).clone();
+  pivot.name='rivalFigurine';
+  toy.rotation.set([.17,.10,.08,.11,.06,.08][w],0,[0,.07,-.08,.07,-.11,.08][w]);
+  const bounds=new T.Box3().setFromObject(toy,true);
+  const scale=(w===0?.68:.77)/(bounds.max.x-bounds.min.x);
+  toy.scale.setScalar(scale);
+  toy.position.y=-.036-bounds.min.y*scale;
+  pivot.add(toy);
+  const angle=w===0?-.43:-.21;
+  pivot.rotation.y=angle;
+  live.push(t=>{
+   const focus=focusItem==='shelf'?smooth(focusAge/.34):0;
+   pivot.rotation.y=prefs.motion?angle:angle+.15*sin(t*1.29)+.28*focus
+  })
+ }else if(career.model&&career.wins&(1<<(career.model-1))){
   const toy=part(shelf,0,-.088,.06);toy.rotation.y=-.96;toy.scale.setScalar(.214);
   coupe(toy,tourPaint[career.model-1][0])
  }
  for(let side of [-1,1]){
   // Suspended cabinet. Anchor both supports to the top window trim.
-  let a=1.443+side*.433;
-  rod(set,[a,1.814,.744],[a,3.799,.333],.012,gold);
+  const a=shelfX+side*.433;
+  rod(set,[a,1.814,shelfZ+.036],[a,3.799,.333],.012,gold);
   E(set,a,3.789,.336,.041,.042,.043,trim);
-  E(set,a,1.836,.743,.03,.046,.032,trim);
+  E(set,a,1.836,shelfZ+.035,.03,.046,.032,trim);
  }
  B(shelf,0,-.273,0,1.068,.119,.522,wood,.046);
  B(shelf,0,-.286,.217,1.078,.07,.087,gold,.021);
@@ -84475,9 +84651,13 @@ function createRoom(parent,world,id,trophies=0,earned=0){
  star(shelf,0,.137,.12,.071,vibrant);
  R(shelf,0,.003,0,.131,.012,gold).rotation.x=PI/2;} 
  for(let i=0;i<2;i++){
-  const x=(i?1:-1)*.359;
+  const x=(i?1:-1)*(figurine?.435:.359);
   C(shelf,x,-.195,0,.099,.103,.043,body);
-  if(trophies>i){C(shelf,x,-.096,0,.019,.043,.179,gold);star(shelf,x,.031,0,.121,i?accent:trim)}
+  if(trophies>i){
+   const h=figurine?.094:.179;
+   C(shelf,x,figurine?-.139:-.096,0,.019,.043,h,gold);
+   star(shelf,x,h-.148,0,figurine?.084:.121,i?accent:trim)
+  }
  }
  if(trophies){
   for(let j=0;j<Math.min(12,trophies);j++)E(shelf,.074*j-.408,-.287,.27,.023,.018,.014,white)
@@ -84705,7 +84885,8 @@ function createRoom(parent,world,id,trophies=0,earned=0){
    live.push((t,p)=>{panel.position.x=k*(1.697+Math.min(1,p*2.9)*.571)})
   }
   live.push((t,p)=>shoes.forEach((s,i)=>{
-   s.position.set(1.188+.269*i+.076*sin(t+.312),2.17+.12*sin(t+2*i)+.239*i,2.377+.075*cos(t+i));
+   // Float above the collector's cabinet, including during the tap zoom.
+   s.position.set(1.188+.269*i+.076*sin(t+.312),(figurine?2.94:2.17)+.12*sin(t+2*i)+.239*i,2.377+.075*cos(t+i));
    s.rotation.set(t*.439+1.314*i,t*.311,t*.281+i)
   }))
  }
@@ -86296,6 +86477,10 @@ function* worldSteps(parent,world) {
  function motion(x,y,z,build,step){
    target=group(root);target.position.set(x,y,z);build();flush();moving.push([target,step]);
  }
+ // Journey legs can be longer than a district. Play each arrival once,
+ // including the short approach seen through the previous portal.
+ const arrival=(d,s)=>s.rift?s.d:(d+60)%180-60;
+ const landscape=()=>typeof cam!=='undefined'&&cam.aspect>=1.1;
  // Travelling dioramas stay outside the playable lanes.
  if(W===0){
    // The commuter express has a cyan waistline, brass doors, route plate
@@ -86347,7 +86532,7 @@ function* worldSteps(parent,world) {
      const phase=calm?1.67:t;
      // Bank over the calendar while its raised hand is in view.
      const pass=Math.max(0,1-Math.abs(d%180-102)/31);
-     o.position.set(10*sin(phase*.51),8+1.31*sin(phase)+6.2*pass*pass,-22+4*cos(phase));
+     o.position.set(10*sin(phase*.51),8+1.31*sin(phase)+6.2*pass*pass+(s.chase?10*smooth((s.d-102)/32):0),-22+4*cos(phase));
      o.rotation.z=.22*cos(phase)
    });
  }else if(W===2){
@@ -86364,25 +86549,103 @@ function* worldSteps(parent,world) {
        C(2.48*i,.88,0,.37,.34,berry);
        C(2.48*i,.88,0,.81,.075,steel)
      }
-   },(o,d,t)=>{o.position.set(7.34*sin(t*.49),8.7+.82*sin(t*2.5),-18);o.rotation.z=-.18*cos(t*.49)});
+   },(o,d,t,s)=>{o.position.set(7.34*sin(t*.49),8.7+.82*sin(t*2.5)+(s.chase?10*smooth((s.d-102)/32):0),-18);o.rotation.z=-.18*cos(t*.49)});
  }else if(W===3){
+   // An orbital courier banks out of its berth on the left. Keep the cockpit,
+   // swept fins and the two hot engine cores in a single baked silhouette.
    motion(0,0,0,()=>{
-     O(0,0,0,2.58,.88,.92,0xf6f8ff);O(-.54,.68,0,1.35,.69,.66,0x325ac0);
-     for(let s of S)C(2.04,.11,.77*s,.42,2.54,0x6866ac,1,0,0,P/2);
-     C(3.31,.11,.77,.26,1.79,neon,.03,0,0,-P/2);
-   },(o,d,t)=>{o.position.set(49*sin(.38*t),13+4*sin(.66*t),-41+12*cos(.38*t));o.rotation.y=P+.38*t;o.rotation.z=sin(t)*.46});
- }else if(W===4){
-   motion(0,0,0,()=>{
-     O(-.84,0,0,5.9,2.21,2.51,0x305284);
-     O(-1.91,-.85,0,4.39,1.51,2.34,0x90cfdb);
-     O(3.95,0,0,3.17,1.08,1.27,0x305284);
-     for(let k of S){
-       O(-4,.06,1.96*k,.24,.24,.24,ink);
-       O(-3.94,.11,2.11*k,.08,.08,.08,milk);
-       O(-.22,-1.14,2.33*k,2.5,.42,1.02,steel,.34,k*.38,.17);
-       O(6.68,.71,1.63*k,1.01,.32,2.27,steel,0,-k*.42,.56);
+     const ivory=0xfff5d8,red=0xff6036,blue=0x3c45a7,glass=0x10285f;
+     O(0,-.21,-.03,.96,.64,2.37,blue);
+     O(0,0,.13,1,.8,2.52,ivory);
+     O(0,.02,2.03,.67,.48,.8,red);
+     O(0,.55,.57,.87,.67,1.36,red);
+     O(0,.65,.86,.865,.67,1.21,glass);
+     O(-.41,.87,1.42,.29,.19,.48,neon,.39);
+     B(0,.92,-1.53,.22,1.99,1.25,red,-.44);
+     B(0,1.55,-1.84,.25,.24,1.28,ivory,-.44);
+     for(const a of S){
+       B(a*1.79,.01,-.43,2.95,.22,1.2,ivory,0,.52*a);
+       B(a*2.42,.01,-.82,.22,.24,1.22,red,0,.52*a);
+       B(a*2.94,.17,-1.11,.44,.53,1.27,red,0,.52*a,.39*a);
+       O(a*1.21,.03,-.91,.58,.61,1.71,blue);
+       C(a*1.21,.03,-1.83,.57,1,red,1,P/2);
+       C(a*1.21,.03,-2.35,.61,.36,glass,1,P/2);
+       C(a*1.21,.03,-2.99,.41,1.04,neon,.06,-P/2);
+       O(a*1.21,.03,.54,.42,.42,.38,red);
+       O(a*.91,.06,.62,.085,.18,.28,blue);
+       O(a*.91,.06,1.18,.085,.18,.28,blue);
+       O(a*1.21,.03,.76,.26,.26,.24,neon);
      }
-   },(o,d,t)=>{o.position.set(27*sin(t*.19),13+2.15*sin(t*.54),-42+11*cos(t*.19));o.rotation.y=P+t*.19;o.rotation.z=.21*sin(t*.93)});
+   },(o,d,t,s,calm)=>{
+     const m=arrival(d,s);
+     o.visible=m>=-60&&m<43;
+     if(!o.visible)return;
+     // The bay between the two gantries stays clear in every district.
+     if(calm){
+       o.position.set(-5.4,9.5,m-30);o.rotation.set(0,.74,0);
+     }else{
+       const bank=Math.max(-1,Math.min(1,(m-12)/18));
+       o.position.set(-4.51-.0048*(m-10)**2,10.61-.14*m+.01*Math.max(0,m-12)**2,m-30+1.1*bank);
+       o.rotation.set(.14-.28*bank,.35-1.24*bank,-.33-.38*bank);
+     }
+     if(landscape()){o.position.x-=3.24;o.position.y-=1.95}
+   });
+ }else if(W===4){
+   // A green turtle swims beside the arrival glass before peeling away.
+   // Hinged foreflippers share the shell's vertex colours and material.
+   const flippers=[];
+   motion(0,0,0,()=>{
+     const leaf=0x86e579,mint=0x96ffad,jade=0x047a6c,rim=0xffca45;
+     O(.25,-.24,0,1.92,.77,1.59,milk);
+     O(.21,.03,0,2.11,.42,1.69,rim);
+     O(.23,.21,0,1.98,1.13,1.58,jade);
+     for(let j=-1;j<=1;j++){
+       C(.23+1.05*j,1.3-.19*j*j,0,.62,.14,0x47c57c,.92,0,0,-.35*j,6);
+     }
+     O(-1.87,-.19,0,.94,.53,.64,leaf);
+     O(-2.63,.05,0,1.04,.94,1,mint);
+     O(-2.87,-.33,0,.94,.57,.89,milk);
+     O(-2.84,.03,0,.91,.6,.96,mint);
+     for(const a of S){
+       for(let j=-1;j<=1;j++)
+         O(.21+1.05*j,.77-.14*j*j,a*(1.22-.16*j*j),.58,.39,.21,0x38c577,-.58*a,-.45*j*a);
+       O(1.93,-.33,a*.99,1.07,.26,.48,leaf,0,-.52*a,.13);
+       O(-2.95,.16,a*.91,.32,.39,.18,ink);
+       O(-3.06,.3,a*1.05,.116,.126,.086,milk);
+       O(-2.42,-.11,a*.99,.21,.126,.055,0xffa74b);
+       O(-3.67,.16,a*.23,.074,.09,.064,jade);
+       line(-3.8,-.16,0,-3.75,-.153,a*.26,.069,jade);
+       line(-3.75,-.153,a*.26,-3.64,-.115,a*.45,.069,jade);
+       line(-3.64,-.115,a*.45,-3.5,-.05,a*.6,.069,jade);
+     }
+     flush();
+     for(const a of S){
+       const fin=group(target);fin.position.set(-.99,-.37,a*1.03);
+       O(.26,0,1.09*a,.65,.24,1.6,leaf,0,.4*a);
+       O(.96,0,2.14*a,.37,.16,.92,mint,0,.83*a);
+       O(.43,.196,1.36*a,.21,.076,.39,jade,0,.5*a);
+       flush(fin);flippers.push(fin);
+     }
+   },(o,d,t,s,calm)=>{
+     const m=arrival(d,s);
+     o.visible=m>=-60&&m<76;
+     if(!o.visible)return;
+     const stroke=calm?0:sin(t*2.47);
+     for(const fin of flippers)fin.rotation.x=(.34+.53*stroke)*Math.sign(fin.position.z);
+     if(calm){
+       o.position.set(5.95,9.53,m-34);o.rotation.set(.18,.46,0);
+     }else{
+       o.position.set(5.12+.003*(m-14)**2,9.85-.034*m+.24*stroke+.006*Math.max(0,m-24)**2,
+                      -27+.25*m-.024*Math.min(0,m)**2);
+       o.rotation.set(.27+.09*stroke,Math.max(.18,.51+.021*m),.07*cos(t*2.47));
+     }
+     // Arc over the observatory domes, outside the tube and its hoops.
+     const p=o.position;
+     if(Math.round((d-m)/180)%3===1){
+       p.set(1.62*p.x,3.23+1.62*(p.y-3.23),6+1.62*(p.z-6));
+       if(landscape()){p.x+=2.3;p.y+=1.2;p.z-=16}
+     }else if(landscape()){p.x+=4.96;p.y-=1.94}
+   });
  }else{
    for(let s of S)for(let k=0;k<3;k++)motion(s*5.73,0,0,()=>{
      C(0,3.84,0,.28,6.71,steel);
@@ -86533,7 +86796,7 @@ function* worldSteps(parent,world) {
      const swim=calm?.6:t*.74+a;
      const split=s.rift?Math.max(0,Math.min(1,(s.d+61-s.finish)/42)):0;
      const bank=split*split*(3-2*split);
-     const side=a*(5.47+1.08*sin(swim*.72+.11)+11*bank)+(s.x||0)*.22;
+     const side=a*((landscape()?10.07:5.47)+1.08*sin(swim*.72+.11)+11*bank)+(s.x||0)*.22;
      o.position.set(side,5.56+1.28*sin(swim+.51)+2*bank,-20+5.6*cos(swim*.57));
      o.rotation.set(.037*cos(swim*1.34),a*(.42*cos(swim)-bank*1.5),.18*a*sin(swim*.79));
    })
@@ -87006,7 +87269,7 @@ function createHunter(boss,w){
  const model=(hunterMoulds[w]??=hunterModel(w)).clone();
  boss.add(model);
  const [,eyes,positive,negative,trim,other]=model.children;
- const eyeY=eyes.position.y,baseScale=w===0?1.11:1.019;
+ const eyeY=eyes.position.y,hingeY=positive.position.y,baseScale=w===0?1.11:1.019;
  let sidestep=0,side=1,lastDrop=null,lastD=Infinity;
  let cue=0,track=0,delay=0,previous=0,kick=0,reset=true;
  return (t,dt,s,aim)=>{
@@ -87018,51 +87281,82 @@ function createHunter(boss,w){
    previous=clears;reset=false
   }
   lastD=d;
-  // An early, non-flashing pose points to the upcoming unsafe lane.
-  // At 36 m the red floor cross takes over. Time every release against
-  // the same distance used to animate the descending obstacle in props.js.
-  let next=aim?.d!=null?aim:null,range=45;
-  if(!next&&s.objects){
+  // A chase can hand off to the next windup before the previous block
+  // has landed. Key these poses to distance so both cues survive a dropped
+  // frame. A closed lane is a block, never the stars or the stunt lane.
+  const duel=s.chase&&s.strikes?.length?smooth((d-s.strikes[0]+53)/8):0;
+  let lift=0,dive=0,impact=0,throwSide=0;
+  if(duel===1){
+   cue=track=sidestep=0;
    for(let i=0;i<s.objects.length;i++){
     const o=s.objects[i];
-    if(!o.drop||o.taken)continue;
+    if(!o.attack||!o.drop||o.taken)continue;
     const gap=o.d-d;
-    if(gap>=36&&gap<range){range=gap;next=o}
+    if(gap>=45||gap<=10)continue;
+    // Point before the 36 m floor cross. The arm extends as the block
+    // descends through half height, then recoils on touchdown at 17 m.
+    const tell=smooth((45-gap)/9)*smooth((gap-18)/8);
+    const reach=tell*smooth((36-gap)/(19-.5*o.drop));
+    cue+=tell;track+=tell*o.lane;
+    lift+=tell-reach;dive+=reach;throwSide+=reach*o.lane;
+    impact+=smooth((21-gap)/4)*smooth((gap-10)/7)
    }
+  }else{
+   let next=aim?.d!=null?aim:null,range=45;
+   if(!next&&s.objects){
+    for(let i=0;i<s.objects.length;i++){
+     const o=s.objects[i];
+     if(!o.drop||o.taken)continue;
+     const gap=o.d-d;
+     if(gap>=36&&gap<range){range=gap;next=o}
+    }
+   }
+   if(next&&lastDrop!==next){
+    side=next.lane?-next.lane:x<0?-1:1;
+    lastDrop=next
+   }
+   const gap=next?next.d-d:45,span=next?.drop||13;
+   const lock=next?smooth((44-gap)/8):0;
+   lift=next?lock*(1-smooth((span+19-gap)/5))*(1-duel):0;
+   dive=next?sin(pi*smooth((span+19-gap)/(span+1)))*(1-duel):0;
+   cue=follow(cue,lock,lock>cue?21:10,dt);
+   track=follow(track,next?next.lane*lock:0,15,dt);
+   sidestep=follow(sidestep,aim&&aim===next?side*2.88:0,12,dt)
   }
-  if(next&&lastDrop!==next){
-   side=next.lane?-next.lane:x<0?-1:1;
-   lastDrop=next
-  }
-  const gap=next?next.d-d:45,span=next?.drop||13;
-  const lock=next?smooth((44-gap)/8):0;
-  const lift=next?lock*(1-smooth((span+19-gap)/5)):0;
-  const dive=next?sin(pi*smooth((span+19-gap)/(span+1))):0;
-  cue=follow(cue,lock,lock>cue?21:10,dt);
-  track=follow(track,next?next.lane*lock:0,15,dt);
   delay=follow(delay,dive-lift,9,dt);
-  // Step out of the falling block's silhouette and lean toward it. A
-  // dodge or smashed obstacle gives the rival a short, startled recoil.
-  sidestep=follow(sidestep,aim&&aim===next?side*2.88:0,12,dt);
+  // Hold the rival off the block’s path. It leans towards the closed
+  // lane while the block drops beside the face, keeping both visible.
+  // Reduced motion holds the rival further back, so the block passes
+  // in front of its wings when the floor cue appears.
+  if(duel){
+   boss.position.x=mix(boss.position.x,calm||duel<1?0:-1.82*track-.27*throwSide,duel);
+   boss.position.z=mix(boss.position.z,calm?-30:-20-.62*lift+.89*dive,duel);
+   boss.rotation.y*=1-duel;boss.rotation.z*=1-duel
+  }
   if(clears>previous)kick=1;
   previous=clears;
   const reaction=calm?0:sin(pi*kick)*(1-.85*cue);
   kick=max(0,kick-dt*2.37);
   const still=calm?0:1,clock=calm?0:t;
-  const direct=track*still,active=cue*(calm?.55:1);
+  // Fade the patrol pose once, outside of the time-based smoothing.
+  const weight=duel===1?1:1-duel,offset=sidestep*(1-duel);
+  const direct=track*weight*(calm?.49*duel:1),active=cue*weight*(calm?.55:1);
+  const point=duel*direct,hit=duel*dive*still,back=impact*still;
   const prepare=lift*still,release=dive*still,lag=delay*still;
   const breath=still*sin(3.8*clock+w);
-  const tilt=still*clamp((x-boss.position.x)*.03,-.145,.145);
+  const tilt=still*(1-duel)*clamp((x-boss.position.x)*.03,-.145,.145);
   // The blink can never hide an attack signal or the first pose.
   const blink=still*(1-active)*Math.pow(max(0,cos(t*1.54+w+1.8)),230);
-  const scale=baseScale*(1+.05*active-.049*reaction);
+  const scale=baseScale*(1+.05*active-.049*reaction-.087*duel);
   model.scale.setScalar(scale);
-  model.position.set(sidestep/(boss.scale.x||1),.212*prepare-.174*release+.212*reaction,-.426*reaction);
+  model.position.set(offset/(boss.scale.x||1),.212*prepare-.174*release+.212*reaction,-.426*reaction);
   model.rotation.set(.041*breath-.128*prepare+.18*release-.129*reaction,
-   (1-cue)*tilt-.045*sidestep+.173*direct,-.146*direct);
+   (1-cue)*tilt-.045*offset+.173*direct,-.146*direct);
   eyes.scale.set(1-.06*active,(1-.887*blink)*(1-.272*active+.169*reaction),1);
   eyes.position.y=eyeY-.031*active+.02*reaction;
   eyes.position.x=.041*direct;
+  model.position.y+=.24*duel+.25*hit+.22*back;
+  model.rotation.y+=.14*point;model.rotation.x-=.134*back;
   // positive / negative follow the local X axis, independent of yaw.
   let spread=0,bank=0,sweep=0;
   if(w===0){
@@ -87072,13 +87366,20 @@ function createHunter(boss,w){
    model.rotation.z-=.219*direct;
    model.position.y+=.054*still*sin(t*8)+.129*prepare;
    trim.rotation.x=.04+.76*prepare+.131*lag-.176*release;
-   trim.position.y=.779+.215*prepare+.082*reaction
+   trim.position.y=.779+.215*prepare+.082*reaction+.086*back;
+   // Compress the inside suspension. The tailplane counters the bank.
+   const roll=.138*point;
+   positive.position.y=hingeY-roll-.09*back;
+   negative.position.y=hingeY+roll-.09*back;
+   trim.rotation.z=.133*point
   }else if(w===1){
    // Sun Scarab spreads its vanes and winds the solar dial before a snap.
    spread=.014+.101*breath+.409*prepare-.244*release+.174*reaction;
    bank=.091*direct;sweep=.147*active+.452*release;
    trim.rotation.z=clock*.64+.834*prepare-.31*release;
-   trim.position.y=1.072+.135*prepare+.064*breath
+   trim.position.y=1.072+.135*prepare+.064*breath+.114*back;
+   spread+=duel*.214*prepare-.127*hit+.22*back;
+   bank-=.258*point;trim.rotation.z+=.45*point-.19*back
   }else if(w===2){
    // A single ear pricks towards the threatened lane. Both ears respond
    // for centre strikes. The paper tails trail behind the head turn.
@@ -87088,26 +87389,36 @@ function createHunter(boss,w){
    trim.rotation.z=flick-.314*direct;
    other.rotation.z=-flick-.314*direct;
    trim.rotation.x=other.rotation.x=.28*release-.172*prepare;
-   model.rotation.z-=.071*direct+.142*reaction
+   // Pin one ear, then let both tails spring out as the face levels.
+   trim.rotation.z-=.31*max(0,point);other.rotation.z-=.31*min(0,point);
+   spread+=.31*back;bank+=.24*throwSide*still;
+   model.rotation.z-=.071*direct+.142*reaction+.09*point
   }else if(w===3){
    // The iris narrows from the sides as the scanning arms brace.
    spread=.098*breath+.484*prepare-.19*release;
    bank=-.197*direct;sweep=.257*active;
-   positive.position.z=.471*release+.14*direct;
-   negative.position.z=.471*release-.14*direct;
+   // A short jab on one side, a double brace for a centre block.
+   const punch=.24*throwSide*still;
+   positive.position.z=.471*release+.14*direct+punch;
+   negative.position.z=.471*release-.14*direct-punch;
+   positive.position.y=hingeY+.27*duel*prepare-.15*hit-.16*point+.18*back;
+   negative.position.y=hingeY+.27*duel*prepare-.15*hit+.16*point+.18*back;
    eyes.position.x=.279*direct+(1-cue)*tilt*1.29;
    eyes.scale.x*=1-.445*active;
    eyes.scale.y*=1+.38*active;
    trim.rotation.z=-.36*direct+.167*breath-.46*reaction
   }else if(w===4){
    // Manta raises its fins, folds into a dive, then the tail whips back.
-   const beat=still*sin(clock*3.09+.88);
+   const beat=still*sin(clock*3.09+.88)*(1-.76*duel*active);
    spread=.241*beat+.34*prepare-.369*release+.209*reaction;
    bank=.114*direct;sweep=.072*beat+.445*release-.117*prepare;
-   model.position.y+=.185*beat-.243*release;
+   model.position.y+=.185*beat-.243*release+.132*hit;
    model.rotation.x+=.086*beat-.039*lag;
    trim.rotation.x=.098*beat+.164*lag;
    trim.rotation.y=.28*still*sin(clock*2.84)-.339*direct;
+   // The leading fin curls first, followed by a broad recovery stroke.
+   bank-=.296*point;spread+=.143*duel*prepare+.33*back;
+   sweep+=.255*hit;trim.rotation.x-=.37*back;
    trim.rotation.z=-.196*direct
   }else{
    // Sugar Wasp folds its wings just before the press, then springs up.
@@ -87117,13 +87428,454 @@ function createHunter(boss,w){
    trim.rotation.z=.129*breath+.37*lag-.133*direct;
    other.rotation.z=-.129*breath-.37*lag-.133*direct;
    trim.rotation.x=other.rotation.x=.098*flutter-.248*lag;
-   model.position.y+=.052*flutter+.16*release
+   // Fold, dart and reopen. Keep the feelers moving after the stop.
+   sweep+=.315*duel*prepare+.243*hit;spread+=.325*back;
+   trim.rotation.z+=.315*back;other.rotation.z-=.315*back;
+   model.position.y+=.052*flutter+.16*release-.31*hit
+  }
+  // A counter interrupts the pose without changing the next tell. The
+  // limbs absorb the hit first and spring back before the following clear.
+  const age=s.chase&&!calm&&s.counterAt!=null?d-s.counterAt:-1;
+  const perfect=age>=0&&s.diamonds===4;
+  model.visible=!perfect||age<15;
+  if(age>0&&age<(perfect?15:9)){
+   const snap=smooth(age/1.85)*smooth((7-age)/4);
+   const spring=smooth((age-2.7)/2.65)*smooth((9-age)/3.1);
+   const recoil=snap-.48*spring,lean=((s.diamonds+w)&1)?1:-1;
+   // On a perfect four, spin away over the shoulder. Shortened courses
+   // can finish this move before the ordinary patrol flies out of view.
+   const exit=perfect?smooth((age-3)/12):0;
+   const spin=perfect?lean*pi*smooth((age-2.4)/10.7):0;
+   model.position.x+=lean*(.11*recoil+4.68*exit);
+   // Clear the top edge even when the camera rises with a jumping runner.
+   model.position.y+=.61*snap+.19*spring+(6.9+3*exit)*exit;
+   model.position.z-=1.13*snap+4.8*exit;
+   model.scale.multiplyScalar(1-.068*snap-.56*exit);
+   model.rotation.x-=.204*recoil+.29*exit;
+   model.rotation.z+=lean*.17*recoil;
+   // Keep the peak of the flinch legible even on a natural blink.
+   eyes.scale.y=max(1.09*snap,eyes.scale.y*(1+.46*snap-.52*spring));
+   if(w===0){
+    // Lift the nose and kick the spoiler up into a flat spin.
+    positive.position.y-=.15*snap;negative.position.y-=.15*snap;
+    trim.rotation.x+=.69*recoil;trim.rotation.z-=lean*.28*recoil;
+    model.rotation.x+=.087*recoil;model.rotation.y+=1.79*spin;
+    model.rotation.z+=lean*.095*recoil+.31*spin
+   }else if(w===1){
+    // The fan opens as the dial unwinds in the opposite direction.
+    spread+=.41*recoil;sweep+=.23*snap;
+    trim.rotation.z-=2.41*snap+2*spin;trim.position.y+=.18*snap;
+    model.rotation.z+=1.59*spin
+   }else if(w===2){
+    // Ears pin back, paper tails snap open on the rebound.
+    trim.rotation.z-=.51*recoil;other.rotation.z+=.51*recoil;
+    trim.rotation.x-=.36*snap;other.rotation.x-=.36*snap;
+    sweep+=.58*recoil;spread-=.29*recoil;
+    model.rotation.y+=1.52*spin;model.rotation.z+=.73*spin
+   }else if(w===3){
+    // Retract the knuckles and pop the lens wide in surprise.
+    positive.position.z-=.49*snap;negative.position.z-=.49*snap;
+    positive.position.y+=.33*recoil;negative.position.y-=.21*recoil;
+    eyes.scale.x*=1+.47*snap;trim.rotation.z+=.61*recoil;
+    model.rotation.z+=1.79*spin
+   }else if(w===4){
+    // A sharp upstroke and a curling tail lead into a backflip.
+    spread+=.46*recoil;sweep+=.34*snap;trim.rotation.x-=.56*recoil;
+    model.rotation.x-=1.53*abs(spin);model.rotation.z+=.42*spin
+   }else{
+    // Wings tuck and the two cherry feelers rebound out of phase.
+    sweep+=.81*snap;spread+=.27*recoil;
+    trim.rotation.z+=.51*recoil;other.rotation.z-=.51*(snap-.71*spring);
+    model.rotation.y+=1.19*spin;model.rotation.z+=1.66*spin
+   }
   }
   positive.rotation.set(0,sweep,spread+bank);
   negative.rotation.set(0,-sweep,-spread+bank)
  }
 }
 
+// Moving street pieces. Bake one enamel casting per world and share the
+// geometry across course transitions and return visits.
+const streetMoulds=[];
+function makeStreetHazard(parent,w){
+ const root=(streetMoulds[w]??=streetCasting(w)).clone();
+ const [,motor,sign]=root.children;
+ parent.add(root);
+ return (o,gap,t,calm)=>{
+  const approach=calm?0:smooth((gap-21)/15);
+  root.position.set(o.lane*2.7,o.y??(w===2?1.04:0),-gap);
+  if(w===0){
+   // A linkage keeps the signal upright. Mount it toward the end of the
+   // arm so the rising star trail doesn't cover it on the approach.
+   const a=.63*approach;
+   motor.rotation.z=a;
+   sign.position.set(1.278*cos(a)-.824,.448+1.278*sin(a),0)
+  }else if(w===1){
+   // Roll through the stripe at road speed. The axle and warning stay put.
+   motor.rotation.x=calm?0:-gap
+  }else{
+   // The silk lanterns trail the mask as it descends, then settle with it.
+   root.position.y+=.74*approach;
+   motor.rotation.x=.19*approach*sin(4*t)
+  }
+ }
+}
+
+function streetCasting(w){
+ const root=new T.Group(),body=group(root),motor=group(root);
+ const night=0x181932,ink=0x241c42,gold=0xffb528,saffron=0xe47617;
+ const teal=0x08acaf,sapphire=0x1251b9,cherry=0xf63424,pearl=0xfff1c9;
+ const white=basic(0xffffff),cyan=basic(0x65ffff),amber=basic(0xffd256),red=basic(0xfa2836);
+ const sides=[-1,1];
+ function slab(p,c,x,y,z,w,h,d,r){return box(p,x,y,z,w,h,d,c,r)}
+ function oval(p,c,x,y,z,a,b,d,rz=0){
+  const o=mesh(p,keep('street-orb',()=>new T.SphereGeometry(1,12,7)),solid(c),x,y,z);
+  o.scale.set(a,b,d);o.rotation.z=rz;return o
+ }
+ function disc(p,c,x,y,z,r,d,n=18){
+  return cyl(p,x,y,z,r,r,d,c,n).rotateX(pi/2)
+ }
+ // Cut out a front elevation, with a small bevel along its painted edge.
+ function cut(p,c,z,d,points,r=.012){
+  const path=new T.Shape();
+  for(let i=0;i<points.length;i+=2)path[i?'lineTo':'moveTo'](points[i],points[i+1]);
+  path.closePath();
+  const geom=new T.ExtrudeGeometry(path,{depth:d,bevelSegments:1,bevelThickness:r,bevelSize:r,bevelEnabled:r>0});
+  mesh(p,geom,solid(c),0,0,z-d)
+ }
+ function plate(p,c,y,z,a,b,k,d){
+  cut(p,c,z,d,[-a+k,y-b,a-k,y-b,a,y-b+k,a,y+b-k,a-k,y+b,-a+k,y+b,-a,y+b-k,-a,y-b+k],.008)
+ }
+ function arrow(p,c,y,z,scale){
+  const a=abs(scale);
+  cut(p,c,z,.018,[-.425*a,y-.057*scale,0,y+.205*scale,.425*a,y-.057*scale,
+   .346*a,y-.181*scale,0,y+.029*scale,-.346*a,y-.181*scale],.005)
+ }
+ if(w===0){
+  // Perth level crossing. Weighted rubber feet, a pair of halo lenses,
+  // striped boom and a toothed receiver at the far end of its swing.
+  root.name='crossingBoom';
+  const sign=group(root);
+  slab(body,night,-.835,.057,0,.43,.114,.75,.041);
+  slab(body,night,.914,.057,0,.272,.114,.75,.04);
+  slab(body,gold,-.824,.32,-.124,.354,.49,.377,.046);
+  slab(body,night,-.824,.45,-.178,.4,.39,.24,.043);
+  slab(body,gold,.923,.203,0,.178,.217,.277,.024);
+  for(const a of sides){
+   slab(body,night,.923,.342,.146*a,.203,.136,.06);
+   disc(body,pearl,-.824+a*.105,.188,.069,.026,.037,8);
+   const x=-.824+a*.104;
+   disc(body,night,x,.718,-.064,.122,.19);
+   disc(body,saffron,x,.718,.045,.094,.05);
+   oval(body,a<0?red:amber,x,.718,.076,.078,.078,.058);
+   oval(body,white,x-.023,.746,.129,.018,.018,.009)
+  }
+  disc(body,night,-.824,.448,.108,.198,.127);
+  disc(body,gold,-.824,.448,.183,.152,.037);
+  disc(body,ink,-.824,.448,.215,.079,.045,8);
+  disc(body,pearl,-.824,.448,.244,.036,.024,8);
+  motor.position.set(-.824,.448,0);
+  slab(motor,night,.903,-.025,0,1.873,.381,.192,.037);
+  slab(motor,cherry,.904,.014,.035,1.857,.349,.174,.032);
+  slab(motor,amber,.915,.179,.024,1.815,.034,.166);
+  for(let j=0;j<6;j++){
+   const x=.307+j*.268;
+   cut(motor,pearl,.139,.023,[x-.126,-.144,x+.009,-.144,x+.125,.165,x-.012,.165],.002)
+  }
+  disc(motor,night,1.795,.037,.147,.069,.045);
+  disc(motor,red,1.795,.037,.182,.053,.032);
+  plate(sign,night,0,.211,.522,.352,.105,.11);
+  plate(sign,amber,0,.257,.49,.319,.101,.054);
+  plate(sign,0xf5341a,0,.304,.455,.27,.085,.052);
+  arrow(sign,0xb22131,-.019,.333,.96);
+  arrow(sign,white,.024,.37,.96)
+ }else if(w===1){
+  // A lapis scarab hauling a sandstone drum. The shoulder feathers fan
+  // around a sun disc while the inset gold tread turns underneath.
+  root.name='scarabRoller';
+  motor.position.y=1;
+  const stone=0x985032,lapis=0x144381;
+  cyl(motor,0,0,0,.966,.966,2.08,stone,32).rotation.z=pi/2;
+  for(const a of sides){
+   // The smooth gold tyres have no tread to animate. Keep their lowest
+   // vertex on the road, independent of the angle of the faceted drum.
+   cyl(body,a*.912,1,0,1,1,.108,gold,28).rotation.z=pi/2;
+   for(const [x,r,d,c] of [[.318,.981,.104,saffron],[.768,.994,.166,teal],
+    [1.041,.986,.157,saffron],[1.115,.924,.054,gold],[1.139,.71,.034,lapis]]){
+    cyl(motor,x*a,0,0,r,r,d,c,28).rotation.z=pi/2
+   }
+   for(let j=0;j<8;j++){
+    const u=j*pi/4;
+    slab(motor,gold,a*.535,.975*cos(u),.975*sin(u),.244,.029,.15).rotation.x=u;
+    slab(motor,night,a*.535,.966*cos(u+.253),.966*sin(u+.253),.307,.017,.085).rotation.x=u+.253;
+    slab(motor,gold,a*1.158,.524*cos(u),.524*sin(u),.009,.208,.083).rotation.x=u
+   }
+   // Outer hub caps and articulated arms straddling the axle.
+   cyl(body,1.151*a,1,0,.37,.37,.038,gold,12).rotation.z=pi/2;
+   slab(body,lapis,a*.843,1.828,.58,.175,.816,.265,.056).rotation.z=-a*.27;
+   oval(body,gold,a*.825,1.762,.733,.14,.165,.087)
+  }
+  oval(body,night,0,2.206,.136,.974,.66,.745);
+  oval(body,0x06495f,0,2.294,-.48,.829,.55,.6359);
+  disc(body,saffron,0,3.016,.184,.284,.42,24);
+  disc(body,gold,0,3.016,.408,.248,.058);
+  oval(body,cyan,0,3.016,.442,.144,.145,.058);
+  for(const a of sides){
+   const wing=group(body);wing.scale.x=a;
+   cut(wing,lapis,.345,.58,[.23,2.61,.593,2.72,1.113,3.066,1.16,2.5,1.079,2.073,.574,1.851,.33,2.272],.009);
+   for(let i=0;i<3;i++){
+    const y=2.612-i*.218;
+    cut(wing,i===1?teal:gold,.412,.092,[.435,y-.13,1.098,y+.291,1.037,y+.042,.526,y-.306],.016)
+   }
+   cut(wing,gold,.59,.22,[.223,2.583,.298,2.923,.48,3.126,.449,2.875,.701,2.619,.664,2.404],.026);
+   cut(wing,gold,.846,.184,[.218,2.134,.48,2.287,.559,1.893,.332,1.654,.358,1.923],.017)
+  }
+  oval(body,teal,0,2.352,.573,.686,.501,.395);
+  oval(body,night,0,2.241,.695,.611,.328,.297);
+  for(const a of sides){
+   oval(body,cyan,.326*a,2.265,.941,.171,.066,.052,.313*a);
+   oval(body,gold,.326*a,2.412,.892,.238,.063,.094,.32*a)
+  }
+  cut(body,gold,.977,.227,[0,2.853,.146,2.585,0,2.257,-.146,2.585]);
+  cut(body,lapis,1.001,.029,[0,2.751,.071,2.58,0,2.414,-.071,2.58],.006);
+  // Fixed octagonal stop sign, on a narrow saddle over the spinning drum.
+  slab(body,night,0,1.809,.782,.29,.632,.323);
+  for(let j=0;j<2;j++)slab(body,teal,0,1.79+j*.087,.946,.253-.036*j,.047,.028);
+  const badge=(c,z,r,d)=>disc(body,c,0,1.09,z,r,d,8).rotateY(pi/8);
+  badge(night,.953,.731,.088);badge(white,1.008,.645,.039);badge(red,1.045,.583,.03);
+  for(const a of sides)slab(body,white,0,1.09,1.079,.812,.159,.042).rotation.z=a*pi/4
+ }else{
+  // A dragon mask carried by two paper lanterns. Its open jaws frame the
+  // same double downward chevron as the blue festival banners.
+  root.name='lanternDragon';
+  const plum=0x542080,rose=0xff2369;
+  motor.position.y=.803;
+  oval(body,ink,0,.51,-.1027,.948,.484,.228);
+  for(const a of sides){
+   const half=group(body);half.scale.x=a;
+   cut(half,plum,.011,.218,[.11,.379,.28,.833,.74,.981,.679,.805,1.119,.938,.914,.657,
+     1.115,.555,.783,.401,.858,.228,.466,.154]);
+   cut(half,gold,.069,.11,[.546,.729,.629,.872,.905,.991,.818,.861,1.03,.845,.811,.748,.738,.592],.007);
+   cut(half,teal,.126,.127,[.325,.792,.454,.954,.589,.843,.874,.817,.722,.526,.387,.444,.182,.666]);
+   oval(half,ink,.514,.721,.121,.229,.127,.097,.351);
+   oval(half,white,.516,.702,.193,.154,.082,.05,.331);
+   oval(half,ink,.465,.689,.236,.046,.068,.025);
+   oval(half,cyan,.447,.721,.261,.019,.018,.014);
+   cut(half,rose,.254,.093,[.155,.868,.366,.927,.603,.88,.791,.978,.718,.826,.422,.801,.276,.689],.018);
+   cut(half,pearl,.253,.132,[.553,.519,.738,.623,.724,.38,.582,.204],.012);
+   // Long whiskers lift over the lanterns without covering the roll cue.
+   cut(half,gold,.282,.033,[.225,.656,.428,.642,.679,.514,.834,.532,1.019,.692,1.108,.682,
+    1.028,.654,.871,.493,.694,.457,.418,.591,.241,.61],.006);
+   // A slim silk cord, pinched ribs and enamel caps at both poles.
+   const x=.93746*a;
+   cyl(motor,x,-.18,-.026,.024,.024,.36,gold,8);
+   oval(motor,rose,x,-.413,-.028,.218,.26,.206);
+   oval(motor,0xff8043,x,-.413,.009,.124,.246,.189);
+   for(const sign of sides){
+    cyl(motor,x,-.413+.215*sign,-.031,.137,.137,.065,ink,10);
+    cyl(motor,x,-.413+.188*sign,-.031,.155,.155,.027,amber,10)
+   }
+   slab(motor,amber,x,-.41,.202,.098,.098,.019).rotation.z=pi/4;
+   cyl(motor,x,-.728,-.031,.027,.074,.15,gold,8)
+  }
+  oval(body,teal,0,.834,.022,.273,.161,.155);
+  cut(body,amber,.205,.083,[0,.983,.106,.849,0,.701,-.106,.849]);
+  oval(body,sapphire,0,.692,.136,.315,.118,.109);
+  for(const a of sides)oval(body,ink,.151*a,.701,.236,.067,.028,.023,.236*a);
+  plate(body,ink,.35,.154,.576,.341,.14,.253);
+  plate(body,cyan,.35,.208,.546,.315,.12,.065);
+  plate(body,sapphire,.35,.253,.497,.289,.104,.049);
+  arrow(body,white,.478,.32,-.822);arrow(body,cyan,.248,.32,-.822)
+ }
+ for(const p of root.children)enamelPart(p);
+ root.traverse(o=>{
+  if(o.isMesh){o.geometry.userData.shared=true;o.material.userData.shared=true}
+ });
+ return root
+}
+
+// The late-world attacks wear the same enamel as the hunters. Keep the
+// instruction on the fixed casting, independent of the moving side pieces.
+const cosmicMoulds=[];
+function cosmicModel(w){
+ const root=new T.Group(),body=group(root),right=group(root),sides=[-1,1];
+ const navy=0x171a38,cream=0xfff5d7,white=0xffffff,aqua=0x6effff;
+ const orange=0xff6921,berry=0xff2764,gold=0xffbd22;
+ function oval(p,x,y,z,a,b,d,c){
+  const o=mesh(p,keep('cosmic-orb',()=>new T.SphereGeometry(1,12,6)),solid(c),x,y,z);
+  o.scale.set(a,b,d);return o
+ }
+ function disc(p,x,y,z,r,d,c,n=16){
+  const o=cyl(p,x,y,z,r,r,d,c,n);
+  o.rotation.set(pi/2,n===8?pi/8:0,0);return o
+ }
+ function chevron(y,z,up,c){
+  for(const a of sides)box(body,.182*a,y,z,.53,.14,.031,c).rotation.z=-a*up*.59
+ }
+ if(w===3){
+  // Orbital airlock. The field hangs clear of the roll gap. Twin induction
+  // wheels turn in opposite directions behind a blue double chevron.
+  const cobalt=0x2d398a,ice=0x95dfff;
+  box(body,0,1.54,-.13,2.18,.79,.39,cobalt,.077);
+  for(const a of sides){
+   box(body,1.058*a,1.54,-.057,.184,1,.47,navy,.052);
+   for(const k of sides){
+    box(body,1.052*a,1.54+.411*k,.13,.194,.15,.18,orange);
+    // A three-tooth bolt joins the outer contact to the centre panel.
+    for(let j=0;j<3;j++){
+     const slope=j===1?-1:1;
+     box(body,a*(.647+.132*j),1.54+.408*k,.107,.21,.065,.055,aqua).rotation.z=.622*a*k*slope
+    }
+   }
+   disc(body,a*.827,1.54,.093,.323,.259,cream);
+   disc(body,a*.827,1.54,.215,.287,.053,navy);
+  }
+  right.position.set(.827,1.54,.252);
+  for(let j=0;j<6;j++){
+   const angle=j*pi/3;
+   box(right,.208*sin(angle),.208*cos(angle),0,.08,.125,.037,j%2?ice:aqua).rotation.z=.45-angle
+  }
+  disc(right,0,0,.016,.134,.038,orange);
+  disc(right,0,0,.038,.081,.033,navy);
+  disc(right,0,0,.055,.05,.036,aqua);
+  box(body,0,1.54,.133,1.206,.98,.204,navy,.048);
+  box(body,0,1.54,.239,1.122,.898,.035,aqua);
+  box(body,0,1.54,.263,1.028,.811,.023,0x1760c6);
+  chevron(1.66,.295,-1,white);chevron(1.387,.295,-1,aqua);
+ }else if(w===4){
+  // The reef crab jumps out of the water with a coral-red shell plate.
+  // Cut a notch into each pincer so it reads even in silhouette.
+  const scarlet=0xff3234,shadow=0x921449;
+  oval(body,0,.342,-.09,.737,.327,.285,scarlet);
+  oval(body,0,.227,.005,.608,.219,.262,orange);
+  for(const a of sides){
+   for(let j=0;j<3;j++){
+    const z=-.236+.197*j;
+    oval(body,a*(.635+.053*j),.177,z,.239,.071,.093,j===1?scarlet:orange).rotation.z=-.51*a;
+    oval(body,a*(.798+.053*j),.078,z,.114,.078,.107,shadow)
+   }
+   oval(body,a*.619,.349,.036,.244,.115,.127,shadow).rotation.z=.36*a;
+   oval(body,.367*a,.673,-.02,.179,.167,.163,shadow);
+   oval(body,.367*a,.673,.06,.155,.153,.133,cream);
+   oval(body,.346*a,.674,.154,.086,.112,.084,navy);
+   oval(body,.346*a-.032,.719,.221,.032,.041,.027,white);
+  }
+  right.position.set(.824,.407,.073);
+  const claw=new T.Shape();
+  claw.moveTo(-.069,-.168);
+  claw.bezierCurveTo(-.239,-.12,-.237,.152,-.052,.274);
+  claw.quadraticCurveTo(-.082,.126,.009,.075);
+  claw.quadraticCurveTo(.115,.164,.072,.352);
+  claw.bezierCurveTo(.264,.24,.274,-.131,.048,-.187);
+  claw.closePath();
+  mesh(right,new T.ExtrudeGeometry(claw,{depth:.247,curveSegments:5,bevelSegments:2,
+   bevelThickness:.036,bevelSize:.014}),solid(scarlet),0,0,-.127);
+  oval(right,.038,-.024,.124,.166,.094,.047,orange);
+  oval(right,.143,.127,.159,.032,.061,.026,cream);
+  oval(right,.093,.037,.166,.024,.024,.022,cream);
+  box(body,0,.327,.228,1.117,.622,.138,navy,.051);
+  box(body,0,.327,.295,1.052,.576,.039,0xffc55a);
+  box(body,0,.327,.325,.972,.502,.025,0xf33420);
+  chevron(.354,.3595,1,white);
+ }else{
+  // Sugar Wasp's hive. Stacked honey coils, jam-filled cells and a pair
+  // of striped sentries frame a full-size stop badge on the lower comb.
+  const jam=0x7b174a,amber=0xd05c17,lemon=0xffda37,mint=0x50f7df;
+  cyl(body,0,.134,0,1.1,1.027,.268,jam,20);
+  cyl(body,0,1.45,-.083,.78,1,2.62,amber,20);
+  for(let j=0;j<5;j++){
+   const k=1-.067*max(0,j-1);
+   oval(body,0,.46+.511*j,-.09,1.17*k,.397,1.01*k,j%2?orange:gold)
+  }
+  oval(body,0,2.977,-.042,.714,.323,.644,jam);
+  oval(body,0,3.052,-.042,.622,.236,.608,berry);
+  for(let j=-1;j<=1;j++)for(let i=-1;i<=1-abs(j);i++){
+   const x=.675*(i+.5*abs(j)),y=2.153+.585*j,z=.78-.24*abs(x);
+   disc(body,x,y,z,.389,.214,lemon,6);
+   disc(body,x,y,z+.106,.308,.048,amber,6);
+   disc(body,x,y,z+.139,.244,.035,j===0?jam:orange,6);
+   if(j===1)oval(body,x-.069,y+.106,z+.172,.079,.038,.029,cream).rotation.z=.42
+  }
+  for(const a of sides){
+   oval(body,.94*a,.914,.497,.124,.264,.148,lemon);
+   oval(body,.719*a,.617,.717,.112,.169,.103,lemon)
+  }
+  // Half of the swarm. One baked pair of wings per wasp.
+  right.position.set(.792,2.443,.779);
+  for(const a of sides){
+   oval(right,.164*a,.187,-.011,.101,.224,.042,cream).rotation.z=-a*.789;
+   oval(right,.164*a,.187,.006,.075,.192,.042,mint).rotation.z=-a*.789;
+  }
+  oval(right,0,0,0,.183,.212,.188,navy);
+  oval(right,0,.066,.024,.191,.133,.181,gold);
+  oval(right,0,-.123,.018,.166,.06,.169,gold);
+  oval(right,0,.015,.142,.172,.091,.092,navy);
+  for(const a of sides)oval(right,.071*a,.025,.221,.041,.046,.023,cream);
+  disc(body,0,1.182,.867,.746,.198,navy,8);
+  disc(body,0,1.182,.977,.657,.063,cream,8);
+  disc(body,0,1.182,1.019,.594,.036,0xe9153d,8);
+  for(const a of sides)box(body,0,1.182,1.066,.819,.163,.059,white).rotation.z=a*pi/4
+ }
+ enamelPart(body);enamelPart(right);
+ const left=right.clone();left.position.x*=-1;left.scale.x=-1;root.add(left);
+ root.traverse(o=>{
+  if(o.isMesh){o.geometry.userData.shared=true;o.material.userData.shared=true}
+ });
+ return root
+}
+
+// Share the two castings between pooled hazards and across repeat visits.
+// The 36–20 m approach is visual only. There is no clock-driven drift once
+// a player has to commit, and reduced motion always shows the settled pose.
+function makeCosmicHazard(parent,w){
+ const model=(cosmicMoulds[w]??=cosmicModel(w)).clone();
+ const [,right,left]=model.children;
+ parent.add(model);
+ return (o,gap,t,calm)=>{
+  const q=calm?0:smooth((gap-20)/16),arc=sin(pi*q);
+  let y=0,turn=0;
+  if(w===3){
+   y=4.4*q;turn=2*pi*q
+  }else if(w===4){
+   y=.88*arc-.93*q*q;turn=.36*arc
+  }else{
+   y=5.25*q*q;
+   model.scale.y=1+.21*arc*(2*q-1);
+   const buzz=.142*arc*sin(18*t);
+   right.position.y=2.443+buzz;left.position.y=2.443-buzz;
+   turn=.23*arc
+  }
+  right.rotation.z=turn;left.rotation.z=-turn;
+  model.position.set(o.lane*2.7,y,-gap)
+ }
+}
+
+// Chase prop and cast effect share the same metres-to-impact clock. Their
+// transforms resolve to the actual collision volume at 17 m in every mode.
+function attackPose(w,o,gap,calm,out){
+ out.x=out.y=out.z=out.rx=out.ry=out.rz=0;
+ out.w=out.h=out.d=1;
+ if(calm||gap<=17)return out;
+ const q=smooth((gap-17)/19),bend=sin(pi*q),side=o.lane||1;
+ switch(w){
+  case 0: // Lane lock. A sliding barricade brakes on the outer lane.
+   out.x=side*3.72*q;out.z=-1.9*q;out.ry=-side*.54*bend;
+   break;
+  case 1: // Sunburst. The sand cracks and launches a carved guardian.
+   out.y=-3.65*q+.40*bend;out.ry=side*.78*q;break;
+  case 2: // Foxfire. Scan the van into existence, one strip at a time.
+   out.w=.12+.88*(1-q);out.d=.4+.6*(1-q);out.h=1+.32*bend;
+   out.y=.56*bend;out.x=.18*sin(q*25)*bend;break;
+  case 3: // Gravity well. An airlock rotates along the tractor beam.
+   out.y=8.4*q;out.ry=side*pi*q;out.rx=.22*bend;break;
+  case 4: // Undertow. The diving bell arcs out of the surf.
+   out.y=1.9*bend-3.6*q*q;out.rz=side*.27*bend;out.z=-3.8*q;break;
+  case 5: // Honey drop. A cake stretches, then squashes on landing.
+   out.y=6.6*q*q;out.h=1+(.42*q-.26)*sin(2*pi*q);
+   out.w=out.d=1-.11*bend;out.ry=side*1.42*q;break;
+ }
+ return out
+}
 // Each prop is one batched, vertex-painted toy. Separate channels on the
 // vertices animate the moving details without splitting the instance draw.
 function createProps(parent,world){return finishBuild(propSteps(parent,world))}
@@ -87473,10 +88225,10 @@ function* propSteps(parent,world){
   arrow(.583,z+.141,-1,1,white);arrow(.315,z+.141,-1,1,aqua);
  }
  function badge(y,z,size=.88){
-  disc(navy,0,y,z,size*.614,.128,0,PI/2,PI/8,8);
-  disc(cream,0,y,z+.07,size*.543,.072,.18,PI/2,PI/8,8);
-  disc(0xe9153d,0,y,z+.112,size*.489,.038,.172,PI/2,PI/8,8);
-  cross(y,z+.145,size*.674,white)
+  disc(navy,0,y,z,size*.614,.128,0,PI/2,0,8);
+  disc(cream,0,y,z+.07,size*.543,.072,.18,PI/2,0,8);
+  disc(0xe9153d,0,y,z+.112,size*.489,.038,.172,PI/2,0,8);
+  cross(y,z+.166,size*.723,white)
  }
  function block(){
   if(world===0){
@@ -87814,9 +88566,15 @@ function* propSteps(parent,world){
   o.setColorAt(o.count,pigment.setHex(color).multiplyScalar(brightness));
   place('bloom',x,y,z,size,size)
  }
+ const castPose={};
+ const local=group(parent);
+ const perform=(world<3?makeStreetHazard:makeCosmicHazard)(local,world);
+ local.visible=false;
+ yield;
  function update(s,t,dt,contrast=false){
   shader.uniforms.beat.value=t;shader.uniforms.bold.value=+!!contrast;
   for(const o of poolList)o.count=0;
+  local.visible=false;
   if(s.boosts.shift){
    for(let i=0;i<10;i++){
     const z=s.d-(s.shiftStart+14+i*8);
@@ -87846,11 +88604,25 @@ function* propSteps(parent,world){
     continue;
    }
    if(o.solid){
-    if(o.drop){if(z< -36)continue;y+=8*smooth((-z-17)/o.drop)}
+    const cast=s.chase&&o.attack&&o.drop;
+    if(o.drop){
+     if(z< -36)continue;
+     if(cast)attackPose(world,o,-z,prefs.motion,castPose);
+     else y+=8*smooth((-z-17)/o.drop)
+    }
     // Keep surfaces beneath the camera until offscreen. Clear tall obstacles
     // earlier if they pass between the camera and a runner in the same lane.
     if(z>o.len*.5+.11 && abs(s.x-x)<1.798 && s.y<y+o.h-.36 && k!=='low')continue;
-    if(k==='high')place(k,x,y,z,1,1,1,0,.054*sin(t*3.3),.027*sin(t*3.9));
+    if(o.signature){
+     if(z< -36)continue;
+     local.visible=true;perform(o,-z,t,prefs.motion)
+    }else if(cast){
+     const a=castPose;
+     place(k,x+a.x,y+a.y,z+a.z,a.w,a.h,a.d*(o.deep?3.8/2.2:1),a.rx,a.ry,a.rz)
+    }else if(o.span){
+     // Both surfaces share an instance pool and a continuous collider.
+     for(const sign of sides)place(k,x,y,z+sign*o.span*.5)
+    }else if(k==='high')place(k,x,y,z,1,1,1,0,.054*sin(t*3.3),.027*sin(t*3.9));
     else if(k==='lift')place(k,x,y,z,1,o.h);
     else place(k,x,y,z);
     place('shade',x,.043,z,4.548,1.72+o.len*1.531,1,-PI*.5);
@@ -88116,6 +88888,220 @@ function createPursuit(parent,world){
  }
  root.visible=false;
  return {update}
+}
+
+// Two ribbons of colour per cast, painted once in local metres. The positive
+// x axis always points to the shoulder, away from the stunt and escape lanes.
+function createStrikes(parent,w){
+ const white=0xfffdf2,ice=0x7affff,blue=0x1366fe,pink=0xff177c,gold=0xffb21d,ink=0x261538;
+ const paint=new T.Color(),pose={};
+ function layer(){
+  const pos=[],rgba=[],idx=[];
+  function point(p,c,a){
+   pos.push(...p);paint.setHex(c);rgba.push(paint.r,paint.g,paint.b,a)
+  }
+  function quad(a,b,c,d,base,tip=base,alpha=1,end=alpha){
+   const i=pos.length/3;
+   point(a,base,alpha);point(b,base,alpha);point(c,tip,end);point(d,tip,end);
+   idx.push(i,i+1,i+2,i,i+2,i+3)
+  }
+  // Brush stroke with independently tapered ends.
+  function stroke(x,y,u,v,z,width,tip,c,shine=c,alpha=1,end=alpha){
+   const l=.5/Math.hypot(u-x,v-y),a=(v-y)*l,b=(x-u)*l;
+   quad([x-a*width,y-b*width,z],[x+a*width,y+b*width,z],
+    [u+a*tip,v+b*tip,z],[u-a*tip,v-b*tip,z],c,shine,alpha,end)
+  }
+  function arc(x,y,z,r,width,c,n=24,start=0,turn=2*pi,tilt=0,alpha=1){
+   const fill=width===r,base=pos.length/3;
+   if(fill)point([x,y,z],c,alpha);
+   for(let i=0;i<=n;i++){
+    const a=start+turn*i/n,j=pos.length/3,u=cos(a),v=sin(a)*cos(tilt),q=sin(a)*sin(tilt);
+    point([x+r*u,y+r*v,z+r*q],c,alpha);
+    if(!fill)point([x+(r-width)*u,y+(r-width)*v,z+(r-width)*q],c,alpha);
+    if(i&&fill)idx.push(base,j-1,j);
+    if(i&&!fill)idx.push(j-2,j-1,j+1,j-2,j+1,j)
+   }
+  }
+  function finish(){
+   const g=geom(pos,idx);
+   g.setAttribute('color',new T.Float32BufferAttribute(rgba,4));g.computeBoundingSphere();
+   return g
+  }
+  return {quad,stroke,arc,finish}
+ }
+ const cast=layer(),trail=layer();
+ if(w===0){
+  // Twin emergency beacons, skid marks and white-hot brake sparks.
+  cast.stroke(-.99,0,.99,0,.34,.22,.22,ink);
+  for(const a of [-1,1]){
+   const c=a<0?0xff142c:blue,h=a<0?0xffce65:ice;
+   cast.stroke(a*.51,.17,a*.72,.82,.22,.54,1.25,c,c,.79,0);
+   cast.stroke(a*.07,.14,a*.94,.14,.39,.39,.39,c);
+   cast.stroke(a*.17,.21,a*.85,.21,.4,.15,.15,white,h);
+   cast.stroke(a*.63,.31,a*1.28,.73,.42,.17,.04,h,white);
+   const z=a*.66;
+   trail.quad([.3,.061,z-.15],[.3,.061,z+.15],[3.8,.061,z-1.75],[3.8,.061,z-2.05],ink,ink,.9,.18);
+   trail.arc(1.48,.25,z,.42,.14,white,9,-.18,pi,0,.8);
+   trail.stroke(.75*a,.12,1.28*a,.33,1.29,.13,.05,gold,white);
+   trail.stroke(.96*a,.18,1.17*a,.71,1.27,.1,.03,0xff7b19,white);
+   for(let j=0;j<4;j++)trail.stroke(1.02,.12+.14*j,1.9+.46*j,.2+.35*j,z,.13,.03,gold,white)
+  }
+ }else if(w===1){
+  // A solar crown clears the sand just ahead of the carved forehead.
+  cast.arc(0,0,0,1,1,0xb84918);
+  cast.arc(0,0,.01,.58,.58,0xff7825);
+  cast.arc(0,0,.02,.44,.44,0xffdd77);
+  cast.arc(0,0,.01,.94,.14,gold);
+  cast.arc(0,0,.02,.76,.1,ice);
+  for(let j=0;j<9;j++){
+   const a=.13+j*(pi-.26)/8,x=cos(a),y=sin(a),r=j%2?1.16:1.32;
+   cast.stroke(x*.97,y*.97,1.02*x*r,y*r,.03,.24,.03,0xff8210,white)
+  }
+  for(const a of [-1,1]){
+   trail.stroke(.75*a,.19,1.23*a,1.63,1.11,.57,.06,0xeb7528,0xffeb9c,.92,.1);
+   for(let j=0;j<3;j++)trail.arc(a*(.62+.21*j),.29+j*.17,1.24,.26,.26,0xffc562,8,0,2*pi,0,.68);
+   for(let i=0;i<6;i++){
+    const x=a*(.22+i*.19),y=.13+i*.12;
+    trail.stroke(x-.1*a,.13,x,y,1.28,.31,.28,0xe88229,0xffda7d);
+    if(i>1)trail.stroke(x,y+.12,x-.09*a,y+.25+i*.12,1.27,.15,.09,i%2?gold:0xb35822,white)
+   }
+  }
+ }else if(w===2){
+  // Neon ears and scattered bits resolve into the lorry's roof sign.
+  for(const a of [-1,1]){
+   const c=a>0?ice:pink,h=a>0?pink:ice;
+   cast.stroke(a*.66,-.13,a*.99,1.03,.14,.92,.05,0x481a9b,c);
+   cast.stroke(a*.7,-.04,a*.98,.89,.18,.51,.03,c,white);
+   cast.stroke(a*.11,-.14,a*1.13,-.14,.2,.17,.17,white,c);
+   for(let i=0;i<6;i++){
+    const y=-.44-i*.41,x=i%2?1.1:.93;
+    cast.stroke(a*x,y,a*1.26,y,1.16,.12,.12,i%3?c:h)
+   }
+   trail.stroke(0,0,a*1.28,0,0,.43,.53,c,c,.25);
+   trail.stroke(0,0,a*1.28,0,.01,.09,.2,white,c);
+   trail.stroke(a*.42,.21,a*1.12,.21,0,.09,.09,h);
+   trail.stroke(a*.13,-.18,a*.61,-.18,0,.08,.08,c)
+  }
+ }else if(w===3){
+  // A translucent column, thin rails and nested orbits of captured light.
+  for(const a of [-1,1]){
+   cast.stroke(a*.61,0,a*.61,1,-.51,1.18,1.12,ice,blue,.26,.18);
+   cast.stroke(a*1.2,0,a*1.2,1,-.5,.18,.12,white,ice,1,.41);
+   cast.stroke(a*.83,0,a*.83,1,-.48,.08,.08,ice,blue,.74,.18);
+   for(let j=0;j<5;j++){
+    const x=a*(j%2?.51:.29),y=j*.18+(a>0?.1:.04);
+    cast.stroke(x,y,x,y+.1,0,.087,.04,white,ice,.9,.1)
+   }
+  }
+  // A fixed emitter rim keeps the motif readable with motion turned off.
+  for(let i=0;i<20;i++){
+   const a=i*pi/10,b=a+pi/10,x=1.28*cos(a),z=1.28*sin(a),u=1.28*cos(b),v=1.28*sin(b);
+   cast.quad([x,.88,z],[u,.88,v],[u,.96,v],[x,.96,z],blue,i%3?ice:white,.6,1);
+   if(i%2)cast.quad([x,.969,z],[u,.969,v],[u,1,v],[x,1,z],0xff9c31,white)
+  }
+  trail.arc(0,0,0,1.32,.21,ice,24,0,2*pi,1.47);
+  trail.arc(0,.14,0,1.29,.12,white,24,0,2*pi,1.49);
+  trail.arc(0,3.08,0,1.32,.19,ice,24,0,2*pi,1.34);
+  for(let i=0;i<6;i++)trail.arc(0,3.27,0,1.29,.16,0xff9333,3,i*pi/3,.62,1.46)
+ }else if(w===4){
+  // The curl rolls inward over a deep blue wave. Its lip breaks into foam.
+  cast.arc(.3,0,0,1,.81,blue,19,-.62,4.22);
+  cast.arc(.3,0,.01,1.03,.24,0x16e3eb,19,-.58,4.16);
+  cast.arc(.3,0,.02,1.04,.11,white,14,.34,3.2);
+  cast.arc(-.22,-.15,.04,.47,.36,0x14d5f8,13,3.42,3.07);
+  cast.arc(-.22,-.15,.05,.47,.11,white,13,3.42,3.07);
+  cast.stroke(1.05,-.21,1.21,-2.86,.05,.49,.21,0x05c6fb,blue,.98,.14);
+  for(let i=0;i<8;i++){
+   const r=.09+.05*(i%3),a=1.12+.34*i;
+   cast.arc(.3+.95*cos(a),.95*sin(a),.09,r,r,white,8)
+  }
+  for(const a of [-1,1]){
+   trail.stroke(.59*a,.13,1.24*a,.47,1.28,.34,.44,blue,ice);
+   for(let i=0;i<5;i++){
+    const r=.085+.042*(i%3),x=a*(.58+.14*i);
+    trail.arc(x,.23+.08*i,1.33,r,r,white,8);
+    trail.arc(a*(1.12+.05*sin(7*i)),.78+.35*i+.08*a,1.21,r,.053,ice,10)
+   }
+  }
+ }else{
+  // Backlit wax cells, runny honey and a pair of striped candy bees.
+  for(let i=-2;i<=2;i++){
+   const x=i*.43,y=i%2?.19:.91,r=.475;
+   cast.arc(x,y,.04,r,r,i%2?gold:0xff7323,6,pi/2,2*pi,0,.68);
+   cast.arc(x,y,.05,r,.14,0x853321,6,pi/2);
+   cast.arc(x,y,.06,r-.025,.09,0xffda35,6,pi/2);
+   cast.arc(x,y,.07,r-.06,.06,white,2,pi/6,pi*2/3)
+  }
+  for(const a of [-1,1]){
+   const x=.95*a,y=a>0?.34:-.42;
+   cast.stroke(x,-.56,x,.7,.09,.085,.19,0xffa517,gold);
+   cast.arc(x,-.55,.1,.092,.092,gold,8);
+   for(const b of [-1,1]){
+    trail.stroke(x,y,x+.24*b,y+.39,0,.13,.27,ice,white);
+    trail.arc(x+.24*b,y+.39,.01,.14,.14,white,8)
+   }
+   trail.arc(x,y,.01,.29,.29,ink,12);
+   trail.arc(x,y,.02,.22,.22,gold,12);
+   trail.stroke(x,y-.23,x,y+.23,.03,.13,.13,ink);
+   trail.arc(x-.14*a,y+.06,.04,.048,.048,ink,6)
+  }
+ }
+ const main=cast.finish(),extra=trail.finish();
+ function emitter(){
+  const root=group(parent);
+  function ribbon(g){
+   const m=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide});
+   m.forceSinglePass=true;
+   return mesh(root,g,m)
+  }
+  root.visible=false;
+  return {root,mark:ribbon(main),tail:ribbon(extra)}
+ }
+ // Waves can overlap briefly at touchdown. Both slots share their geometry.
+ const slots=[emitter(),emitter()];
+ return (view,t,calm)=>{
+  slots[0].root.visible=slots[1].root.visible=false;
+  if(!view.chase||view.dead||view.finished)return;
+  let used=0;
+  for(let i=0;i<view.objects.length&&used<2;i++){
+   const o=view.objects[i],gap=o.d-view.d;
+   if(!o.attack||!o.drop||o.taken||o.passed||gap>=36||gap<=12)continue;
+   const {root,mark,tail}=slots[used++],side=o.lane||1,a=attackPose(w,o,gap,calm,pose);
+   const phase=calm?1:smooth((36-gap)/19),lift=sin(pi*phase),fade=smooth((36-gap)/2)*smooth((gap-12)/5);
+   const depth=a.d*(o.deep?o.len/2.2:1);
+   const hit=calm?0:smooth((19.5-gap)/2.5)*smooth((gap-12)/5);
+   root.visible=true;root.position.set(o.lane*2.7,o.y||0,-gap);root.scale.x=side;
+   mark.material.opacity=fade;
+   tail.visible=!calm&&!prefs.low;tail.material.opacity=fade;
+   switch(w){
+    case 0:
+     mark.position.set(a.x*side,3.27,a.z);mark.rotation.y=a.ry*side;
+     mark.scale.y=1+.4*lift+.48*hit;tail.scale.y=1+.45*hit;
+     tail.position.set(a.x*side,0,a.z);tail.scale.x=.15+.85*phase;
+     break;
+    case 1:
+     mark.position.set(0,a.y+3.03,0);
+     tail.scale.y=.39+1.26*lift+.83*hit;break;
+    case 2:
+     mark.position.set(a.x*side,a.y+3.14*a.h,0);mark.scale.set(.58+.42*a.w,1,depth);
+     tail.position.set(a.x*side,a.y+(.28+2.74*phase)*a.h,1.46*depth);
+     tail.scale.set(.67+.33*a.w,1+.7*hit,1);
+     break;
+    case 3:
+     mark.position.y=.13;mark.scale.y=a.y+4.08;
+     tail.position.y=.22+max(0,a.y-.34);tail.rotation.y=2*pi*phase;
+     break;
+    case 4:
+     mark.position.set(0,a.y+2.85,a.z-.62);
+     tail.position.z=a.z;tail.scale.y=.53+1.18*lift+.7*hit;
+     break;
+    case 5:
+     mark.position.y=a.y+2.88*a.h;mark.scale.y=1-.15*hit;
+     tail.position.set(0,a.y+2.72*a.h+.53*sin(3*pi*phase)+.34*hit,1.38*depth);
+     tail.scale.x=.9;tail.rotation.z=.28*sin(4*pi*phase);break
+   }
+  }
+ }
 }
 
 // The sky is camera-relative. Perspective scenery stays in world space.
@@ -88439,7 +89425,7 @@ function loadCareer(){
  const row=x=>({best:num(x?.best),distance:num(x?.distance),runs:num(x?.runs),stars:num(x?.stars),shifts:num(x?.shifts),chain:num(x?.chain),quest:x?.quest===true});
  const prefs={...prefDefaults};
  for(let k in prefs){let val=a.prefs?.[k];if(typeof val===typeof prefs[k])prefs[k]=typeof val==='number'?clamp(val):val}
- return {travel:readPassport(a.travel,num),reflex:num(a.reflex),decor:num(a.decor,8),rifts:worlds.map((_,i)=>num(a.rifts?.[i])),model:num(a.model,6),wins:num(a.wins,63),world:num(a.world,5),char:num(a.char,9),stats:row(a.stats),records:worlds.map((_,i)=>row(a.records?.[i])),people:cast.map((_,i)=>row(a.people?.[i])),
+ return {travel:readPassport(a.travel,num),reflex:num(a.reflex),decor:num(a.decor,8),rifts:worlds.map((_,i)=>num(a.rifts?.[i])),model:num(a.model,12),wins:num(a.wins,63),world:num(a.world,5),char:num(a.char,9),stats:row(a.stats),records:worlds.map((_,i)=>row(a.records?.[i])),people:cast.map((_,i)=>row(a.people?.[i])),
   stamps:Array.from({length:18},(_,i)=>({medal:num(a.stamps?.[i]?.medal,3),score:num(a.stamps?.[i]?.score)})),
   dyes:cast.map((_,i)=>/^#[a-f0-9]{6}$/i.test(a.dyes?.[i])?a.dyes[i]:null),
   gear:cast.map((_,i)=>items.map((_,k)=>num(a.gear?.[i]?.[k],items[k].length-1))),prefs,clears:num(a.clears),boosts:num(a.boosts),near:num(a.near),daily:{...row(a.daily),date:num(a.daily?.date)},dailies:num(a.dailies)}
@@ -88493,13 +89479,15 @@ function readPassport(source,num){
  const p=source||{},byWorld=(field,top)=>worlds.map((_,w)=>num(p[field]?.[w],top));
  const marks=byWorld('marks',3);
  return {pilots:cast.map((_,i)=>({gates:num(p.pilots?.[i]?.gates),wins:num(p.pilots?.[i]?.wins,63)})),
+  trialScores:byWorld('trialScores'),diamonds:byWorld('diamonds',4),
   marks,clears:byWorld('clears'),clean:byWorld('clean'),duels:byWorld('duels'),elite:byWorld('elite'),
   trails:cast.map((_,i)=>{const picked=num(p.trails?.[i],5);return marks[picked]?picked:max(0,marks.findIndex(Boolean))}),
   xp:num(p.xp),best:num(p.best),metres:num(p.metres),longest:num(p.longest),runs:num(p.runs),gates:num(p.gates),
-  bestGates:num(p.bestGates),dailyWins:num(p.dailyWins),day:num(p.day,99991231),value:num(p.value),datePaid:num(p.datePaid,99991231),
+  ringSets:num(p.ringSets),bestLaunches:num(p.bestLaunches),bestGates:num(p.bestGates),dailyWins:num(p.dailyWins),day:num(p.day,99991231),value:num(p.value),datePaid:num(p.datePaid,99991231),
   last:num(p.last,5),visits:byWorld('visits'),stars:num(p.stars),stunts:num(p.stunts)}
 }
 const travel=career.travel;
+if(career.model>=7&&travel.diamonds[career.model-7]!==4)career.model=0;
 function beatenBy(i){return worlds.reduce((n,_,w)=>n+((travel.pilots[i].wins>>w)&1),0)}
 function circuitTier(i){
  const n=beatenBy(i);
@@ -88583,6 +89571,7 @@ function recordTravel(run,complete=false){
  }
  if(priorStars<60&&career.stats.stars>=60)r.gearReward='Custom dye';
  if(delta.gates){
+  if(run.rings&&run.ringHits===run.rings.length){p.ringSets++;r.ringSets=(r.ringSets||0)+1}
   const clean=!run.stumbles&&!run.breaks;
   const pilot=p.pilots[r.runner],before=circuitTier(r.runner);
   pilot.gates++;
@@ -88591,6 +89580,7 @@ function recordTravel(run,complete=false){
   p.clears[w]++;p.visits[w]++;
   if(clean&&run.stars>=20)p.clean[w]++;
   if(run.extra){
+   finishChase(run);
    p.duels[w]++;
    if(clean&&run.trickRide)p.elite[w]++
   }
@@ -88606,6 +89596,7 @@ function recordTravel(run,complete=false){
   if(r.kit&&r.kit!==r.shownKit){
    r.gateMessage=circuitName[r.kit]+' suit unlocked';r.shownKit=r.kit
   }
+  if(run.wonFigure)r.gateMessage=hunters[w]+' figurine unlocked';
   earned+=(run.extra?75:35)+(clean?15:0)
  }
  p.xp+=earned;r.xp+=earned;
@@ -88614,22 +89605,51 @@ function recordTravel(run,complete=false){
 }
 function journeyMetres(leg){return 210*leg+90*Math.floor(leg/3)}
 function legSeed(r,index){return (r.seed+Math.imul(index,0x6c8e9cf5))>>>0}
-// A six-stop circuit is a permutation. Its first city swaps each lap and
-// never repeats the previous finish. Cache only the last two circuits.
+// Every six stops visit all worlds. Deal two boss slots per lap from a
+// separate six-card deck so no rival gets skipped over an 18-gate circuit.
+// Route previews look two legs ahead. Only retain this lap and its neighbour.
 function destinationFor(r,index){
  if(!r.journey)return r.route[index]??null;
  const lap=Math.floor(index/6),slot=index%6;
  if(!r.laps.has(lap)){
-  const random=rng(legSeed(r,lap)),list=[0,1,2,3,4,5];
-  for(let i=5;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
-  if(!lap){
-   if(r.tutorial)list.splice(0,6,0,4,3,1,2,5);
-   else {const j=list.indexOf(r.origin);[list[0],list[j]]=[list[j],list[0]]}
-  }else{
-   const prev=r.laps.get(lap-1);
-   if(prev&&list[0]===prev[5])[list[0],list[1]]=[list[1],list[0]]
+  const block=Math.floor(lap/3),offset=2*(lap%3);
+  const shuffle=(a,random)=>{
+   for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+   return a
+  };
+  const bosses=n=>{
+   const a=shuffle([0,1,2,3,4,5],rng(legSeed(r,n)^0x8a256fd3));
+   if(!n){
+    // Reserve the first two rivals before choosing the opening streets.
+    const lead=r.tutorial?[3,5]:a.filter(w=>w!==r.origin).slice(0,2);
+    return lead.concat(a.filter(w=>!lead.includes(w)))
+   }
+   return a
+  };
+  const deck=bosses(block);
+  // Only the front of the deck is swapped, so the previous last card
+  // can always be computed from its seed even after its lap is discarded.
+  if(block&&deck[0]===bosses(block-1)[5])[deck[0],deck[1]]=[deck[1],deck[0]];
+  const first=deck[offset],last=deck[offset+1];
+  const rest=shuffle(deck.filter(w=>w!==first&&w!==last),rng(legSeed(r,lap)));
+  const prev=r.laps.get(lap-1);
+  let list,cost=Infinity;
+  if(!lap&&r.tutorial)list=[0,4,3,1,2,5];
+  else for(const a of rest){
+   if(!lap&&a!==r.origin||prev&&a===prev[5])continue;
+   for(const b of rest)if(a!==b)for(const c of rest)if(a!==c&&b!==c){
+    const d=rest.find(x=>x!==a&&x!==b&&x!==c),order=[a,b,first,c,d,last];
+    // Minimise repeated neighbours and familiar slots on the next lap.
+    let penalty=0;
+    if(prev)for(let i=0;i<6;i++){
+     if(prev[i]===order[i])penalty+=2;
+     if(i&&prev[prev.indexOf(order[i-1])+1]===order[i])penalty++
+    }
+    if(penalty<cost){list=order;cost=penalty}
+   }
   }
-  r.laps.set(lap,list);r.laps.delete(lap-2)
+  r.laps.set(lap,list);
+  if(r.laps.size>2)r.laps.delete(r.laps.keys().next().value)
  }
  return r.laps.get(lap)[slot]
 }
@@ -88646,7 +89666,7 @@ function startJourney(skip=false,retry=null){
  const seed=retry?retry.seed:tutorial?731:((Math.random()*4294967296)>>>0);
  const trip={journey:true,seed,tutorial,origin,districts:retry?retry.districts:travel.visits.slice(),runner:career.char,laps:new Map(),leg:0,bonus:0,chain:0,max:0,
   xp:0,metres:0,score:0,stars:0,stampCount:0,stamped:-1,record:travel.best,rankStart:travelLevel(),
-  bestRoute:travel.bestGates,pace:0,visited:0,gateMessage:'',booked:false};
+  launches:0,longestLaunches:0,bestRoute:travel.bestGates,pace:0,visited:0,gateMessage:'',booked:false};
  relay=trip;
  worldSetup(origin);
  launch(skip,'journey',seed,origin*3,origin);
@@ -88670,6 +89690,9 @@ function setupJourneyLeg(){
 }
 function bankGate(r){
  r.gateMessage='';
+ r.launches=s.launched?r.launches+1:0;
+ r.longestLaunches=max(r.longestLaunches,r.launches);
+ travel.bestLaunches=max(travel.bestLaunches,r.longestLaunches);
  r.bonus+=s.extra?750:250;
  recordTravel(s,true);
  r.carry={...s.boosts};
@@ -88736,6 +89759,8 @@ function passportPanel(){
  '<div class="travelSummary">'+rankStrip()+passDaily()+
  '<p>'+(travel.datePaid===travel.day?'New goal tomorrow.':'Complete today’s goal for 100 XP. Every Journey counts.')+'</p>'+
  '<div class="passCaption"><b>'+fmt(travel.gates)+' gates</b><b>'+fmt(travel.longest)+' m best</b></div>'+
+ (travel.ringSets?'<div class="passCaption"><b>Sky ring sets</b><b>'+fmt(travel.ringSets)+'</b></div>':'')+
+ (travel.bestLaunches?'<div class="passCaption"><b>Gate launches in a row</b><b>'+fmt(travel.bestLaunches)+'</b></div>':'')+
  (mode==='home'?btn('bedroom',icon('home')+'<span>'+(k<0?'All room colours unlocked':'Rank '+decorRanks[k]+' · '+decorNames[k]+' room')+'</span>'+icon('right'),'setting'):'')+
  (savedOK?'':'<p>Storage unavailable. Progress will last for this session.</p>')+
  (mode==='result'?btn('result','Back to results','secondary'):btn('start','Start run '+icon('go'),'primary'))+'</div></div>'
@@ -88746,20 +89771,22 @@ function stampPanel(w){
  return header(worlds[w])+'<div class="stampDetail"><section><div class="routeHero" style="--a:'+a+';--b:'+b+'"><div>'+cap('Rival')+'<strong>'+hunters[w]+'</strong></div><img alt="" src="'+faces['hunter'+w]+'"></div>'+
  '<h3>'+trailNames[w]+' trail</h3>'+cap(fmt(travel.clears[w])+' gates · '+fmt(travel.duels[w])+' rivals beaten')+'</section><section>'+
  [['Bronze','Finish a leg here',tier>0],['Silver','Two clean legs with 20+ stars each · '+min(2,travel.clean[w])+'/2',tier>1],['Gold','Earn silver and beat this rival without a hit. Jump onto a wall or rail during the chase.',tier>2]].map(([n,goal,ok])=>row(n,ok?icon('check'):'',goal)).join('')+
+ (mode==='home'?btn('trial-'+w,'Race '+hunters[w]+diamondStrip(travel.diamonds[w])+icon('right'),'setting'):'')+
  (tier?btn('trail-'+w,wear?'Equipped '+icon('check'):'Equip '+newTierName(tier)+' trail','primary'):'')+
  btn('passport','Back to passport','secondary')+'</section></div>'
 }
 function journeyResult(){
  const r=relay,p=travel,w=s.world,score=riftScore(),n=r.stamped;
  const zonesSeen=worlds.filter((_,i)=>r.visited&(1<<i)).length;
- const obstacle=s.objects.find(o=>o.solid&&o.label===s.cause&&abs(o.d-s.d)<3);
- const action=obstacle?.type==='low'?'Jump the low barrier':obstacle?.type==='high'?'Roll under the sign':s.extra&&s.d>164?'Follow the stars past '+hunters[w]:'Follow the stars to switch lanes';
+ const action=s.crashedInto?lessonForHit(s.crashedInto,w):'Follow the stars to switch lanes';
  const news=r.kit?circuitName[r.kit]+' suit '+(career.gear[r.runner][0]===4?'equipped':'unlocked'):n>=0?newTierName(p.marks[n])+' · '+trailNames[n]+' trail':r.gearReward?r.gearReward+' unlocked':r.dailyDone?'Daily goal complete':r.promoted?'Rank '+travelLevel()+' reached':p.marks[w]===3?'Mastered · '+worlds[w]:nextMark(w);
  return '<div class="journeyResults"><div class="runSummary"><div class="endTop">'+cap(worlds[w]+' · Journey')+circle('home','x','Close results')+'</div>'+
  '<div class="metric">'+fmt(score)+'</div><strong class="acid">'+(score>r.record?'New Journey best':'Best '+fmt(r.record))+'</strong>'+
  '<div class="lineup">'+[[fmt(r.metres+s.d)+' m','Distance'],[fmt(r.leg),'Gates'],[fmt(r.stars+s.stars),'Stars']].map(([v,k])=>'<div><strong class="bold">'+v+'</strong>'+cap(k)+'</div>').join('')+
- '</div><p>'+action+' · '+zonesSeen+' '+(zonesSeen===1?'world':'worlds')+'</p></div>'+
+ '</div><p>'+action+' · '+zonesSeen+' '+(zonesSeen===1?'world':'worlds')+
+ (r.max?'<br>Best trick ×'+r.max:'')+(r.longestLaunches?' · '+fmt(r.longestLaunches)+(r.longestLaunches===1?' launch':' launches in a row'):'')+'</p></div>'+
  '<div class="runRewards">'+btn('passport',rankStrip(),'resultRank','Passport and progress')+btn(r.kit?'runnerCard':'passport','<span style="color:'+worldInk[n>=0?n:w]+'">'+seal(n>=0?n:w)+'</span><span>'+cap('+'+fmt(r.xp)+' XP'+(r.dailyDone?' · Daily complete':'')+(r.stampCount?' · '+r.stampCount+(r.stampCount===1?' stamp':' stamps'):'') )+'<b>'+news+'</b></span>'+icon('right'),'rewardLink')+
+ (r.figure!=null?btn('model-'+(7+r.figure),icon('shelf')+'Display '+hunters[r.figure],'setting'):'')+
  btn('newRoute','Run again '+icon('go'),'primary')+
  '<div class="resultNav">'+btn('retry',icon('retry')+'Retry route')+btn('home',icon('home')+'Bedroom')+'</div></div></div>'
 }
@@ -88859,6 +89886,7 @@ function showPanel(id,index=0){
  else if(id==='bedroom')html=bedroomPanel();
  else if(id==='arcade')html=arcadePanel();
  else if(id==='rift')html=riftMenu();
+ else if(id==='trials')html=trialMenu();
  else if(id==='board')html=boardPanel();
  else if(id==='profile')html=profilePanel();
  else if(id==='leave')html=leavePanel();
@@ -88872,6 +89900,8 @@ function showPanel(id,index=0){
   (savedOK?'':'<p>Storage unavailable. Your records will last for this session.</p>')
  }else if(id==='shelf'){
   html=header('Trophies')+'<h3>Bedroom display</h3>'+btn('model-0','Gold cup '+(!career.model?icon('check'):''),'setting')+
+  hunters.map((h,i)=>travel.diamonds[i]===4?btn('model-'+(i+7),h+(career.model===i+7?icon('check'):''),'setting'):'').join('')+
+  btn('trials','Rival trials · '+figureCount()+' / 6 figurines '+icon('right'),'setting')+
   (career.wins?worlds.map((name,i)=>career.wins&(1<<i)?btn('model-'+(i+1),'Afterglow · '+name+(career.model===i+1?icon('check'):''),'setting'):'').join(''):'<p>Finish Rift Rush to display an Afterglow car in your room.</p>')+'<h3>Achievements</h3>'+cap(badges.filter(b=>b[2]()>=b[3]).length+' of '+badges.length+' earned')+badges.map(([name,goal,current,n])=>{
    const got=current()>=n;return row(name,got?icon('check'):fmt(current())+' / '+n,goal,'<span style="flex:0" class="'+(got?'gold':'')+'">'+icon('shelf')+'</span>')
   }).join('')+'<h3>Circuit suits</h3>'+cap(cast.filter((_,i)=>circuitTier(i)).length+' / 10 unlocked')+names.map((name,i)=>btn('viewRunner-'+i,'<img src="'+faces[cast[i]]+'" alt=""><span>'+name+'<small>'+kitGoal(i)+'</small></span>'+icon('right'),'row')).join('')+'<h3>Window Shift souvenirs</h3>'+worlds.map((n,i)=>row(n,fmt(career.records[i].shifts))).join('')
@@ -88881,7 +89911,7 @@ function showPanel(id,index=0){
    [['hints','Show opening tips'],['motion','Reduce camera movement'],['haptics','Vibration'],['contrast','High contrast hazards'],['left','Left-handed HUD'],['low','Lower graphics']].map(v=>switchButton(...v)).join('')+btn('close','Done','primary')
  }else if(id==='help'){
   html=header('How to play')+'<p>Swipe anywhere on the course. On a keyboard, use the arrow keys or WASD.</p>'+row('Left or right','Change lanes')+row('Up','Jump')+row('Down','Roll')+row('Down in midair','Dive')+row('Space or Esc','Pause')+
-   '<h3>Journey</h3><p>Follow the stars through the next gate. Every third world brings a rival. Avoid the red crosses, then jump onto a wall or rail before the exit. Collect stars to trigger your runner’s power.</p><p>Your passport tracks daily goals and unlocks trails. Run again for a new route or retry to practise the same one.</p><h3>Classic · Window Shift</h3><p>Catch three glowing panes and pass through the open window. Follow the trail of stars above the track to earn a souvenir for your shelf.</p><p>Collect 12 stars in a run for one second chance. Lifetime stars unlock new looks automatically.</p><p>Tap the wardrobe, globe, radio, shelf or scrapbook in your bedroom to explore.</p>'+btn('settings','Back to settings','primary')
+   '<h3>Journey</h3><p>Follow the stars through the next gate. Every third world brings a rival. On a phone, swipe sideways and turn your thumb up or down to jump or roll in the new lane. Avoid the red crosses, then jump onto a wall or rail before the exit. Jump again on the lime arrows to launch into the gate. Launch at consecutive gates to build a bigger bonus. Collect stars to trigger your runner’s power.</p><p>After the first rival, jump onto a wall or rail to catch sky rings. Swipe across while riding to change lanes. Swipe down to drop off.</p><p>Rival trials give you four chances to jump or roll through a gold diamond. Collect all four in one chase to unlock a bedroom figurine. Journey chases count too.</p><p>Your passport tracks daily goals and unlocks trails. Run again for a new route or retry to practise the same one.</p><h3>Classic · Window Shift</h3><p>Catch three glowing panes and pass through the open window. Follow the trail of stars above the track to earn a souvenir for your shelf.</p><p>Collect 12 stars in a run for one second chance. Lifetime stars unlock new looks automatically.</p><p>Tap the wardrobe, globe, radio, shelf or scrapbook in your bedroom to explore.</p>'+btn('settings','Back to settings','primary')
  }else if(id==='ghostInfo'){
   html=header('Race my ghost')+'<p>Finish a Classic run in '+worlds[w]+' to record a rival. Your highest score before a second chance sets the pace.</p><p>Race on that same course. The cyan runner shows the exact route you took. It fades when you overlap.</p>'+btn('endless','Start run '+icon('go'),'primary')
  }else if(id==='tour'){html=tourList()
@@ -88890,6 +89920,7 @@ function showPanel(id,index=0){
   html=header('Run modes')+'<div class="menu">'+[
    ['globe','pin','Starting world',worlds[w]+' · For single-world runs and Rift Rush'],
    ['endless','go','Classic','Ranked endless run · '+worlds[w]],
+   ['trials','shelf','Rival trials',figureCount()+' / 6 figurines · Four stunts per chase'],
    ['rift','bolt','Rift Rush','720 m · Three worlds · One chase'],
    ['tour','globe','World Tour',career.stamps.filter(r=>r.medal).length+' / 18 districts complete'],
 
@@ -88898,7 +89929,8 @@ function showPanel(id,index=0){
    ['practice','help','Practice','70% speed · Rewind mistakes · No rewards'],
    ['quest','bolt',names[c]+'’s challenge',challenges[c][0]+(career.people[c].quest?' · Complete':'')]].map(([a,k,n,d])=>btn(a,icon(k)+'<span>'+n+'<small>'+d+'</small></span>'+icon('right'))).join('')+'</div><p>Daily routes repeat for the day on this device. Pick another runner in the wardrobe for a different challenge.</p>'
  }else if(id==='pause'){
-  html=header('Paused')+'<div class="pause">'+cap(worlds[s.world]+' · '+fmt((s.journey?relay.metres:0)+s.d)+' m')+btn('resume','Resume '+icon('go'),'primary')+btn('retry',icon('retry')+'Restart','secondary')+btn('settings',icon('settings')+'Settings','secondary')+btn('home',icon('home')+'Bedroom','secondary')+'</div>'
+  html=header('Paused')+'<div class="pause">'+cap(worlds[s.world]+' · '+fmt((s.journey?relay.metres:s.trial?-trialStart:0)+s.d)+' m')+btn('resume','Resume '+icon('go'),'primary')+btn('retry',icon('retry')+'Restart','secondary')+btn('settings',icon('settings')+'Settings','secondary')+btn('home',icon('home')+'Bedroom','secondary')+'</div>'
+ }else if(id==='result'&&s.trial){html=trialResult()
  }else if(id==='result'&&s.journey){html=journeyResult()
  }else if(id==='result'&&s.rift){html=riftResult()
  }else if(id==='result'&&s.practice){html=lessonResult()
@@ -88925,6 +89957,7 @@ function dismiss(){$('#home').inert=false;$('#wardrobe').inert=false;panel='';$(
 function closePanel(){
  if(panel==='profile'||panel==='leave'){boardError='';showPanel('board');return}
  if(panel==='runnerCard'&&mode==='result'){showPanel('result');return}
+ if(panel==='trials'&&mode==='result'){showPanel('result');return}
  if(panel==='stamp'){showPanel('passport');return}
  if((panel==='board'||panel==='passport')&&mode==='result'){showPanel('result');return}
  if(panel==='help'){showPanel('settings');return}if(mode==='pause'){if(panel==='pause')resume();else showPanel('pause')}else if(mode==='result')home();else dismiss()}
@@ -88933,19 +89966,33 @@ function displayHud(){
  showFlow();
  const b=s.boosts,zone=Math.floor(s.d/180)%3,w=s.world;
  const shown=fmt(s.rift?riftScore():s.score);if($('#score').textContent!==shown)$('#score').textContent=shown;
- const track=s.journey?fmt(relay.metres+s.d)+' m  ·  ×'+max(1,relay.chain):s.rift?fmt(relay.leg*210+s.d)+' / 720 m  ·  ×'+max(1,relay.chain):fmt(s.d)+' m  ·  ×'+s.combo;
+ const track=s.trial?fmt(s.d-trialStart)+' / '+(s.finish-trialStart)+' m':s.journey?fmt(relay.metres+s.d)+' m  ·  ×'+max(1,relay.chain):s.rift?fmt(relay.leg*210+s.d)+' / 720 m  ·  ×'+max(1,relay.chain):fmt(s.d)+' m  ·  ×'+s.combo;
  const pb=personalBest&&!s.practice&&s.stage<0&&!announced?'Best '+fmt(personalBest):'';
  if($('#pb').textContent!==pb)$('#pb').textContent=pb;
  if(track!==lastTrack){$('#track').textContent=lastTrack=track}
- const bag=s.rift?'rift'+relay.leg+'-'+s.stars:s.stars+'-'+s.panes;
- if(bag!==lastBag){lastBag=bag;$('#pouch').innerHTML='<div class="pill">'+icon('star')+fmt((s.journey?relay.stars:0)+s.stars)+'</div><div class="panes">'+[0,1,2].map(i=>'<i class="'+(i<(s.rift?relay.leg%3+1:s.panes)?'got':'')+'"></i>').join('')+'</div>'}
+ const duel=s.chase&&s.d>=trialStart;
+ const bag=duel?'duel-'+relay.leg+'-'+s.stars+'-'+s.diamondMask:s.rift?'rift'+relay.leg+'-'+s.stars:s.stars+'-'+s.panes;
+ if(bag!==lastBag){
+  lastBag=bag;
+  const progress=duel?diamondStrip(s.diamonds,s.diamondMask):'<div class="panes">'+[0,1,2].map(i=>'<i class="'+(i<(s.rift?relay.leg%3+1:s.panes)?'got':'')+'"></i>').join('')+'</div>';
+  $('#pouch').innerHTML='<div class="pill">'+icon('star')+fmt((s.journey?relay.stars:0)+s.stars)+'</div>'+progress
+ }
  const duration={jet:6.5,shoes:8,magnet:8,double:9,shield:30,rush:5.6,special:7.5,grace:2.5,shift:100/s.speed};
  const powers=Object.keys(b).filter(k=>b[k]>0).map(k=>'<div class="boost '+(b[k]<1.5?'warn':'')+'">'+(k==='special'?special[w]:powerNames[k])+' '+Math.ceil(b[k])+'<i style="transform:scaleX('+clamp(Math.ceil(20*b[k]/duration[k])/20)+')"></i></div>').join('');
  if(lastPower!==powers){$('#powers').innerHTML=lastPower=powers}
- const d=s.d,g=challenge(),text=s.rift?worlds[w]+'  ·  '+(relay.power?hunters[w]:talents[career.char][0]+' '+s.stars+'/'+s.chargeGoal):s.practice?'Practice · 70% speed':ghostMode?ghostHud():s.stage>=0?Math.ceil(s.finish-s.d)+' m · '+s.stars+' / '+s.goal+' stars'+(s.stars>=s.goal?(s.usedRevive||s.breaks||s.stumbles?' · Silver':' · Gold'):''):dailyGoal||questRun?(s[g[1]]>=g[2]?'✓ '+g[0]:g[0]+' · '+fmt(s[g[1]])+' / '+g[2]):'';
+ const d=s.d,g=challenge(),text=s.rings&&d>=150&&!relay.auto?'Sky rings · '+s.ringHits+'/'+s.rings.length:duel?hunters[w]+' · '+rivalMoves[w][0]:s.rift?worlds[w]+'  ·  '+(relay.power?hunters[w]:talents[career.char][0]+' '+s.stars+'/'+s.chargeGoal):s.practice?'Practice · 70% speed':ghostMode?ghostHud():s.stage>=0?Math.ceil(s.finish-s.d)+' m · '+s.stars+' / '+s.goal+' stars'+(s.stars>=s.goal?(s.usedRevive||s.breaks||s.stumbles?' · Silver':' · Gold'):''):dailyGoal||questRun?(s[g[1]]>=g[2]?'✓ '+g[0]:g[0]+' · '+fmt(s[g[1]])+' / '+g[2]):'';
  if($('#target').textContent!==text)$('#target').textContent=text;
  const active=s.objects.find(o=>o.type==='portal'&&!o.taken&&o.d>d&&o.d-d<34);
  let hint=s.rift&&d-s.extra>160&&d-s.extra<186&&!relay.ride&&!relay.auto?icon('up')+'Jump onto rail or wall':'';
+ if(s.rings&&prefs.hints)hint=ringCue()||hint;
+ if(s.trial&&prefs.hints&&s.d<s.finish-50){
+  const first=s.objects.find(o=>o.attack&&!o.drop&&o.cue-d>.7&&o.cue-d<.54*s.speed);
+  if(first&&first.lane===s.lane){
+   if(first.type==='low'&&s.grounded)hint=icon('up')+'Jump';
+   if(first.type==='high'&&!s.slide&&!s.diving)hint=icon('down')+'Roll'
+  }
+ }
+ if(canLaunch()&&prefs.hints)hint=icon('up')+'Jump into the gate';
  if(!hint&&s.journey)hint=guideCue();
  if((s.practice||prefs.hints)&&s.stage<0){
   const swipe=matchMedia('(pointer:coarse)').matches?'Swipe ':'';
@@ -88959,7 +90006,7 @@ function displayHud(){
   else if(d>116&&d<126&&s.lane===s.roofLane&&s.grounded)hint=icon('up')+'Jump the gap';
   else if(active)hint=icon(active.lane<s.lane?'left':active.lane>s.lane?'right':'go')+'Window Shift'
  }
- const now=!!hint&&(s.journey?d>12:(d>23.85&&d<30.8)||(d>48.85&&d<56)||(d>121.25&&d<126));
+ const now=!!hint&&(s.journey||s.trial?d>12:(d>23.85&&d<30.8)||(d>48.85&&d<56)||(d>121.25&&d<126));
  if(now!==$('#hint').classList.contains('ready'))$('#hint').classList.toggle('ready',now);
  if(hintKey!==hint){$('#hint').innerHTML=hintKey=hint}
 }
@@ -89633,6 +90680,186 @@ function createGateway(root,gate,w,pane){
  return {destination,update}
 }
 
+// Rival Trials use the same four attacks as Journey. A star line is always
+// open. The diamonds mark the optional high-scoring line through the traps.
+// The save holds personal bests only. No trial contributes to runs, stamps,
+// daily progress, ghosts, XP, Rift Rush prizes or the public leaderboard.
+const trialStart=135;
+const rivalMoves=[
+ ['Lane lock','Weave between the barriers'],
+ ['Sunburst','Jump both rings in one leap'],
+ ['Afterimage','Watch for the late switch'],
+ ['Gravity well','Roll through both fields'],
+ ['Undertow','Roll to dive out of a jump'],
+ ['Honey trap','Wait for the hive to pass']
+];
+function lessonForHit(obstacle,w){
+ if(obstacle?.signature){
+  return ['Jump the crossing arm','Dodge the scarab roller','Roll under the dragon','Roll under the field','Jump the reef crab','Dodge the honey hive'][w]
+ }
+ if(obstacle?.attack){
+  if(obstacle.span)return obstacle.type==='low'?'One jump clears both barriers':'One roll clears both signs';
+  if(obstacle.deep)return rivalMoves[w][1]
+ }
+ if(obstacle?.type==='high')return 'Roll under the blue sign';
+ if(obstacle?.type==='low')return 'Jump over the low barrier';
+ return 'Dodge the red cross'
+}
+function figureCount(){return travel.diamonds.filter(n=>n===4).length}
+function diamondStrip(n,mask=(1<<n)-1){
+ return '<span class="diamonds" role="img" aria-label="'+n+' of 4 diamonds">'+
+  [0,1,2,3].map(i=>'<i'+(mask&(1<<i)?' class="filled"':'')+'></i>').join('')+'</span>'
+}
+function trialMenu(){
+ const collected=figureCount();
+ return '<div class="trialMenu">'+header('Rival trials')+
+  '<p>Jump or roll through all four diamonds in one chase to win the rival’s figurine. Stars mark the safe lane.</p>'+
+  '<div class="trialCount">'+cap('Bedroom figurines')+'<b>'+collected+' / 6</b></div>'+
+  '<div class="trialGrid">'+worlds.map((name,w)=>{
+   const best=travel.trialScores[w],n=travel.diamonds[w];
+   return btn('trial-'+w,'<img alt="" src="'+faces['hunter'+w]+'"><span><strong>'+hunters[w]+'</strong>'+
+    '<small>'+(best?'Best '+fmt(best):name)+'</small></span>'+diamondStrip(n)+icon('go'),'trialPick',
+    'Race '+hunters[w]+' · '+n+' of 4 diamonds')
+  }).join('')+'</div></div>'
+}
+function startTrial(w){
+ if(!Number.isInteger(w)||w<0||w>=worlds.length)return;
+ dropStage();if(rig)rig.root.visible=false;
+ relay={trial:true,leg:2,launches:0,score:0,stars:0,bonus:0,chain:0,max:0,route:[],record:travel.trialScores[w]};
+ launch(true,'trial',11037+w,w*3+2,w);
+ s.trial=s.chase=true;s.index=2;s.d=trialStart;
+ s.objects.length=0;
+ prepareLeg();
+ s.chargeGoal=Infinity;
+ rig.root.visible=true;displayHud()
+}
+function collectDiamond(o){
+ const bit=1<<o.wave;
+ if(s.diamondMask&bit)return;
+ s.diamondMask|=bit;s.diamonds++;s.counterAt=s.d;
+ // Only a real stunt clear can earn a diamond. A shield or magnet cannot.
+ trick(s.diamonds===4?'Perfect four':'Diamond '+s.diamonds+'/4',s.diamonds===4?600:240);
+ sound.event('diamond',{lane:o.lane,count:s.diamonds});
+ vibrate(s.diamonds===4?34:10)
+}
+function finishChase(run){
+ if(!run.finished||!run.chase)return;
+ const w=run.world;
+ run.wonFigure=run.diamonds===4&&travel.diamonds[w]<4;
+ travel.diamonds[w]=max(travel.diamonds[w],run.diamonds);
+ if(run.wonFigure&&run.journey)run.trip.figure=w
+}
+function finishTrial(){
+ const w=s.world;
+ if(s.finished){
+  finishChase(s);
+  travel.trialScores[w]=max(relay.record,riftScore());
+  save();change('celebrate');sound.event(s.wonFigure?'unlock':'win');vibrate(24);
+  fx.burst(s.x,1.6,0,[0xffd552,0xffffff,0x54ffe1],45,1.4)
+ }else{
+  change('crash');vibrate(50);fx.burst(s.x,1,0,[0xff8161,0xffffff],24)
+ }
+}
+function trialResult(){
+ const w=s.world,won=travel.diamonds[w]===4,finished=s.finished;
+ const note=!finished?lessonForHit(s.crashedInto,w):
+  s.wonFigure?'Figurine unlocked':s.diamonds===4?'Perfect four':s.diamonds+' of 4 diamonds';
+ return '<div class="trialResult"><div class="endTop">'+cap('Rival trial · '+rivalMoves[w][0])+circle('home','x','Close results')+'</div>'+
+  '<div class="trialMedal"><img alt="" src="'+faces['hunter'+w]+'"><div><h2>'+hunters[w]+'</h2>'+diamondStrip(s.diamonds,s.diamondMask)+'</div></div>'+
+  '<div class="metric">'+fmt(riftScore())+'</div><strong class="acid">'+note+'</strong>'+
+  '<p>'+(finished?(riftScore()>relay.record?'New trial best':'Best '+fmt(travel.trialScores[w])):'Reach the gate to save your score')+'</p>'+
+  (won&&career.model!==w+7?btn('model-'+(w+7),icon('shelf')+'Display in bedroom','primary'):'')+
+  btn('retry',icon('retry')+'Try again',won&&career.model!==w+7?'secondary':'primary')+
+  '<div class="resultNav">'+btn('trials',icon('left')+'All rivals')+btn('home',icon('home')+'Bedroom')+'</div></div>'
+}
+// Two reusable signs. The hollow silhouette of the outer gold diamond
+// stays legible against pale skies, dark floors and every outfit colour.
+function makeDiamond(parent,up){
+ const g=group(parent),gold=basic(0xffd037),ink=basic(0x261942),white=basic(0xfff9d9);
+ for(const [size,z,mat] of [[.88,0,ink],[.79,.055,gold],[.60,.11,ink]])
+  box(g,0,0,z,size,size,.065,mat).rotation.z=pi/4;
+ for(const a of [-1,1])box(g,a*.121,0,.176,.355,.117,.08,white).rotation.z=(up?-1:1)*a*.76;
+ batch(g);g.visible=false;return g
+}
+
+// After the first boss, ordinary exits offer an optional elevated line.
+// Touching the ground never incurs a penalty. No colliders, pickups or
+// inputs are added to a ranked, introductory, trial or Rift Rush course.
+function planRings(run){
+ if(!run.journey||run.chase||run.index<3)return;
+ const rnd=rng(run.seed^0x5bce71d1);
+ const side=()=>rnd()<.5?-1:1;
+ let lane=run.guide[run.guide.length-1].lane;
+ const next=()=>lane?0:side();
+ if(run.index>=6&&rnd()<.52)lane=next();
+ const steps=run.index<9?[176,193]:[173,183,193];
+ const change=run.index<6?0:run.index<9?1:run.index<12?(rnd()<.5?1:2):3;
+ run.rings=steps.map((d,i)=>{
+  if(i&&(change&(1<<(i-1))))lane=next();
+  return {lane,d,hit:false}
+ });
+ run.ringSlot=run.ringHits=0
+}
+function ringTick(){
+ const r=relay;
+ // The actual fixed-tick lane movement supplies the transfer. A late swipe
+ // only earns the hoop when the runner really crosses inside its rim.
+ if(r.ride&&!r.auto&&!s.launched&&s.d<198&&r.ride!==(s.lane||2)){
+  r.ride=s.grind=s.lane||2;s.transfer=s.time
+ }
+ const hoop=s.rings[s.ringSlot];
+ if(!hoop||s.d<hoop.d)return;
+ s.ringSlot++;
+ if(!r.ride||r.auto||!s.trickRide||abs(s.x-hoop.lane*2.7)>.91)return;
+ hoop.hit=true;s.ringHits++;
+ const full=s.ringHits===s.rings.length;
+ sound.event('ring',{lane:hoop.lane,count:s.ringHits,full});
+ if(full){
+  trick('Sky rings',s.ringHits*130);
+  vibrate(18)
+ }else{
+  r.bonus+=80;
+  fx.burst(s.x,2,0,[0x75fff9,0xfaffbb],8,.57)
+ }
+}
+function ringCue(){
+ if(!s.rings||s.d<155||s.d>192||relay.auto)return '';
+ const mark=s.rings[s.ringSlot];
+ if(!mark)return '';
+ if(s.lane!==mark.lane)return icon(mark.lane>s.lane?'right':'left')+'Sky rings';
+ return relay.ride?'':icon('up')+'Jump through the rings'
+}
+// Each rig owns one three-piece set. All three shapes share geometry and
+// material. The visual exit flares only after an earned crossing.
+function createSkyRings(parent){
+ const first=group(parent),dark=basic(0x1c1448),aqua=basic(0x43ffe8),cream=basic(0xfeffdd);
+ for(const [radius,thick,z,mat] of [[1.16,.121,0,dark],[1.16,.079,.08,aqua],[1.04,.024,.05,cream]]){
+  mesh(first,keep('loop-'+radius+'-'+thick,()=>new T.TorusGeometry(radius,thick,5,36)),mat,0,0,z)
+ }
+ for(let i=0;i<8;i++){
+  const a=i*pi/4;
+  box(first,1.154*sin(a),1.154*cos(a),.14,.16,.16,.08,cream).rotation.z=-a+pi/4
+ }
+ batch(first);
+ const loops=[first,first.clone(),first.clone()];
+ parent.add(loops[1],loops[2]);
+ loops.forEach(g=>g.visible=false);
+ return (view,t,calm)=>{
+  for(let i=0;i<3;i++){
+   const g=loops[i],o=view.rings?.[i];
+   g.visible=false;
+   if(!o||view.dead||view.finished)continue;
+   const gap=o.d-view.d;
+   if(gap>39||gap<=(o.hit&&!calm?-2:0))continue;
+   const pop=smooth(-gap/2);
+   g.visible=true;
+   g.position.set(o.lane*2.69,o.lane?2.25:1.92,-gap);
+   g.rotation.z=calm?0:.38*t+i*.35;
+   g.scale.setScalar((1+pop*.65)*smooth((39-gap)/5))
+  }
+ }
+}
+
 // Rift Rush lives outside the ranked replay protocol. Worlds change only under the cut.
 const routes=[[0,4,3],[1,2,5],[2,3,0],[3,5,1],[4,0,2],[5,1,4]];
 const hunters=['Interceptor','Sun Scarab','Neon Fox','Orbital Guard','Manta Ray','Sugar Wasp'];
@@ -89673,17 +90900,18 @@ function startRift(){
 }
 function prepareLeg(){
  s.extra=relay.leg%3===2?90:0;s.finish=210+s.extra;s.rift=true;s.boosts.shield=relay.leg===0&&career.char!==0?30:0;
- if(relay.journey)setupJourneyLeg();
+ if(relay.journey){setupJourneyLeg();planRings(s)}
  s.portalNext=destinationFor(relay,relay.leg+1);
  s.chargeGoal=chargeGoals[min(2,relay.leg)];
  if(relay.leg)for(const o of s.objects)if(o.type==='shield')o.type=relay.leg===1?'double':'magnet';
  if(!s.journey||!relay.leg)relay.charge=relay.until=relay.lastFlow=0;
  relay.flare=0;
+ if(s.chase){s.diamondMask=0;s.diamonds=0}
  if(s.extra)finale();
  // The pursuer marks each landing zone in advance. Block placement is identical to the certified course.
- for(const o of s.objects)if(o.type==='block')o.drop=[12,15,10,17,14,11][s.world];
+ for(const o of s.objects)if(o.type==='block'&&!o.signature)o.drop=[12,15,10,17,14,11][s.world];
  if(!rig)rig=createRiftRig(rootWorld,s.world);
- rig.root.visible=mode==='run';rig.destination(s.portalNext??career.world);
+ rig.root.visible=mode==='run';rig.destination(s.portalNext??s.world);
  relay.power=false;relay.ride=0;relay.perfect=false;relay.auto=false;relay.spark=0;relay.bx=0;relay.bz=-19;relay.last=-1;
  followX=followY=landing=0
 }
@@ -89695,10 +90923,21 @@ function trick(name,value){
  toast(name+'  ×'+r.chain+'   +'+value*r.chain*(s.flow>=3?2:1),.85);sound.event('pane');
  fx.burst(s.x,s.y+1,0,[0xffc53b,0xffffff,0x52ffed],9,.82)
 }
+function canLaunch(){
+ const remaining=s.finish-s.d;
+ return (s.journey||s.trial)&&s.trickRide&&relay.ride&&!relay.auto&&!s.launched&&remaining<=16&&remaining>=2
+}
 function riftEvent(k,o){
  const r=relay;flowEvent(k);
+ if(k==='jump'&&s.launchQueued&&!s.launched){
+  s.launched=true;s.launchQueued=false;s.grind=0;r.landed=true;
+  const count=r.launches+1;
+  trick('Gate launch'+(count>1?' #'+count:''),300+50*min(5,count-1));
+  vibrate(20)
+ }
  if(k==='clear'){
-  trick(o.type==='low'?'Vault':'Slide',100);
+  if(s.chase&&o.attack)collectDiamond(o);
+  else trick(o.type==='low'?'Vault':'Slide',100);
   r.perfect=o.type==='low'&&s.vy<0&&s.y<1.64
  }
  if(k==='land'&&r.perfect){r.perfect=false;trick('Perfect landing',140)}
@@ -89710,6 +90949,7 @@ function riftEvent(k,o){
   toast(title+'!',1.1);sound.event('boost');fx.burst(s.x,1,0,[0xdfff43,0xffffff],22)
  }
  if(k==='finish'||k==='crash'){
+  if(s.trial){finishTrial();return true}
   if(k==='finish'&&(r.journey||r.leg<2)){
    if(r.journey)bankGate(r);
    r.leg++;r.score+=s.score;r.stars+=s.stars;
@@ -89757,16 +90997,21 @@ function crossRift(prev){
 }
 function riftTick(){
  const r=relay,d=s.d-s.extra;flowStep();
- if(s.extra&&s.d>=158&&!s.warned){s.warned=true;toast(hunters[s.world]+'  ·  Follow the stars',1.35);sound.event('window')}
+ if(s.extra&&s.d>=(s.trial?136:158)&&!s.warned){
+  s.warned=true;
+  if(prefs.hints)toast(!s.chase||s.trip?.tutorial&&s.index===2?'Follow the stars':rivalMoves[s.world][1],1.35);
+  sound.event('window')
+ }
  if(d>164&&d<193&&!r.ride&&!s.grounded&&s.y>.65&&abs(s.x-s.lane*2.7)<.18){
   r.ride=s.lane||2;s.grind=r.ride;r.start=s.d;if(!r.auto){s.trickRide=true;trick(s.lane?'Wall run':'Rail grind',220);vibrate(12)}
  }
  if(!r.ride&&d>=168&&d<193&&s.lane===0&&s.grounded&&!s.slide&&!r.auto){
   r.auto=true;s.input('up')
  }
- if(r.ride&&!r.auto&&d<201&&d>198&&!r.landed){
+ if(r.ride&&!r.auto&&!r.landed&&!s.launchQueued&&(s.journey||s.trial?d>208:d>198&&d<201)){
   r.landed=true;trick('Clean exit',120)
  }
+ if(s.rings)ringTick();
  if(d>=198)s.grind=0;if(d<160)r.landed=false;
  for(const o of s.objects)if(o.drop&&!o.taken&&o.d-s.d<32&&o.d-s.d>29&&o.d!==r.last){
   r.last=o.d;sound.event('count');break
@@ -89837,6 +91082,14 @@ function createRiftRig(parent,w){
  box(track,0,.93,0,.23,.06,31,neon);
  for(let j=-3;j<=3;j++)box(track,0,.39,j*4,.18,.78,.16,trim);
  batch(track);batch(gate);
+ // A single batched runway follows the manually ridden lane. Chevron
+ // direction stays visible even with movement effects disabled.
+ const runway=group(root),lime=basic(0xe4ff40);
+ for(let j=0;j<5;j++)for(const a of [-1,1]){
+  box(runway,a*.45,.085,-2.4*j,.99,.05,.28,j===4?lit:lime).rotation.y=-a*.48;
+  box(runway,a*1.02,.085,-2.4*j,.07,.04,1.74,lit)
+ }
+ batch(runway);runway.visible=false;
  for(let i=0;i<3;i++){
   const arch=group(gate),z=-.6-i*1.44;
   for(const a of [-1,1]){
@@ -89877,6 +91130,8 @@ function createRiftRig(parent,w){
  batch(fracture);
  for(const a of [-1,1])glow(gate,a*4.15,3,.5,2.7,8,0x5cffe3,.79);
  const gateway=createGateway(root,gate,w,pane);
+ const animateStrikes=createStrikes(root,w),skyRings=createSkyRings(root);
+ const diamonds=[makeDiamond(root,true),makeDiamond(root,false)];
  return {root,clock:()=>pane.material.uniforms.clock.value,destination(w){
   gateway.destination(w);
   const u=pane.material.uniforms,[base,mid,tip]=passages[w];
@@ -89892,7 +91147,19 @@ function createRiftRig(parent,w){
   gateway.update(t,dt,view,d,open);
   pane.material.uniforms.opening.value=calm?0:.19*smooth((d-207)/3);
   if(d>204&&mode!=='cross'&&s.portalNext!=null)passage.approach(smooth((d-204)/6),pane.material.uniforms);
+  runway.visible=!!((s.journey||s.trial)&&s.trickRide&&r.ride&&!r.auto&&d>=194&&d<=208&&!s.launched);
+  if(runway.visible)runway.position.set(r.ride===2?0:r.ride*2.7,0,d-197);
   track.visible=d>104&&d<204;track.position.z=d-182;
+  // Show one decision at a time. No diamond ever marks a blocked lane.
+  diamonds[0].visible=diamonds[1].visible=false;
+  if(view.chase&&!view.dead&&!view.finished){
+   const target=view.objects.find(o=>o.attack&&!o.drop&&!o.taken&&!o.passed&&o.cue>view.d&&o.cue-view.d<40);
+   if(target){
+    const up=target.type==='low',sign=diamonds[up?0:1],gap=target.cue-view.d;
+    sign.visible=true;sign.scale.setScalar((up?1.08:.72)*(.84+.16*smooth(gap/8)));
+    sign.position.set(target.lane*2.7,up?2.12:.56,-gap+.52)
+   }
+  }
   let n=0,aim=null;
   for(const o of s.objects)if(o.drop&&!o.taken){
    const gap=o.d-view.d;
@@ -89902,13 +91169,15 @@ function createRiftRig(parent,w){
    }
   }
   while(n<4)warnings[n++].visible=false;
-  boss.visible=d<161&&!s.dead;
+  skyRings(view,t,calm);
+  const exitAt=view.chase&&view.diamonds>=3?164:150;
+  boss.visible=d<exitAt+11&&!s.dead;
   r.bx=follow(r.bx,aim?aim.lane*2.7:sin(d*.08)*3.5,6,dt);
   r.bz=follow(r.bz,aim?view.d-aim.d:-19,5,dt);
-  boss.position.set(r.bx,5.43+.37*sin(t*3.6)+smooth((d-150)/11)*8,r.bz);
+  boss.position.set(r.bx,5.43+(calm?0:.37*sin(t*3.6))+smooth((d-exitAt)/11)*8,r.bz);
   boss.scale.setScalar(1+(s.extra?.62*smooth((s.d-148)/20):0));
   boss.rotation.set(.16,.24*cos(d*.08),calm?0:.18*sin(t*2.9));
-  animateHunter(t,dt,view,aim);
+  animateHunter(t,dt,view,aim);animateStrikes(view,t,calm);
   for(const {q,a,z} of debris){
    const f=smooth((d-z+10)/15);
    q.visible=d-z<4&&d-z>-46;
@@ -89917,12 +91186,14 @@ function createRiftRig(parent,w){
   }
   if(r.ride&&d<203){
    const f=smooth((s.d-r.start)/4)*smooth((203-d)/6);
-   actor.position.y=max(s.y,f*(r.ride===2?.96:1.36));
-   if(r.ride!==2)actor.position.x+=r.ride*.31*f;
-   if(!calm&&f>.6&&s.d>r.spark){
+   const lean=clamp(s.x/2.7,-1,1);
+   const vault=s.transfer!=null&&!calm?.45*sin(pi*clamp((s.time-s.transfer)/.16)):0;
+   actor.position.y=max(s.y,f*(.96+.40*abs(lean)+vault));
+   actor.position.x+=lean*.31*f;
+   if(!calm&&!s.launched&&f>.6&&s.d>r.spark){
     r.spark=s.d+.82;fx.burst(actor.position.x,actor.position.y,.14,[0xffcd44,0xffffff,0x6affff],3,.45)
    }
-   if(!calm)actor.rotation.z=(r.ride===2?.13*sin(t*7):r.ride*.53)*f
+   if(!calm&&!s.launched)actor.rotation.z=(lean*.53+(1-abs(lean))*.13*sin(t*7))*f
   }
  }}
 }
@@ -90196,7 +91467,7 @@ function flowEvent(k){
 }
 function flowStep(){
  const r=relay;
- if(r.charge&&s.time-r.lastFlow>2.65){r.charge=0;r.chain=0}
+ if(r.charge&&s.time-r.lastFlow>2.65&&!(s.journey&&s.finish-s.d<=50)){r.charge=0;r.chain=0}
  s.flow=s.time<r.until?4:Math.floor(r.charge/10);
  if(s.flow&&!prefs.motion&&s.d>r.flare){
   r.flare=s.d+1.25-.18*s.flow;
@@ -90212,29 +91483,97 @@ function showFlow(){
  if(el.firstElementChild?.textContent!==name)el.innerHTML='<b>'+name+'</b><i></i>';
  el.querySelector('i').style.transform='scaleX('+clamp(energy)+')'
 }
-// Four attacks with unique patterns by destination. The open lane always
-// remains clear. The other two lanes alternate between stunt and hard cover.
+// Journey chase patterns. The ground line follows the stars. One other
+// line can counter all four attacks. The third lane is always signalled.
+function chasePattern(run){
+ const w=run.world;
+ const original=[[0,1,-1,0],[1,-1,0,1],[-1,0,1,-1],[0,-1,1,0],[1,0,-1,1],[-1,1,0,-1]][w];
+ if(!run.trial&&(!run.journey||(run.index===2&&run.trip?.tutorial)))
+  return {lanes:original,beats:[183,206,227,246],moves:original.map((_,i)=>(w+i)%2),classic:true};
+ const lap=Math.floor(run.index/6)||0;
+ let key=(run.seed^Math.imul(w+1,0x85ebca6b)^Math.imul(lap+1,0x27d4eb2d))>>>0;
+ key=Math.imul(key^(key>>>16),0x7feb352d)>>>0;
+ key=Math.imul(key^(key>>>15),0x846ca68b)>>>0;
+ key^=key>>>16;
+ const bits=run.trial?0:key>>>0;
+ // The first pattern is also the repeatable, unboosted rival trial.
+ // Return visits unlock switches, reversals, and then cross-track cuts.
+ const [patterns,gaps,stunts]=[
+  [['LCRC','CLCR','LRCL','LCRL'],[22,23,21],['LHLH','HLHL','LHHL']], // pursuit slalom
+  [['CLCR','LCCR','LCLR','LRCR'],[25,20,20],['LHLH','HLHL','LHHL']], // successive sun rings
+  [['RRCL','CRRC','RLLC','CRLL'],[19,26,20],['HLHH','HHLH','HLHL']], // feint, then switch
+  [['CRCL','LCLC','CRLC','RLCR'],[20,21,25],['HHLH','HHHL','HLHH']], // twin force fields
+  [['LCRC','CLCL','LRCL','RCLR'],[19,27,19],['LHLH','HLHL','LHLH']], // leap, dive, repeat
+  [['CLLC','RCCL','LRRL','RLCR'],[23,19,23],['LHHL','HLHH','LHLH']]  // two beats inside one corridor
+ ][w];
+ const phase=lap>=2?2+(bits>>5&1):lap===1?1+(bits>>5&1):bits>>5&1;
+ let path=patterns[phase];
+ let sequence=stunts[(bits>>>7)%(lap>=2?3:2)];
+ if(lap>=1&&bits&1024){path=[...path].reverse().join('');gaps.reverse()}
+ const lanes=[...path].map(c=>'LCR'.indexOf(c)-1);
+ // Each rival gets one appearance per 18 legs. The first dodge changes
+ // side on its next appearance, regardless of the randomized beat order.
+ if(!run.trial){
+  const turn=run.trip?.tutorial&&w===3?-1:(run.trip?.seed>>>w&1?1:-1);
+  const sign=Math.floor(run.index/18)%2?-turn:turn;
+  if(lanes.find(Boolean)!==sign)for(let i=0;i<4;i++)lanes[i]=-lanes[i]||0
+ }
+ const moves=[...sequence].map(c=>Number(c==='H'));
+ // A spring-shoe flight can span a whole beat. A roll cancels that
+ // flight, giving the next jump a real takeoff even with Rush active.
+ for(let i=1;i<4;i++)if(!moves[i-1]&&!moves[i])moves[i]=1;
+ // A longer beat goes before each two-swipe crossing, never after it.
+ // Vary the spacing on later circuits without chasing raw speed forever.
+ for(let i=1;i<4;i++)if(Math.abs(lanes[i]-lanes[i-1])===2&&gaps[i-1]<22){
+  const j=gaps.findIndex((x,k)=>x>=22&&Math.abs(lanes[k]-lanes[k+1])<2);
+  if(j!==-1)[gaps[j],gaps[i-1]]=[gaps[i-1],gaps[j]]
+ }
+ const beats=[180+bits%3];
+ for(let i=0;i<3;i++){
+  const gap=gaps[i],floor=Math.abs(lanes[i]-lanes[i+1])===2?22:19;
+  const pinch=lap>=1?(bits>>>(11+i*2))%Math.min(4,lap+1):0;
+  beats.push(beats[i]+Math.max(floor,gap-pinch))
+ }
+ return {lanes,beats,moves,bits,lap}
+}
 function finale(){
- const pattern=[[0,1,-1,0],[1,-1,0,1],[-1,0,1,-1],[0,-1,1,0],[1,0,-1,1],[-1,1,0,-1]][s.world];
- s.strikes=[183,206,227,246];
- let id=4000;
+ const {lanes,beats,moves,bits,lap,classic}=chasePattern(s);
+ s.strikes=beats;s.waves=lanes;
+ let id=4000,previous=0;
  s.objects=s.objects.filter(o=>o.d<164);
- for(let i=0;i<pattern.length;i++){
-  const z=s.strikes[i],l=pattern[i],side=(s.world+i)%2;
+ for(let i=0;i<lanes.length;i++){
+  const z=beats[i],l=lanes[i],side=moves[i],w=s.world;
+  let stuntLane=l===0?(side?1:-1):0;
+  if(!classic&&l===0){
+   const neighbour=lanes[i+1]||lanes[i-1]||1;
+   stuntLane=w===5?neighbour:w===0||w===4?-neighbour:(bits>>>(18+i)&1)?-1:1
+  }
+  if((s.trial||s.journey)&&Math.abs(stuntLane-previous)>1)stuntLane=previous;
+  previous=stuntLane;
   for(const lane of [-1,0,1]){
    if(lane===l){
     for(let j=-5;j<=1;j++)s.objects.push({id:id++,type:'star',d:z+j*3,home:z+j*3,y:.93,len:.64,lane,width:.38,motion:0});
     continue
    }
-   const strike=lane===(l===0?(side?1:-1):0);
+   const strike=lane===stuntLane;
    const type=strike?(side?'high':'low'):'block';
-   const template=s.objects.find(o=>o.type===type);
-   s.objects.push({...template,id:id++,type,lane,d:z,home:z,solid:true,len:strike?.75:2.2,h:strike?side?1:.84:3.3,
-    y:strike&&side?1.04:0,width:strike?1.05:1.17,label:hunters[s.world]+' trap',closest:Infinity,
-    motion:0,drop:strike?0:15,attack:true,taken:false,passed:false})
+   // Twin traps occupy the whole stretch from the first edge to the
+   // second. One continuous clear earns one diamond, never two awards.
+   // Only lengthen earlier attacks so the final 50 m always stay clear.
+   let span=0,deep=false;
+   if(!classic&&i<3){
+    if(strike){
+     const twin=w===1&&!side||w===3&&side||w===4&&!side&&i===2;
+     const reprise=lap>=2&&(bits>>>(21+i)&1);
+     if(twin||reprise)span=side?2.85:3.85
+    }else deep=w===5||w===2&&i===1
+   }
+   const d=z+span*.5;
+   s.objects.push({id:id++,type,lane,d,home:d,solid:true,len:strike?.75+span:deep?3.8:2.2,h:strike?side?1:.84:3.3,
+    y:strike&&side?1.04:0,width:strike?1.05:1.17,label:hunters[w]+' trap',closest:Infinity,
+    motion:0,drop:strike?0:15,attack:true,wave:i,cue:z,span,deep,taken:false,passed:false})
   }
  }
- s.waves=pattern
 }
 
 // Distant action stays above or alongside playable lanes. Static meshes
@@ -90453,7 +91792,7 @@ function launch(skip=false,goal='endless',seed,stage=-1,origin=career.world){
  const challenger=goal==='ghost'?loadRival(career.world):null;
  if(challenger)seed=challenger.seed;
  if(worldKey!==origin)worldSetup(origin);
- s=createRun(origin,seed??(dailyGoal?career.daily.date:nextSeed(goal)),simEvent,stage,goal==='journey'?0:-1);s.id=cast[career.char];
+ s=createRun(origin,seed??(dailyGoal?career.daily.date:nextSeed(goal)),simEvent,stage,goal==='journey'?0:goal==='trial'?2:-1);s.id=cast[career.char];
  if(goal==='journey'||!skip)setupLook(origin);
  s.guided=goal==='learn'||(goal==='start'||goal==='endless')&&career.stats.runs===0;
  if(goal==='practice'||goal==='learn')lesson(s);
@@ -90462,9 +91801,10 @@ function launch(skip=false,goal='endless',seed,stage=-1,origin=career.world){
  change(skip?'run':'intro');sound.event('go');
  if(skip){rootRoom.visible=false;displayHud()}
 }
-function replay(){if(s.journey){startJourney(true,s.trip);return}if(s.rift){dropStage();worldSetup();startRift();return}if(s.practice){launch(true,'practice',s.seed);return}if(ghostMode){launch(true,'ghost');return}if(s.stage>=0){launch(true,'tour',s.seed,s.stage);return}launch(true,dailyGoal?'daily':questRun?'quest':'endless')}
+function replay(){if(s.trial){startTrial(s.world);return}if(s.journey){startJourney(true,s.trip);return}if(s.rift){dropStage();worldSetup();startRift();return}if(s.practice){launch(true,'practice',s.seed);return}if(ghostMode){launch(true,'ghost');return}if(s.stage>=0){launch(true,'tour',s.seed,s.stage);return}launch(true,dailyGoal?'daily':questRun?'quest':'endless')}
 function vibrate(ms){if(prefs.haptics&&typeof navigator!=='undefined')navigator.vibrate?.(ms)}
 function simEvent(k,o){
+ if(k==='crash'){s.missed=o?.type;s.crashedInto=o}
  sound.event(k,o);if(s.rift&&riftEvent(k,o))return;const x=s.x,y=s.y;
  switch(k){
   case 'finish':
@@ -90504,8 +91844,14 @@ function action(a){
   case 'decor':if(travelLevel()<decorRanks[n]){toast('Reach rank '+decorRanks[n]);break}career.decor=n;save();home();toast(decorNames[n],1);break;
   case 'learn':launch(false,'learn');break;
   case 'rift':showPanel('rift');break;
+  case 'trials':showPanel('trials');break;
+  case 'trial':startTrial(n);break;
   case 'goRift':startRift();break;
-  case 'model':if(!n||career.wins&(1<<(n-1))){career.model=n;save();home();toast(n?'Afterglow on display':'Cup on display')}break;
+  case 'model':
+   if(n===0||n>0&&n<=6&&career.wins&(1<<(n-1))||n>=7&&n<=12&&travel.diamonds[n-7]===4){
+    career.model=n;save();home();toast(n>=7?hunters[n-7]+' on display':n?'Afterglow on display':'Cup on display')
+   }
+   break;
   case 'rewind':rewindLesson();break;
   case 'practice':launch(true,'practice');break;
   case 'ghost':
@@ -90565,14 +91911,18 @@ function action(a){
 function steer(k){
  if(panel)return;
  if(mode==='run'){
-  if(s.rift&&relay.ride&&s.d-s.extra<201){
+  // Judge the input at the displayed position, not one simulation tick later.
+  if(k==='up'&&canLaunch()){s.launchQueued=true;recordMove(k);return}
+  if(s.rift&&relay.ride&&s.d-s.extra<201&&!s.launched){
+   if(s.rings&&!relay.auto&&s.d<194&&(k==='left'||k==='right')){recordMove(k);return}
    if(k==='down'||k==='left'||k==='right'){
     relay.ride=0;s.grind=0;relay.auto=true;relay.landed=true
    }else return
   }
   recordMove(k)
  }
- else if(mode==='intro'||mode==='cross'&&elapsed>=portalTime()*.88){if(queuedInput.length<2)queuedInput.push(k)}
+ // Use a real time window even on the shortened and reduced-motion flights.
+ else if(mode==='intro'||mode==='cross'&&elapsed>=portalTime()-(s.journey?.30:portalTime()*.12)){if(queuedInput.length<2)queuedInput.push(k)}
  else if(mode==='wardrobe'&&(k==='left'||k==='right'))action(k==='left'?'next':'prev')
 }
 function tapRoom(x,y){
@@ -90605,7 +91955,10 @@ function wire(){
  document.addEventListener('pointerdown',e=>{
   sound.unlock();
   if(e.target!==canvas||panel||e.isPrimary===false||e.button>0||swipe)return;
-  canvas.setPointerCapture?.(e.pointerId);
+  // Touch can end before the capture request is delivered. The document
+  // listeners below still receive the remaining motion in that case.
+  try{canvas.setPointerCapture?.(e.pointerId)}
+  catch(error){if(error.name!=='NotFoundError')throw error}
   swipe={id:e.pointerId,when:e.timeStamp,x:e.clientX,y:e.clientY,done:false,origin:mode,start:lookAngle}
  });
  function move(e){
@@ -90615,7 +91968,24 @@ function wire(){
   }
   const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y,ax=abs(dx),ay=abs(dy);
   if(swipe.origin==='wardrobe'){lookAngle=swipe.start+dx/lastW*5;return}
-  if(swipe.done||max(ax,ay)<clamp(min(lastW,lastH)*.045,13,26)||max(ax,ay)<min(ax,ay)*1.17)return;
+  const threshold=clamp(min(lastW,lastH)*.045,13,26);
+  // One intentional corner can pair a lane change with a jump or roll.
+  // Track the end of a strong horizontal stroke. A diagonal, slow drift
+  // or continuation of the first stroke must never generate a second move.
+  if(swipe.done){
+   if(!swipe.corner||mode!=='run'||swipe.run!==s||e.timeStamp-swipe.when>550)return;
+   const forward=(e.clientX-swipe.tipX)*swipe.corner,rise=e.clientY-swipe.tipY;
+   if(abs(rise)<max(24,threshold*1.55)||abs(rise)<abs(forward)*1.85){
+    if(forward>0&&abs(rise)<forward*1.3){swipe.tipX=e.clientX;swipe.tipY=e.clientY}
+    return
+   }
+   if(abs(swipe.tipX-swipe.x)<1.45*threshold)return;
+   swipe.corner=0;steer(rise<0?'up':'down');return
+  }
+  if(max(ax,ay)<threshold||max(ax,ay)<min(ax,ay)*1.17)return;
+  if(e.pointerType==='touch'&&mode==='run'&&(s.journey||s.trial)&&ax>ay*1.7){
+   swipe.corner=Math.sign(dx);swipe.tipX=e.clientX;swipe.tipY=e.clientY;swipe.run=s
+  }
   swipe.done=true;steer(ax>ay?dx>0?'right':'left':dy>0?'down':'up')
  }
  document.addEventListener('pointermove',move);
@@ -90652,6 +92022,7 @@ function wire(){
 // exactly 120 ticks per simulated second, including when the pace changes.
 function paceAt(run){
  const d=run.d;
+ if(run.trial)return 1;
  if(run.journey)return runPace(run);
  if(run.rift)return 1+.024*(run.stage%3)+(run.extra?.055*smooth((d-154)/96):0);
  if(run.stage>=0||run.practice)return 1;
