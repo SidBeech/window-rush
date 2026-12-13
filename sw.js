@@ -1,7 +1,7 @@
 // Revalidate the game on each visit. A running game is never interrupted.
 const home = self.registration.scope;
 const prefix = 'window-rush-' + new URL(home).pathname + '-';
-const slot = prefix + 'e9f6d127bd96';
+const slot = prefix + '3f62e301df3b';
 const assets = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png']
   .map(path => new URL(path, home).href);
 const index = new URL('index.html', home).href;
